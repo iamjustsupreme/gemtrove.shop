@@ -916,7 +916,9 @@ window.addEventListener('DOMContentLoaded', async () => {
           const liveUrl = buildStoreUrl(resolvedSlug, shopId);
           const resolvedMode = existingShop.mode || state.type || 'storefront';
           const isPfExisting = resolvedMode === 'portfolio';
-          document.getElementById('go-dashboard').href = isPfExisting ? `/freelancer_dashboard.html?shop_id=${shopId}` : `/dashboard.html?shop_id=${shopId}`;
+          localStorage.setItem('gt_shop_id', shopId);
+          localStorage.setItem('gemtrove_shop_id', shopId);
+          document.getElementById('go-dashboard').href = isPfExisting ? '/freelancer_dashboard.html' : '/dashboard.html';
           document.getElementById('go-dashboard').innerHTML = isPfExisting ? 'Open Freelancer Studio <i class="fa-solid fa-arrow-right"></i>' : 'Open Dashboard <i class="fa-solid fa-arrow-right"></i>';
           document.getElementById('view-store').textContent = isPfExisting ? 'Visit Live Portfolio' : 'Visit Live Storefront';
           document.getElementById('view-store').href = liveUrl;
@@ -1176,7 +1178,9 @@ async function launchShop() {
 
     const liveUrl = buildStoreUrl(state.slug, state.shopId);
     const isPf = state.type === 'portfolio';
-    document.getElementById('go-dashboard').href = isPf ? `/freelancer_dashboard.html?shop_id=${state.shopId}` : `/dashboard.html?shop_id=${state.shopId}`;
+    localStorage.setItem('gt_shop_id', state.shopId);
+    localStorage.setItem('gemtrove_shop_id', state.shopId);
+    document.getElementById('go-dashboard').href = isPf ? '/freelancer_dashboard.html' : '/dashboard.html';
     document.getElementById('go-dashboard').innerHTML = isPf ? 'Open Freelancer Studio <i class="fa-solid fa-arrow-right"></i>' : 'Open Dashboard <i class="fa-solid fa-arrow-right"></i>';
     document.getElementById('view-store').textContent = isPf ? 'Visit Live Portfolio' : 'Visit Live Storefront';
     const liveH2 = document.querySelector('#step-7 h2.step-h2');

@@ -405,24 +405,93 @@ function applyPortfolioTheme(shop) {
 
 function applyPortfolioLayout(shop) {
   if (!shop.portfolio_layout_json) return;
-  let layout = shop.portfolio_layout_json;
-  if (typeof layout === 'string') { try { layout = JSON.parse(layout); } catch { return; } }
-  if (!Array.isArray(layout) || !layout.length) return;
-  const footer = document.querySelector('footer.port-footer');
-  if (!footer || !footer.parentNode) return;
-  const map = {
-    hero: document.querySelector('.hero-section, #hero, header.hero'),
-    work: document.getElementById('work'),
-    services: document.getElementById('services'),
-    testimonials: document.getElementById('testimonials'),
-    contact: document.getElementById('contact'),
-  };
-  layout.forEach(sec => {
-    const el = map[sec.id];
-    if (!el) return;
-    el.style.display = sec.visible === false ? 'none' : '';
-    footer.parentNode.insertBefore(el, footer);
-  });
+  let parsed = shop.portfolio_layout_json;
+  if (typeof parsed === 'string') { try { parsed = JSON.parse(parsed); } catch { return; } }
+  const layout = Array.isArray(parsed) ? parsed : (Array.isArray(parsed?.sections) ? parsed.sections : null);
+  if (layout && layout.length) {
+    const footer = document.querySelector('footer.port-footer');
+    if (footer && footer.parentNode) {
+      const map = {
+        hero: document.querySelector('.hero-section, #hero, header.hero'),
+        work: document.getElementById('work'),
+        services: document.getElementById('services'),
+        testimonials: document.getElementById('testimonials'),
+        contact: document.getElementById('contact'),
+      };
+      layout.forEach(sec => {
+        const el = map[sec.id];
+        if (!el) return;
+        el.style.display = sec.visible === false ? 'none' : '';
+        footer.parentNode.insertBefore(el, footer);
+      });
+    }
+  }
+  if (parsed && !Array.isArray(parsed) && parsed.hire_form) {
+    applyHireFormConfig(parsed.hire_form, shop);
+  }
+}
+
+function applyHireFormConfig(cfg, shop) {
+  // Enable / disable entire Hire Me CTA
+  if (cfg.enabled === false) {
+    document.querySelectorAll('[onclick*="openHireModal"]').forEach(b => b.style.display = 'none');
+    return;
+  }
+  if (cfg.cta_label) {
+    document.querySelectorAll('[onclick*="openHireModal"]').forEach(b => b.textContent = cfg.cta_label);
+  }
+  if (cfg.title) {
+    const t = document.getElementById('hire-modal-title');
+    if (t) t.textContent = cfg.title;
+  }
+  if (cfg.subtitle) {
+    const s = document.querySelector('.hire-modal-sub');
+    if (s) s.textContent = cfg.subtitle;
+  }
+  // Toggle individual fields
+  const phoneGroup = document.getElementById('h-phone')?.closest('.form-group');
+  if (phoneGroup) phoneGroup.style.display = cfg.show_phone === false ? 'none' : '';
+
+  const typeSelect = document.getElementById('h-type');
+  const typeGroup = typeSelect?.closest('.form-group');
+  if (typeGroup) {
+    if (cfg.show_project_type === false) {
+      typeGroup.style.display = 'none';
+    } else {
+      typeGroup.style.display = '';
+      if (Array.isArray(cfg.project_types) && cfg.project_types.length) {
+        typeSelect.innerHTML = '<option value="">Select project type...</option>' +
+          cfg.project_types.map(o => `<option>${String(o).replace(/[<>]/g,'')}</option>`).join('');
+      }
+    }
+  }
+
+  const budgetRow = document.getElementById('h-budget-min')?.closest('.form-row');
+  if (budgetRow) budgetRow.style.display = cfg.show_budget === false ? 'none' : '';
+
+  const deadlineGroup = document.getElementById('h-deadline')?.closest('.form-group');
+  if (deadlineGroup) deadlineGroup.style.display = cfg.show_deadline === false ? 'none' : '';
+
+  const filesGroup = document.getElementById('h-file-zone')?.closest('.form-group');
+  if (filesGroup) filesGroup.style.display = cfg.show_attachments === false ? 'none' : '';
+
+  // Render custom extra questions if configured
+  const existingCustom = document.getElementById('h-custom-questions');
+  if (existingCustom) existingCustom.remove();
+  if (Array.isArray(cfg.custom_questions) && cfg.custom_questions.length) {
+    const wrap = document.createElement('div');
+    wrap.id = 'h-custom-questions';
+    wrap.innerHTML = cfg.custom_questions.map((q, i) => `
+      <div class="form-group">
+        <label class="form-label">${String(q.label || 'Question').replace(/[<>]/g,'')}${q.required ? ' *' : ''}</label>
+        ${q.type === 'textarea'
+          ? `<textarea class="form-textarea h-custom-ans" data-label="${String(q.label||'').replace(/"/g,'&quot;')}" placeholder="Your answer..."></textarea>`
+          : `<input type="text" class="form-input h-custom-ans" data-label="${String(q.label||'').replace(/"/g,'&quot;')}" placeholder="Your answer..." />`}
+      </div>
+    `).join('');
+    const footer = document.querySelector('.hire-modal-footer');
+    if (footer && footer.parentNode) footer.parentNode.insertBefore(wrap, footer);
+  }
 }
 
 let shopData = null;

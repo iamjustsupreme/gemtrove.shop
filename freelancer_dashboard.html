@@ -191,6 +191,55 @@
     .switch input:checked + .slider { background: var(--accent); }
     .switch input:checked + .slider::before { transform: translateX(20px); }
 
+    /* ── DOMAIN STOREFRONT HERO & RESULTS ── */
+    .dom-hero {
+      background: var(--ink); color: #fff; border-radius: var(--r-lg); padding: 36px 34px;
+      margin-bottom: 20px; position: relative; overflow: hidden;
+    }
+    .dom-hero::before {
+      content: ''; position: absolute; top: -90px; right: -80px; width: 320px; height: 320px;
+      background: radial-gradient(circle, rgba(255,83,53,.28) 0%, transparent 70%); pointer-events: none;
+    }
+    .dom-hero h2 { font-family: var(--serif); font-size: clamp(24px, 3vw, 34px); font-weight: 600; margin-bottom: 8px; position: relative; }
+    .dom-hero p { color: rgba(255,255,255,.72); font-size: 14px; max-width: 560px; margin-bottom: 22px; position: relative; }
+    .dom-search-bar {
+      display: flex; align-items: center; background: #fff; border-radius: var(--pill);
+      padding: 6px 6px 6px 20px; gap: 10px; max-width: 680px; position: relative;
+      box-shadow: 0 14px 36px rgba(0,0,0,.28);
+    }
+    .dom-search-bar input {
+      flex: 1; border: none; outline: none; background: transparent; font-family: var(--mono);
+      font-size: 15px; color: var(--ink); font-weight: 500; min-width: 0;
+    }
+    .dom-tlds { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; position: relative; }
+    .dom-tld-chip {
+      padding: 5px 12px; border-radius: var(--pill); font-family: var(--mono); font-size: 12px; font-weight: 600;
+      background: rgba(255,255,255,.09); color: rgba(255,255,255,.88); border: 1px solid rgba(255,255,255,.14); cursor: pointer;
+    }
+    .dom-tld-chip:hover { background: rgba(255,83,53,.25); border-color: var(--accent); color: #fff; }
+    .dom-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      padding: 16px 18px; border-bottom: 1px solid var(--border); transition: background .12s;
+    }
+    .dom-row:last-child { border-bottom: none; }
+    .dom-row:hover { background: var(--bg); }
+    .dom-name { font-family: var(--mono); font-size: 15.5px; font-weight: 700; color: var(--ink); }
+    .dom-perks { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+    .dom-perk { font-size: 11px; color: var(--ink-2); background: var(--bg-alt); padding: 2px 8px; border-radius: var(--pill); }
+    .dom-price { text-align: right; }
+    .dom-price strong { font-family: var(--serif); font-size: 22px; display: block; line-height: 1.1; }
+    .dom-price small { font-size: 11px; color: var(--ink-3); }
+
+    /* ── HIRE FORM CHIP TAGS ── */
+    .chip-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .opt-chip {
+      display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px;
+      border-radius: var(--pill); background: var(--sand); color: var(--ink);
+      font-size: 12.5px; font-weight: 600;
+    }
+    .opt-chip button { border: none; background: none; color: var(--ink-2); cursor: pointer; font-weight: 800; font-size: 14px; line-height: 1; }
+    .opt-chip button:hover { color: var(--red); }
+
     .empty { padding: 34px 20px; text-align: center; color: var(--ink-3); font-size: 13.5px; }
     .mono { font-family: var(--mono); }
     .hidden { display: none !important; }
@@ -473,11 +522,70 @@
         </div>
       </section>
 
-      <!-- ══ 6. HIRE INQUIRIES ══ -->
+      <!-- ══ 6. HIRE INQUIRIES & CUSTOMIZABLE HIRE FORM ══ -->
       <section id="tab-inquiries" class="hidden">
-        <div class="card">
-          <div class="card-h"><div><h2>Client Hire Inquiries</h2></div></div>
-          <div style="overflow-x:auto"><table><thead><tr><th>Client</th><th>Brief</th><th>Budget</th><th>Deadline</th><th>Status</th><th>Action</th></tr></thead><tbody id="inquiriesBody"></tbody></table></div>
+        <div class="subtabs">
+          <button class="subtab active" onclick="showInqSub('inbox', this)">Client Inbox</button>
+          <button class="subtab" onclick="showInqSub('builder', this)">Customize Hire Form</button>
+        </div>
+
+        <div id="inq-inbox">
+          <div class="card">
+            <div class="card-h"><div><h2>Client Hire Inquiries</h2><p>Leads submitted through your custom portfolio form.</p></div></div>
+            <div style="overflow-x:auto"><table><thead><tr><th>Client</th><th>Brief</th><th>Budget</th><th>Deadline</th><th>Status</th><th>Action</th></tr></thead><tbody id="inquiriesBody"></tbody></table></div>
+          </div>
+        </div>
+
+        <div id="inq-builder" class="hidden">
+          <div class="card">
+            <div class="card-h">
+              <div><h2>Hire Me Form Builder</h2><p>Control whether the form appears, which fields clients see, and your exact Project Type options.</p></div>
+              <button class="btn btn-accent" onclick="saveHireFormConfig()"><i class="fa-solid fa-check"></i> Save Hire Form</button>
+            </div>
+
+            <div class="toggle-row" style="margin-bottom:16px">
+              <div><strong>Enable "Hire Me" Form on Portfolio</strong><div style="font-size:12.5px;color:var(--ink-2)">Turn off to hide the Hire Me button completely from your public page.</div></div>
+              <label class="switch"><input type="checkbox" id="hfEnabled" checked /><span class="slider"></span></label>
+            </div>
+
+            <div class="grid-3">
+              <div class="field"><label>CTA Button Label</label><input id="hfCta" placeholder="Hire Me" /></div>
+              <div class="field"><label>Modal Headline</label><input id="hfTitle" placeholder="Start a Project" /></div>
+              <div class="field"><label>Modal Subtitle</label><input id="hfSub" placeholder="Tell me about your project and timeline." /></div>
+            </div>
+
+            <div style="border-top:1px solid var(--border);padding-top:16px;margin-top:8px;margin-bottom:16px">
+              <label style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2);display:block;margin-bottom:10px">Field Visibility</label>
+              <div class="grid-2">
+                <div class="toggle-row"><span>Show <strong>Project Type</strong> Dropdown</span><label class="switch"><input type="checkbox" id="hfShowType" checked onchange="document.getElementById('hfTypeOptionsBox').classList.toggle('hidden', !this.checked)" /><span class="slider"></span></label></div>
+                <div class="toggle-row"><span>Show <strong>Budget Range</strong> (Min / Max)</span><label class="switch"><input type="checkbox" id="hfShowBudget" checked /><span class="slider"></span></label></div>
+                <div class="toggle-row"><span>Show <strong>Target Deadline</strong></span><label class="switch"><input type="checkbox" id="hfShowDeadline" checked /><span class="slider"></span></label></div>
+                <div class="toggle-row"><span>Show <strong>Phone Number</strong></span><label class="switch"><input type="checkbox" id="hfShowPhone" checked /><span class="slider"></span></label></div>
+                <div class="toggle-row"><span>Show <strong>File Attachments</strong></span><label class="switch"><input type="checkbox" id="hfShowFiles" checked /><span class="slider"></span></label></div>
+              </div>
+            </div>
+
+            <div id="hfTypeOptionsBox" style="border-top:1px solid var(--border);padding-top:16px;margin-bottom:16px">
+              <label style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2);display:block;margin-bottom:8px">Your Project Type Options</label>
+              <div style="display:flex;gap:8px;max-width:480px">
+                <input id="hfNewType" placeholder="Add option (e.g. Brand Identity, Webflow Build)…" onkeydown="if(event.key==='Enter'){event.preventDefault();addProjectTypeOpt();}" />
+                <button class="btn btn-ink btn-sm" type="button" onclick="addProjectTypeOpt()">+ Add</button>
+              </div>
+              <div class="chip-wrap" id="hfTypeChips"></div>
+            </div>
+
+            <div style="border-top:1px solid var(--border);padding-top:16px;margin-bottom:16px">
+              <label style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2);display:block;margin-bottom:8px">Custom Questions (Optional)</label>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;max-width:640px">
+                <input id="hfNewQ" style="flex:1;min-width:220px" placeholder="e.g. Link to your current website or Figma?" />
+                <select id="hfNewQType" style="width:140px"><option value="text">Short Text</option><option value="textarea">Paragraph</option></select>
+                <button class="btn btn-ink btn-sm" type="button" onclick="addCustomQuestion()">+ Add Question</button>
+              </div>
+              <div id="hfCustomQList" style="margin-top:10px;display:flex;flex-direction:column;gap:8px"></div>
+            </div>
+
+            <button class="btn btn-accent" onclick="saveHireFormConfig()"><i class="fa-solid fa-check"></i> Publish Form Settings</button>
+          </div>
         </div>
       </section>
 
@@ -504,24 +612,50 @@
         <div class="card"><div class="card-h"><div><h2>Published Testimonials</h2></div></div><div id="testimonialsList"></div></div>
       </section>
 
-      <!-- ══ 9. CUSTOM DOMAINS ══ -->
+      <!-- ══ 9. COMMERCIAL CUSTOM DOMAINS STOREFRONT ══ -->
       <section id="tab-domains" class="hidden">
-        <div class="card">
-          <div class="card-h"><div><h2>Register a Custom Domain</h2><p>Search and purchase directly via Porkbun API v3 — auto-connected to your portfolio.</p></div></div>
-          <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
-            <div class="field" style="flex:1;min-width:240px;margin:0"><label>Domain</label><input id="domSearch" placeholder="yourname.com" /></div>
-            <button class="btn btn-accent" onclick="searchDomain()">Check Availability</button>
+        <div class="dom-hero">
+          <div class="eyebrow" style="color:var(--accent)">Gemtrove Domains · Powered by Porkbun</div>
+          <h2>Claim your own corner of the web.</h2>
+          <p>Search and register a custom domain in seconds. Free WHOIS privacy, instant DNS configuration, and automatic HTTPS SSL included.</p>
+          <div class="dom-search-bar">
+            <i class="fa-solid fa-magnifying-glass" style="color:var(--ink-3)"></i>
+            <input id="domSearch" placeholder="Type your brand or name (e.g. korastudio)" onkeydown="if(event.key==='Enter')searchDomainMatrix()" />
+            <button class="btn btn-accent" id="domSearchBtn" onclick="searchDomainMatrix()">Search Domains</button>
           </div>
-          <div id="domResult" style="margin-top:14px"></div>
+          <div class="dom-tlds">
+            <span class="dom-tld-chip" onclick="quickTld('.com')">.com</span>
+            <span class="dom-tld-chip" onclick="quickTld('.studio')">.studio</span>
+            <span class="dom-tld-chip" onclick="quickTld('.shop')">.shop</span>
+            <span class="dom-tld-chip" onclick="quickTld('.design')">.design</span>
+            <span class="dom-tld-chip" onclick="quickTld('.co')">.co</span>
+            <span class="dom-tld-chip" onclick="quickTld('.io')">.io</span>
+          </div>
         </div>
-        <div class="card">
-          <div class="card-h"><div><h2>Connect Existing Domain</h2></div></div>
-          <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
-            <div class="field" style="flex:1;min-width:240px;margin:0"><label>Domain</label><input id="domConnect" placeholder="yourstudio.com" /></div>
-            <button class="btn btn-ink" onclick="connectDomain()">Connect</button>
-            <button class="btn" onclick="verifyDomain()">Verify DNS</button>
+
+        <div class="card hidden" id="domResultsCard" style="padding:0;overflow:hidden">
+          <div style="padding:16px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between">
+            <strong style="font-size:14.5px">Availability &amp; Pricing</strong>
+            <span style="font-size:12px;color:var(--ink-3)">Free WHOIS Privacy · Auto-SSL · 1-Click Connect</span>
           </div>
-          <div id="dnsBox" style="margin-top:14px;font-size:13px;color:var(--ink-2);line-height:1.8"></div>
+          <div id="domResult"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-h"><div><h2>Your Active Domain</h2><p>Connected directly to your portfolio.</p></div><span class="pill" id="domActiveStatus">None</span></div>
+            <div class="toggle-row" style="margin-bottom:14px">
+              <div><strong class="mono" id="domActiveName" style="font-size:15px">No custom domain yet</strong><div style="font-size:12px;color:var(--ink-3)">Your default gemtrove.shop/@handle always stays active</div></div>
+              <button class="btn btn-sm" onclick="verifyDomain()">Verify DNS</button>
+            </div>
+            <div id="dnsBox" style="font-size:12.5px;color:var(--ink-2);line-height:1.8"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-h"><div><h2>Connect a Domain You Already Own</h2><p>Bought a domain at Namecheap, GoDaddy, or Cloudflare? Link it here.</p></div></div>
+            <div class="field"><label>External Domain</label><input id="domConnect" class="mono" placeholder="yourdomain.com" /></div>
+            <button class="btn btn-ink" onclick="connectDomain()"><i class="fa-solid fa-link"></i> Connect External Domain</button>
+          </div>
         </div>
       </section>
 
@@ -594,7 +728,18 @@
     let shopDetails = null;
     let activeTheme = 'cream';
     let layoutState = [...DEFAULT_LAYOUT];
+    let hireFormState = {
+      enabled: true, cta_label: 'Hire Me', title: 'Work Inquiry',
+      subtitle: 'Submit your project details for a prompt response within 24 hours.',
+      show_phone: true, show_project_type: true, show_budget: true, show_deadline: true, show_attachments: true,
+      project_types: ['Brand Identity', 'Web Design', 'UI/UX Design', 'Consultation'],
+      custom_questions: []
+    };
     let anRevChart = null, anOrdChart = null, dragIndex = null;
+
+    if (location.search.includes('shop_id=')) {
+      history.replaceState({}, '', '/freelancer_dashboard.html');
+    }
 
     document.getElementById('pfColor').addEventListener('input', e => { document.getElementById('pfColorHex').value = e.target.value; });
 
@@ -620,8 +765,62 @@
     }
     function showThemeSub(sub, btn) {
       ['gallery','editor','upload'].forEach(k => document.getElementById('th-' + k).classList.toggle('hidden', k !== sub));
-      document.querySelectorAll('.subtab').forEach(b => b.classList.remove('active'));
+      btn.closest('.subtabs').querySelectorAll('.subtab').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
+    }
+    function showInqSub(sub, btn) {
+      ['inbox','builder'].forEach(k => document.getElementById('inq-' + k).classList.toggle('hidden', k !== sub));
+      btn.closest('.subtabs').querySelectorAll('.subtab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+    function renderHireFormBuilder() {
+      document.getElementById('hfEnabled').checked = hireFormState.enabled !== false;
+      document.getElementById('hfCta').value = hireFormState.cta_label || 'Hire Me';
+      document.getElementById('hfTitle').value = hireFormState.title || 'Work Inquiry';
+      document.getElementById('hfSub').value = hireFormState.subtitle || '';
+      document.getElementById('hfShowType').checked = hireFormState.show_project_type !== false;
+      document.getElementById('hfShowBudget').checked = hireFormState.show_budget !== false;
+      document.getElementById('hfShowDeadline').checked = hireFormState.show_deadline !== false;
+      document.getElementById('hfShowPhone').checked = hireFormState.show_phone !== false;
+      document.getElementById('hfShowFiles').checked = hireFormState.show_attachments !== false;
+      document.getElementById('hfTypeOptionsBox').classList.toggle('hidden', hireFormState.show_project_type === false);
+      document.getElementById('hfTypeChips').innerHTML = (hireFormState.project_types || []).map((opt, idx) =>
+        `<span class="opt-chip">${esc(opt)} <button type="button" onclick="removeProjectTypeOpt(${idx})">×</button></span>`
+      ).join('') || '<span style="font-size:12px;color:var(--ink-3)">No options yet — add your own above.</span>';
+      document.getElementById('hfCustomQList').innerHTML = (hireFormState.custom_questions || []).map((q, idx) =>
+        `<div class="toggle-row"><div><strong>${esc(q.label)}</strong> <span class="pill">${esc(q.type)}</span></div><button class="btn btn-sm btn-danger" onclick="removeCustomQuestion(${idx})">Remove</button></div>`
+      ).join('');
+    }
+    function addProjectTypeOpt() {
+      const inp = document.getElementById('hfNewType');
+      const v = inp.value.trim(); if (!v) return;
+      hireFormState.project_types = hireFormState.project_types || [];
+      hireFormState.project_types.push(v); inp.value = ''; renderHireFormBuilder();
+    }
+    function removeProjectTypeOpt(idx) { hireFormState.project_types.splice(idx, 1); renderHireFormBuilder(); }
+    function addCustomQuestion() {
+      const inp = document.getElementById('hfNewQ');
+      const v = inp.value.trim(); if (!v) return;
+      hireFormState.custom_questions = hireFormState.custom_questions || [];
+      hireFormState.custom_questions.push({ label: v, type: document.getElementById('hfNewQType').value });
+      inp.value = ''; renderHireFormBuilder();
+    }
+    function removeCustomQuestion(idx) { hireFormState.custom_questions.splice(idx, 1); renderHireFormBuilder(); }
+    async function saveHireFormConfig() {
+      hireFormState.enabled = document.getElementById('hfEnabled').checked;
+      hireFormState.cta_label = document.getElementById('hfCta').value.trim() || 'Hire Me';
+      hireFormState.title = document.getElementById('hfTitle').value.trim() || 'Work Inquiry';
+      hireFormState.subtitle = document.getElementById('hfSub').value.trim();
+      hireFormState.show_project_type = document.getElementById('hfShowType').checked;
+      hireFormState.show_budget = document.getElementById('hfShowBudget').checked;
+      hireFormState.show_deadline = document.getElementById('hfShowDeadline').checked;
+      hireFormState.show_phone = document.getElementById('hfShowPhone').checked;
+      hireFormState.show_attachments = document.getElementById('hfShowFiles').checked;
+      const r = await (await fetch('/api/update_shop_settings.php', {
+        method:'POST', headers: hdr(),
+        body: JSON.stringify({ shop_id: shopId, portfolio_layout_json: JSON.stringify({ sections: layoutState, hire_form: hireFormState }) })
+      })).json();
+      toast(r.message || 'Hire form saved!');
     }
 
     // ── REAL MEDIA UPLOAD (reads j.data.primary_url from api/upload_media.php) ──
@@ -746,7 +945,7 @@
         method:'POST', headers: hdr(),
         body: JSON.stringify({
           shop_id: shopId,
-          portfolio_layout_json: JSON.stringify(layoutState),
+          portfolio_layout_json: JSON.stringify({ sections: layoutState, hire_form: hireFormState }),
           primary_color: document.getElementById('pfColor').value,
           font_family: document.getElementById('pfFont').value,
         })
@@ -810,9 +1009,13 @@
         try {
           const parsed = typeof shopDetails.portfolio_layout_json === 'string' ? JSON.parse(shopDetails.portfolio_layout_json) : shopDetails.portfolio_layout_json;
           if (Array.isArray(parsed) && parsed.length) layoutState = parsed;
+          else if (parsed && typeof parsed === 'object') {
+            if (Array.isArray(parsed.sections) && parsed.sections.length) layoutState = parsed.sections;
+            if (parsed.hire_form) hireFormState = Object.assign({}, hireFormState, parsed.hire_form);
+          }
         } catch {}
       }
-      renderDndList(); renderBuiltinThemes();
+      renderDndList(); renderBuiltinThemes(); renderHireFormBuilder();
 
       let sl = shopDetails.social_links || {};
       if (typeof sl === 'string') { try { sl = JSON.parse(sl); } catch { sl = {}; } }
@@ -978,16 +1181,71 @@
         const r = await (await fetch('/api/domains.php?action=list&shop_id=' + shopId, { headers: hdr() })).json();
         if (r.status !== 'success') return;
         document.getElementById('domConnect').value = r.data.active_domain || '';
-        const recs = (r.data.dns_records || []).map(d => `<div><b>${d.type}</b> · <code class="mono">${d.host}</code> → <code class="mono">${d.value}</code></div>`).join('');
-        document.getElementById('dnsBox').innerHTML = `<div>Active Domain: <strong>${esc(r.data.active_domain||'None')}</strong> <span class="pill">${esc(r.data.domain_status)}</span></div><div style="margin-top:8px">${recs}</div>`;
+        document.getElementById('domActiveName').textContent = r.data.active_domain || 'No custom domain connected';
+        const st = r.data.domain_status || 'none';
+        const stEl = document.getElementById('domActiveStatus');
+        stEl.textContent = st; stEl.className = 'pill ' + (st === 'active' ? 'green' : (st === 'pending' ? 'amber' : ''));
+        const recs = (r.data.dns_records || []).map(d => `
+          <div class="toggle-row" style="margin-bottom:8px;padding:10px 14px">
+            <div><span class="pill accent">${d.type}</span> <code class="mono" style="margin-left:6px">${d.host}</code> → <code class="mono"><b>${d.value}</b></code></div>
+            <button class="btn btn-sm" onclick="navigator.clipboard?.writeText('${d.value}');toast('Copied ${d.value}')">Copy</button>
+          </div>
+        `).join('');
+        document.getElementById('dnsBox').innerHTML = recs;
       } catch {}
     }
-    async function searchDomain() {
-      const r = await (await fetch('/api/domains.php?action=search&domain=' + encodeURIComponent(document.getElementById('domSearch').value.trim()))).json();
+    function quickTld(tld) {
+      const inp = document.getElementById('domSearch');
+      const base = (inp.value.trim().split('.')[0] || (shopDetails?.slug || 'mybrand')).replace(/[^a-z0-9-]/gi, '').toLowerCase();
+      inp.value = base + tld;
+      searchDomainMatrix();
+    }
+    async function searchDomainMatrix() {
+      const raw = document.getElementById('domSearch').value.trim().toLowerCase();
+      if (!raw) { toast('Enter a domain or brand name'); return; }
+      const base = raw.split('.')[0].replace(/[^a-z0-9-]/g, '');
+      if (!base) { toast('Enter a valid name'); return; }
+      const requestedTld = raw.includes('.') ? ('.' + raw.split('.').slice(1).join('.')) : null;
+      const tlds = [...new Set([requestedTld, '.com', '.studio', '.shop', '.design', '.co', '.io'].filter(Boolean))].slice(0, 6);
+
+      const card = document.getElementById('domResultsCard');
       const box = document.getElementById('domResult');
-      if (r.status !== 'success') { box.innerHTML = `<span class="pill red">${esc(r.message)}</span>`; return; }
-      const d = r.data;
-      box.innerHTML = `<div class="toggle-row"><div><strong class="mono">${esc(d.domain)}</strong><div style="font-size:12.5px;color:var(--ink-2)">${d.available===true?'Available!':(d.available===false?'Taken':esc(d.message||''))} · $${d.retail_price}/yr</div></div>${d.available===true?`<button class="btn btn-accent btn-sm" onclick="registerDomain('${esc(d.domain)}')">Buy $${d.retail_price}/yr</button>`:''}</div>`;
+      const btn = document.getElementById('domSearchBtn');
+      card.classList.remove('hidden');
+      btn.disabled = true; btn.textContent = 'Searching…';
+      box.innerHTML = '<div class="empty">Checking live registrar availability across ' + tlds.length + ' extensions…</div>';
+
+      try {
+        const results = await Promise.all(tlds.map(async tld => {
+          const dom = base + tld;
+          const r = await (await fetch('/api/domains.php?action=search&domain=' + encodeURIComponent(dom))).json();
+          return { dom, tld, ok: r.status === 'success', data: r.data, msg: r.message };
+        }));
+
+        box.innerHTML = results.map((item, i) => {
+          const d = item.data || {};
+          const avail = d.available;
+          const badge = avail === true ? '<span class="pill green">Available</span>'
+            : (avail === false ? '<span class="pill">Taken</span>' : '<span class="pill amber">Est. Pricing</span>');
+          const popular = (i === 0 || item.tld === '.com') ? '<span class="pill accent">Popular</span>' : '';
+          return `<div class="dom-row">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="dom-name">${esc(item.dom)}</span>${badge}${popular}</div>
+              <div class="dom-perks"><span class="dom-perk">Free WHOIS Privacy</span><span class="dom-perk">Auto HTTPS SSL</span><span class="dom-perk">1-Click Portfolio Link</span></div>
+            </div>
+            <div style="display:flex;align-items:center;gap:16px">
+              <div class="dom-price"><strong>$${Number(d.retail_price || 14.99).toFixed(2)}</strong><small>per year</small></div>
+              ${avail === true
+                ? `<button class="btn btn-accent btn-sm" onclick="registerDomain('${esc(item.dom)}')">Register Now</button>`
+                : (avail === false ? `<button class="btn btn-sm" disabled style="opacity:.45">Unavailable</button>` : `<button class="btn btn-ink btn-sm" onclick="registerDomain('${esc(item.dom)}')">Register</button>`)}
+            </div>
+          </div>`;
+        }).join('');
+      } catch {
+        box.innerHTML = '<div class="empty">Could not reach domain registrar. Try again.</div>';
+      } finally {
+        btn.disabled = false; btn.textContent = 'Search Domains';
+      }
     }
     async function registerDomain(domain) { const r = await (await fetch('/api/domains.php?action=register', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, domain }) })).json(); toast(r.message); loadDomains(); loadShop(); }
     async function connectDomain() { const r = await (await fetch('/api/domains.php?action=connect', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, domain: document.getElementById('domConnect').value.trim() }) })).json(); toast(r.message); loadDomains(); }

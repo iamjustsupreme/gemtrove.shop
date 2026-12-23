@@ -1648,6 +1648,7 @@
         if (!shopId) { window.location.href = '/setup.html'; return; }
         localStorage.setItem('gt_shop_id', shopId);
         localStorage.setItem('gemtrove_shop_id', shopId);
+        if (location.search.includes('shop_id=')) history.replaceState({}, '', '/dashboard.html');
 
         loadData();
       } catch (e) { console.error('Dashboard init error:', e); }
