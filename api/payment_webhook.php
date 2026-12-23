@@ -3,7 +3,7 @@
  * payment_webhook.php — Unified signed webhooks for Paystack, Stripe, and FeclesPay
  * Fulfils orders strictly from verified server-to-server webhooks.
  */
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/bootstrap.php';
 
 $pdo     = get_pdo();
 $gateway = strtolower(trim($_GET['gateway'] ?? ''));

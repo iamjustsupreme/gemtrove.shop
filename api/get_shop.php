@@ -5,7 +5,7 @@ ini_set('display_errors', 0);
 error_reporting(0);
 
 try {
-    require_once __DIR__ . '/db.php';
+    require_once __DIR__ . '/bootstrap.php';
     set_cors_headers(['GET', 'OPTIONS']);
     $pdo = get_pdo();
 

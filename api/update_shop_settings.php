@@ -3,7 +3,7 @@
  * Gemtrove - Update Shop Settings API
  */
 
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/bootstrap.php';
 set_cors_headers(['POST', 'OPTIONS']);
 
 $input = get_json_input();

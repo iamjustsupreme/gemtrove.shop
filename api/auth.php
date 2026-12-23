@@ -15,7 +15,7 @@
  *   POST /api/auth.php?action=forgot_password  (returns SocialGem reset URL)
  */
 
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/bootstrap.php';
 set_cors_headers(['GET', 'POST', 'OPTIONS']);
 
 const SG_LOGIN_API    = 'https://socialgem.net/appsignin.php';

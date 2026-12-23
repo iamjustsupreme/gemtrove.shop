@@ -6,8 +6,7 @@
   "repo": "iamjustsupreme/gemtrove.shop",
   "released_at": "2026-12-23",
   "changelog": [
-    "Rebuilt login.html natively in Gemtrove's paper/ink/vermilion editorial design system",
-    "Added exact SocialGem endpoint wiring, live username suggestions & existing-email auto-login fallback",
+    "v3.0.1: Added api/bootstrap.php resilient helper layer so gitignored api/db.php on servers never triggers undefined function errors (e.g. set_cors_headers)",
     "Unified SocialGem SSO authentication (login, signup, live username check)",
     "FeclesPay crypto gateway integration (NG sellers & freelancers only, signed HMAC-SHA256 webhooks)",
     "Dedicated Freelancer Studio & Portfolio Builder (separate from seller dashboard)",

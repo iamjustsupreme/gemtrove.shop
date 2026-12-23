@@ -12,7 +12,7 @@
  *   POST ?action=verify_dns                  -> check A/CNAME DNS propagation
  *   GET  ?action=admin_list                  -> (admin) all domain orders
  */
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/bootstrap.php';
 set_cors_headers(['GET', 'POST', 'OPTIONS']);
 
 $pdo    = get_pdo();

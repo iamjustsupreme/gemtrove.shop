@@ -4,7 +4,7 @@
  * Recalculates prices server-side, stores affiliate attribution, does NOT credit
  * merchant balances until payment webhook verifies (for online/crypto gateways).
  */
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/bootstrap.php';
 set_cors_headers(['POST', 'OPTIONS']);
 
 $pdo   = get_pdo();

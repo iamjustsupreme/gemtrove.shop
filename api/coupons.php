@@ -3,7 +3,7 @@
  * Gemtrove - Unified Coupons API (Consolidated on `coupons` table)
  * Fixes the split between `coupons` (dashboard) and `promotions_coupons` (checkout).
  */
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/bootstrap.php';
 set_cors_headers(['GET', 'POST', 'OPTIONS']);
 
 $pdo    = get_pdo();

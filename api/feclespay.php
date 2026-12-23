@@ -16,7 +16,7 @@
  *   GET  ?action=payout_estimate -> (admin) preview payout fee
  *   POST ?action=payout_create  -> (admin) create crypto payout with withdrawal key
  */
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/bootstrap.php';
 set_cors_headers(['GET', 'POST', 'OPTIONS']);
 
 $pdo    = get_pdo();

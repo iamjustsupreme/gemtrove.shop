@@ -3,7 +3,7 @@
  * Gemtrove - Full Affiliate Network API
  * Rules: $50.00 minimum payout threshold, Net 30 settlement window.
  */
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/bootstrap.php';
 set_cors_headers(['GET', 'POST', 'OPTIONS']);
 
 $pdo    = get_pdo();

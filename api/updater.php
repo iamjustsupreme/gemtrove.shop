@@ -18,7 +18,7 @@
  *   GET  ?action=history        -> view past update logs
  *   POST ?action=run_migration  -> run migration_v3_complete.sql safely (idempotent)
  */
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/bootstrap.php';
 set_cors_headers(['GET', 'POST', 'OPTIONS']);
 
 $pdo    = get_pdo();
