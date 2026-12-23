@@ -547,7 +547,7 @@
   <div class="left-preview">
     <div class="preview-card" id="preview-card">
       <div class="preview-frame-bar">
-        <span class="preview-frame-url" id="preview-frame-url">yourstore.gemtrove.shop</span>
+        <span class="preview-frame-url" id="preview-frame-url">gemtrove.shop/@yourstore</span>
         <span class="preview-frame-status">Live · ₦0/mo</span>
       </div>
 
@@ -637,7 +637,7 @@
   <div class="step-content" id="step-2">
     <div class="step-num">Step 02 of 06</div>
     <h2 class="step-h2">What's your <em>store called?</em></h2>
-    <p class="step-sub">Give your brand a name and claim your free storefront subdomain.</p>
+    <p class="step-sub">Give your brand a name and claim your free <strong>gemtrove.shop/@handle</strong> link.</p>
 
     <div class="form-group">
       <label class="form-label">Store Name *</label>
@@ -645,7 +645,7 @@
       <div class="form-error" id="name-error">Please enter at least 3 characters</div>
       <div class="url-preview" id="url-preview">
         <i class="fa-solid fa-lock"></i>
-        <span><strong id="url-slug">yourstore</strong>.gemtrove.shop</span>
+        <span>gemtrove.shop/@<strong id="url-slug">yourstore</strong></span>
       </div>
     </div>
 
@@ -803,7 +803,7 @@
 
       <div class="live-url-box" id="live-url-box">
         <i class="fa-solid fa-lock"></i>
-        <span id="live-store-url">yourstore.gemtrove.shop</span>
+        <span id="live-store-url">gemtrove.shop/@yourstore</span>
       </div>
 
       <div style="display:flex; flex-direction:column; gap:12px; max-width:340px; margin:0 auto;">
@@ -836,9 +836,9 @@ let activationPrice = '₦0/month';
 function buildStoreUrl(slug, shopId) {
   const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
   if (slug && !isLocal) {
-    return `https://${slug}.gemtrove.shop`;
+    return `https://gemtrove.shop/@${slug}`;
   }
-  return slug ? `/shop.html?slug=${encodeURIComponent(slug)}` : `/shop.html?shop=${shopId}`;
+  return slug ? `/@${encodeURIComponent(slug)}` : `/shop.html?shop=${shopId}`;
 }
 
 async function fetchCountry() {
@@ -916,7 +916,7 @@ window.addEventListener('DOMContentLoaded', async () => {
           const liveUrl = buildStoreUrl(resolvedSlug, shopId);
           document.getElementById('go-dashboard').href = `/dashboard.html?shop_id=${shopId}`;
           document.getElementById('view-store').href = liveUrl;
-          document.getElementById('live-store-url').textContent = resolvedSlug ? `${resolvedSlug}.gemtrove.shop` : liveUrl;
+          document.getElementById('live-store-url').textContent = resolvedSlug ? `gemtrove.shop/@${resolvedSlug}` : liveUrl;
           showStep(7);
           document.getElementById('progress-fill').style.width = '100%';
           return;
@@ -996,7 +996,7 @@ function updatePreviewName(val) {
   document.getElementById('preview-name').textContent = val || 'Your Store';
   document.getElementById('preview-logo').textContent = val ? val.charAt(0).toUpperCase() : 'G';
   document.getElementById('url-slug').textContent = slug;
-  document.getElementById('preview-frame-url').textContent = `${slug}.gemtrove.shop`;
+  document.getElementById('preview-frame-url').textContent = `gemtrove.shop/@${slug}`;
 }
 
 function validateStep2() {
@@ -1088,7 +1088,7 @@ function renderReview() {
   const rows = [
     ['Account Type', isPortfolio ? 'Freelancer Portfolio' : 'Business Store'],
     ['Store Name', state.name || '(not set)'],
-    ['Store Link', `${slug}.gemtrove.shop`],
+    ['Store Link', `gemtrove.shop/@${slug}`],
     ['Theme', state.theme.charAt(0).toUpperCase() + state.theme.slice(1)],
     ['Currency', state.currency],
     ['Monthly Plan', `<span style="color:var(--green);">Free (${activationPrice})</span>`],
@@ -1161,7 +1161,7 @@ async function launchShop() {
     const liveUrl = buildStoreUrl(state.slug, state.shopId);
     document.getElementById('go-dashboard').href = `/dashboard.html?shop_id=${state.shopId}`;
     document.getElementById('view-store').href = liveUrl;
-    document.getElementById('live-store-url').textContent = state.slug ? `${state.slug}.gemtrove.shop` : liveUrl;
+    document.getElementById('live-store-url').textContent = state.slug ? `gemtrove.shop/@${state.slug}` : liveUrl;
     showStep(7);
     document.getElementById('progress-fill').style.width = '100%';
 
