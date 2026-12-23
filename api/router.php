@@ -43,6 +43,19 @@ $targetFile = ($shop['mode'] === 'portfolio')
     ? dirname(__DIR__) . '/portfolio.html'
     : dirname(__DIR__) . '/shop.html';
 
+// Respect active custom uploaded HTML theme if present
+try {
+    $ctStmt = $pdo->prepare("SELECT file_path FROM custom_themes WHERE shop_id = ? AND is_active = 1 ORDER BY theme_id DESC LIMIT 1");
+    $ctStmt->execute([$shop['shop_id']]);
+    $ctPath = $ctStmt->fetchColumn();
+    if ($ctPath) {
+        $candidate = dirname(__DIR__) . '/' . ltrim($ctPath, '/');
+        if (is_file($candidate)) {
+            $targetFile = $candidate;
+        }
+    }
+} catch (Throwable $e) {}
+
 if (!is_file($targetFile)) {
     http_response_code(500);
     echo 'Template missing.';

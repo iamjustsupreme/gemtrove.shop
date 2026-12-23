@@ -369,7 +369,61 @@
 
 <script>
 const params = new URLSearchParams(location.search);
-const shopId = params.get('shop') || params.get('shop_id') || 1;
+const resolvedShopId = window.__GEMTROVE_SHOP_ID__ || params.get('shop') || params.get('shop_id') || '';
+const resolvedSlug = window.__GEMTROVE_SLUG__ || params.get('slug') || (location.pathname.startsWith('/@') ? location.pathname.slice(2).split('/')[0] : '');
+let shopId = resolvedShopId || 1;
+
+const PORTFOLIO_THEMES = {
+  cream: { bg:'#F7F5F0', surface:'#FFFFFF', ink:'#1C1B1A', ink2:'#5A5856', border:'rgba(28,27,26,0.1)' },
+  noir:  { bg:'#0B0B0E', surface:'#15151A', ink:'#F4F4F5', ink2:'#A1A1AA', border:'rgba(255,255,255,0.1)' },
+  slate: { bg:'#0F172A', surface:'#1E293B', ink:'#F8FAFC', ink2:'#94A3B8', border:'rgba(255,255,255,0.1)' },
+  bloom: { bg:'#FDF2F4', surface:'#FFFFFF', ink:'#2A181D', ink2:'#735059', border:'rgba(42,24,29,0.1)' },
+  neo:   { bg:'#FFFBF0', surface:'#FFFFFF', ink:'#111111', ink2:'#444444', border:'rgba(17,17,17,0.18)' },
+  vivid: { bg:'#F5F3FF', surface:'#FFFFFF', ink:'#1E1B4B', ink2:'#4C1D95', border:'rgba(30,27,75,0.12)' },
+};
+
+function applyPortfolioTheme(shop) {
+  const t = PORTFOLIO_THEMES[shop.theme || shop.portfolio_theme || 'cream'] || PORTFOLIO_THEMES.cream;
+  const r = document.documentElement.style;
+  r.setProperty('--bg', t.bg);
+  r.setProperty('--bg-card', t.surface);
+  r.setProperty('--surface', t.surface);
+  r.setProperty('--ink', t.ink);
+  r.setProperty('--ink-1', t.ink);
+  r.setProperty('--ink-2', t.ink2);
+  r.setProperty('--ink-3', t.ink2);
+  r.setProperty('--border', t.border);
+  if (shop.primary_color) {
+    r.setProperty('--accent', shop.primary_color);
+  }
+  document.body.style.background = t.bg;
+  document.body.style.color = t.ink;
+  if (shop.font_family) {
+    document.body.style.fontFamily = `'${shop.font_family}', 'Plus Jakarta Sans', system-ui, sans-serif`;
+  }
+}
+
+function applyPortfolioLayout(shop) {
+  if (!shop.portfolio_layout_json) return;
+  let layout = shop.portfolio_layout_json;
+  if (typeof layout === 'string') { try { layout = JSON.parse(layout); } catch { return; } }
+  if (!Array.isArray(layout) || !layout.length) return;
+  const footer = document.querySelector('footer.port-footer');
+  if (!footer || !footer.parentNode) return;
+  const map = {
+    hero: document.querySelector('.hero-section, #hero, header.hero'),
+    work: document.getElementById('work'),
+    services: document.getElementById('services'),
+    testimonials: document.getElementById('testimonials'),
+    contact: document.getElementById('contact'),
+  };
+  layout.forEach(sec => {
+    const el = map[sec.id];
+    if (!el) return;
+    el.style.display = sec.visible === false ? 'none' : '';
+    footer.parentNode.insertBefore(el, footer);
+  });
+}
 
 let shopData = null;
 let allPortfolioItems = [];
@@ -379,18 +433,25 @@ let hireFileUrls = [];
 
 async function loadPortfolio() {
   try {
-    const res = await fetch('/api/get_shop.php?shop_id=' + shopId);
+    const query = resolvedShopId
+      ? ('shop_id=' + encodeURIComponent(resolvedShopId))
+      : (resolvedSlug ? ('slug=' + encodeURIComponent(resolvedSlug)) : ('shop_id=' + encodeURIComponent(shopId)));
+    const res = await fetch('/api/get_shop.php?' + query);
     const data = await res.json();
     if (data.status !== 'success') throw new Error(data.message);
 
     shopData = data.data;
     const shop = shopData.shop_details;
+    shopId = shop.shop_id || shopId;
     allPortfolioItems = shopData.portfolio_items || [];
 
-    if (shop.mode === 'store') {
-      window.location.href = '/shop.html?shop=' + shopId;
+    if (shop.mode === 'storefront' || shop.mode === 'store') {
+      window.location.href = shop.slug ? ('/@' + shop.slug) : ('/shop.html?shop=' + shopId);
       return;
     }
+
+    applyPortfolioTheme(shop);
+    applyPortfolioLayout(shop);
 
     document.title = (shop.name || 'Portfolio') + ' — Gemtrove';
 

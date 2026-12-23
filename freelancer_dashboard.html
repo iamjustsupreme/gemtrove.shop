@@ -16,215 +16,217 @@
       --bg-alt: #EFECE6;
       --card: #FFFFFF;
       --ink: #1C1B1A;
-      --ink-light: #5A5856;
-      --ink-muted: #8A847D;
+      --ink-2: #57534E;
+      --ink-3: #8A847D;
       --accent: #FF5335;
       --accent-hover: #E33E20;
-      --bento-1: #F4E8D8;
-      --bento-2: #E8EDDF;
-      --bento-3: #1C1B1A;
-      --bento-4: #FAD4D4;
-      --border: rgba(28, 27, 26, 0.1);
-      --border-strong: rgba(28, 27, 26, 0.18);
+      --sand: #F4E8D8;
+      --sage: #E8EDDF;
+      --blush: #FAD4D4;
+      --border: rgba(28, 27, 26, 0.09);
+      --border-strong: rgba(28, 27, 26, 0.17);
       --green: #16794F;
       --green-bg: #E8F5EE;
       --amber: #A66A00;
       --amber-bg: #FFF6E0;
       --red: #C5221F;
       --red-bg: #FDE8E8;
-      --radius-lg: 22px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --radius-pill: 999px;
+      --r-lg: 20px;
+      --r-md: 14px;
+      --r-sm: 10px;
+      --pill: 999px;
       --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
       --serif: 'Playfair Display', Georgia, serif;
       --mono: 'JetBrains Mono', monospace;
     }
 
     html, body { min-height: 100%; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
-    body::after {
-      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999;
-      background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="n"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23n)" opacity="0.035"/%3E%3C/svg%3E');
-    }
+    .app { display: flex; min-height: 100vh; }
 
-    .layout { display: flex; min-height: 100vh; }
-
-    /* ── EDITORIAL SIDEBAR ── */
+    /* ── SIDEBAR ── */
     aside {
-      width: 264px; flex-shrink: 0; position: sticky; top: 0; height: 100vh;
+      width: 256px; flex-shrink: 0; position: sticky; top: 0; height: 100vh;
       background: var(--card); border-right: 1px solid var(--border);
-      display: flex; flex-direction: column; padding: 26px 18px; overflow-y: auto;
+      display: flex; flex-direction: column; padding: 22px 14px; overflow-y: auto;
     }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); padding: 0 8px 22px; border-bottom: 1px solid var(--border); margin-bottom: 16px; }
-    .brand-mark { font-family: var(--serif); font-size: 23px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand { display: flex; align-items: center; justify-content: space-between; padding: 2px 10px 18px; border-bottom: 1px solid var(--border); margin-bottom: 14px; text-decoration: none; color: var(--ink); }
+    .brand-mark { font-family: var(--serif); font-size: 22px; font-weight: 700; letter-spacing: -0.02em; }
     .brand-mark em { color: var(--accent); font-style: italic; }
-    .studio-tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: rgba(255,83,53,.1); padding: 2px 8px; border-radius: var(--radius-pill); margin-top: 2px; }
+    .brand-tag { font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); background: rgba(255,83,53,.1); padding: 3px 8px; border-radius: var(--pill); }
 
-    .nav-label { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--ink-muted); padding: 12px 12px 6px; }
+    .nav-group { font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-3); padding: 12px 12px 5px; }
     .nav-btn {
-      width: 100%; border: none; background: transparent; color: var(--ink-light);
-      padding: 10px 13px; border-radius: var(--radius-sm); cursor: pointer;
-      display: flex; align-items: center; gap: 11px; font-family: inherit;
-      font-size: 13.5px; font-weight: 600; text-align: left; margin-bottom: 2px;
-      transition: all .15s ease;
+      width: 100%; border: none; background: transparent; color: var(--ink-2);
+      padding: 9px 12px; border-radius: var(--r-sm); cursor: pointer;
+      display: flex; align-items: center; gap: 10px; font-family: inherit;
+      font-size: 13.5px; font-weight: 600; text-align: left; margin-bottom: 2px; transition: .15s;
     }
-    .nav-btn i { width: 16px; text-align: center; opacity: 0.72; }
+    .nav-btn i { width: 16px; text-align: center; font-size: 13px; opacity: .7; }
     .nav-btn:hover { background: var(--bg); color: var(--ink); }
     .nav-btn.active { background: var(--ink); color: #fff; }
     .nav-btn.active i { color: var(--accent); opacity: 1; }
-    .nav-count { margin-left: auto; background: var(--accent); color: #fff; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: var(--radius-pill); }
+    .nav-badge { margin-left: auto; background: var(--accent); color: #fff; font-size: 10.5px; font-weight: 700; padding: 1px 7px; border-radius: var(--pill); }
 
-    .side-footer { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
-    .live-chip {
+    .side-footer { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 7px; }
+    .live-pill {
       display: flex; align-items: center; justify-content: space-between; gap: 8px;
-      padding: 10px 12px; border-radius: var(--radius-sm); background: var(--bento-1);
+      padding: 10px 12px; border-radius: var(--r-sm); background: var(--sand);
       color: var(--ink); text-decoration: none; font-size: 12.5px; font-weight: 700;
-      border: 1px solid rgba(28,27,26,.08);
     }
-    .live-chip:hover { background: #EEDEC8; }
-    .live-chip .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+    .live-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
 
     /* ── MAIN WORKSPACE ── */
-    main { flex: 1; padding: 34px 42px 80px; max-width: 1260px; min-width: 0; }
-    .topbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 18px; margin-bottom: 28px; flex-wrap: wrap; }
-    .eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
-    h1.page-title { font-family: var(--serif); font-size: clamp(28px, 3.2vw, 38px); font-weight: 600; letter-spacing: -0.02em; line-height: 1.1; }
-    .page-sub { color: var(--ink-light); font-size: 14px; margin-top: 6px; }
-    .actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    main { flex: 1; padding: 30px 40px 80px; max-width: 1280px; min-width: 0; }
+    .topbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 26px; flex-wrap: wrap; }
+    .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
+    h1.title { font-family: var(--serif); font-size: clamp(26px, 3vw, 34px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+    .subtitle { color: var(--ink-2); font-size: 13.5px; margin-top: 4px; }
 
+    /* ── BUTTONS ── */
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 10px 18px; border-radius: var(--radius-pill); font-family: inherit;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      padding: 9px 17px; border-radius: var(--pill); font-family: inherit;
       font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none;
-      border: 1px solid var(--border-strong); background: var(--card); color: var(--ink);
-      transition: all .15s ease;
+      border: 1px solid var(--border-strong); background: var(--card); color: var(--ink); transition: .15s;
     }
     .btn:hover { background: var(--bg-alt); }
     .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .btn-accent:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+    .btn-accent:hover { background: var(--accent-hover); }
     .btn-ink { background: var(--ink); color: #fff; border-color: var(--ink); }
-    .btn-ink:hover { opacity: 0.92; }
+    .btn-ink:hover { opacity: .9; }
     .btn-danger { background: var(--red-bg); color: var(--red); border-color: rgba(197,34,31,.2); }
     .btn-sm { padding: 6px 12px; font-size: 12px; }
 
-    /* ── BENTO KPI GRID ── */
-    .bento-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
-    .kpi { border-radius: var(--radius-lg); padding: 22px; border: 1px solid var(--border); }
-    .kpi.sand { background: var(--bento-1); }
-    .kpi.sage { background: var(--bento-2); }
-    .kpi.dark { background: var(--bento-3); color: #fff; }
-    .kpi.blush { background: var(--bento-4); }
-    .kpi-label { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; opacity: 0.72; }
-    .kpi-val { font-family: var(--serif); font-size: 32px; font-weight: 700; margin-top: 8px; line-height: 1.1; }
-    .kpi-sub { font-size: 12px; margin-top: 6px; opacity: 0.75; font-weight: 500; }
+    /* ── CARDS & GRIDS ── */
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+    .kpi-grid-6 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 22px; }
+    .kpi { border-radius: var(--r-lg); padding: 20px; border: 1px solid var(--border); background: var(--card); }
+    .kpi.sand { background: var(--sand); }
+    .kpi.sage { background: var(--sage); }
+    .kpi.dark { background: var(--ink); color: #fff; }
+    .kpi.blush { background: var(--blush); }
+    .kpi-l { font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; opacity: .7; }
+    .kpi-v { font-family: var(--serif); font-size: 30px; font-weight: 700; margin-top: 6px; line-height: 1.1; }
+    .kpi-s { font-size: 12px; margin-top: 6px; opacity: .75; }
 
-    /* ── CARDS & FORMS ── */
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 18px; }
-    .card-head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 18px; flex-wrap: wrap; }
-    .card-head h2 { font-family: var(--serif); font-size: 21px; font-weight: 600; }
-    .card-head p { font-size: 13px; color: var(--ink-light); margin-top: 2px; }
-
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 24px; margin-bottom: 18px; }
+    .card-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
+    .card-h h2 { font-family: var(--serif); font-size: 20px; font-weight: 600; }
+    .card-h p { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
     .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+
+    /* ── SUB-TABS ── */
+    .subtabs { display: flex; gap: 6px; border-bottom: 1px solid var(--border); margin-bottom: 20px; flex-wrap: wrap; }
+    .subtab { border: none; background: none; padding: 10px 16px; font-family: inherit; font-size: 13.5px; font-weight: 700; color: var(--ink-3); cursor: pointer; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+    .subtab.active { color: var(--ink); border-bottom-color: var(--accent); }
+
+    /* ── FORMS & MEDIA DROPZONES ── */
     .field { margin-bottom: 14px; }
-    .field label { display: block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-light); margin-bottom: 6px; }
+    .field label { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); margin-bottom: 6px; }
     .field input, .field select, .field textarea {
       width: 100%; background: var(--bg); border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm); padding: 11px 13px; font-family: inherit;
-      font-size: 14px; color: var(--ink); outline: none; transition: border-color .15s;
+      border-radius: var(--r-sm); padding: 10px 13px; font-family: inherit; font-size: 14px; color: var(--ink); outline: none;
     }
     .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--accent); background: #fff; }
-    .field textarea { min-height: 100px; resize: vertical; line-height: 1.5; }
-    .slug-input { display: flex; align-items: center; background: var(--bg); border: 1px solid var(--border-strong); border-radius: var(--radius-sm); overflow: hidden; }
-    .slug-prefix { padding: 11px 12px; background: var(--bg-alt); font-family: var(--mono); font-size: 12.5px; color: var(--ink-light); border-right: 1px solid var(--border); white-space: nowrap; }
-    .slug-input input { border: none; border-radius: 0; font-family: var(--mono); font-size: 13.5px; background: transparent; }
+    .field textarea { min-height: 96px; resize: vertical; line-height: 1.5; }
+    .slug-box { display: flex; align-items: center; background: var(--bg); border: 1px solid var(--border-strong); border-radius: var(--r-sm); overflow: hidden; }
+    .slug-box span { padding: 10px 12px; background: var(--bg-alt); font-family: var(--mono); font-size: 12.5px; color: var(--ink-2); border-right: 1px solid var(--border); }
+    .slug-box input { border: none; background: transparent; font-family: var(--mono); }
 
-    .upload-row { display: flex; gap: 10px; align-items: center; }
-    .avatar-preview { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 1px solid var(--border); background: var(--bg-alt); flex-shrink: 0; }
-    .banner-preview { width: 100%; height: 110px; border-radius: var(--radius-sm); object-fit: cover; border: 1px solid var(--border); background: var(--bg-alt); margin-top: 8px; display: none; }
-
-    /* ── THEME SWATCHES ── */
-    .theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 10px; margin-top: 6px; }
-    .theme-swatch {
-      border: 2px solid var(--border); border-radius: var(--radius-md); padding: 10px;
-      cursor: pointer; background: var(--bg); text-align: center; transition: all .15s;
+    .dropzone {
+      border: 2px dashed var(--border-strong); border-radius: var(--r-md); background: var(--bg);
+      padding: 20px; text-align: center; cursor: pointer; transition: .15s; position: relative;
     }
-    .theme-swatch:hover { border-color: var(--ink); }
-    .theme-swatch.selected { border-color: var(--accent); background: #fff; box-shadow: 0 4px 14px rgba(255,83,53,.14); }
-    .theme-dot { height: 34px; border-radius: 8px; margin-bottom: 8px; border: 1px solid rgba(0,0,0,.08); }
-    .theme-swatch span { font-size: 12px; font-weight: 700; display: block; }
+    .dropzone:hover, .dropzone.drag { border-color: var(--accent); background: rgba(255,83,53,.04); }
+    .dropzone img { max-height: 120px; max-width: 100%; border-radius: 10px; object-fit: cover; margin-bottom: 10px; display: none; }
+    .dropzone .dz-text { font-size: 13px; font-weight: 600; color: var(--ink-2); }
+    .dropzone .dz-sub { font-size: 11.5px; color: var(--ink-3); margin-top: 3px; }
+
+    /* ── WORDPRESS-STYLE THEME GALLERY ── */
+    .wp-theme-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+    .wp-theme { border: 2px solid var(--border); border-radius: var(--r-md); overflow: hidden; background: var(--card); transition: .18s; display: flex; flex-direction: column; }
+    .wp-theme.active { border-color: var(--accent); box-shadow: 0 8px 24px rgba(255,83,53,.14); }
+    .wp-preview { height: 156px; padding: 14px; display: flex; flex-direction: column; justify-content: space-between; position: relative; border-bottom: 1px solid var(--border); }
+    .wp-preview-bar { display: flex; gap: 5px; }
+    .wp-preview-bar span { width: 7px; height: 7px; border-radius: 50%; opacity: .45; background: currentColor; }
+    .wp-preview-hero { font-family: var(--serif); font-size: 20px; font-weight: 700; line-height: 1.15; }
+    .wp-preview-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .wp-preview-cards div { height: 28px; border-radius: 5px; opacity: .22; background: currentColor; }
+    .wp-meta { padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .wp-meta strong { font-size: 14.5px; display: block; }
+    .wp-meta small { font-size: 11.5px; color: var(--ink-3); }
+
+    /* ── DRAG & DROP LAYOUT EDITOR ── */
+    .dnd-list { display: flex; flex-direction: column; gap: 10px; }
+    .dnd-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 16px; border-radius: var(--r-md); background: var(--bg);
+      border: 1px solid var(--border-strong); cursor: grab; transition: .15s;
+    }
+    .dnd-item.dragging { opacity: .45; border-style: dashed; border-color: var(--accent); }
+    .dnd-left { display: flex; align-items: center; gap: 12px; }
+    .dnd-handle { color: var(--ink-3); font-size: 14px; cursor: grab; }
 
     /* ── TABLES & PILLS ── */
     table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th { text-align: left; padding: 10px 12px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); border-bottom: 1px solid var(--border); }
-    td { padding: 13px 12px; border-bottom: 1px solid rgba(28,27,26,.06); vertical-align: middle; }
-    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: var(--radius-pill); font-size: 11.5px; font-weight: 700; background: var(--bg-alt); color: var(--ink-light); }
+    th { text-align: left; padding: 10px 12px; font-size: 10.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); border-bottom: 1px solid var(--border); }
+    td { padding: 12px; border-bottom: 1px solid rgba(28,27,26,.06); vertical-align: middle; }
+    .pill { display: inline-flex; align-items: center; gap: 5px; padding: 3px 10px; border-radius: var(--pill); font-size: 11px; font-weight: 700; background: var(--bg-alt); color: var(--ink-2); }
     .pill.green { background: var(--green-bg); color: var(--green); }
     .pill.amber { background: var(--amber-bg); color: var(--amber); }
     .pill.red { background: var(--red-bg); color: var(--red); }
     .pill.accent { background: rgba(255,83,53,.12); color: var(--accent); }
 
-    .item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
-    .p-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column; }
+    .item-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+    .p-card { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-md); overflow: hidden; display: flex; flex-direction: column; }
     .p-card img { width: 100%; height: 150px; object-fit: cover; background: var(--bg-alt); }
     .p-card .body { padding: 14px; flex: 1; display: flex; flex-direction: column; gap: 6px; }
 
-    .toggle-box {
-      display: flex; align-items: center; justify-content: space-between; gap: 14px;
-      padding: 15px 18px; border-radius: var(--radius-md); background: var(--bg); border: 1px solid var(--border);
-    }
-    .switch { position: relative; width: 46px; height: 26px; flex-shrink: 0; }
+    .toggle-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 15px 18px; border-radius: var(--r-md); background: var(--bg); border: 1px solid var(--border); }
+    .switch { position: relative; width: 44px; height: 24px; flex-shrink: 0; }
     .switch input { opacity: 0; width: 0; height: 0; }
     .slider { position: absolute; inset: 0; background: #D1CEC7; border-radius: 99px; cursor: pointer; transition: .2s; }
-    .slider::before { content: ''; position: absolute; width: 20px; height: 20px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: .2s; }
+    .slider::before { content: ''; position: absolute; width: 18px; height: 18px; left: 3px; bottom: 3px; background: #fff; border-radius: 50%; transition: .2s; }
     .switch input:checked + .slider { background: var(--accent); }
     .switch input:checked + .slider::before { transform: translateX(20px); }
 
-    .empty { padding: 36px 20px; text-align: center; color: var(--ink-muted); font-size: 14px; }
-    .empty i { font-size: 28px; display: block; margin-bottom: 10px; opacity: 0.45; }
+    .empty { padding: 34px 20px; text-align: center; color: var(--ink-3); font-size: 13.5px; }
     .mono { font-family: var(--mono); }
     .hidden { display: none !important; }
-    .toast { position: fixed; bottom: 24px; right: 24px; background: var(--ink); color: #fff; padding: 12px 20px; border-radius: var(--radius-pill); font-size: 13px; font-weight: 600; box-shadow: 0 12px 30px rgba(0,0,0,.22); z-index: 10000; }
+    .toast { position: fixed; bottom: 24px; right: 24px; background: var(--ink); color: #fff; padding: 12px 20px; border-radius: var(--pill); font-size: 13px; font-weight: 600; box-shadow: 0 12px 30px rgba(0,0,0,.22); z-index: 10000; }
 
-    @media (max-width: 1024px) {
-      .bento-kpis { grid-template-columns: repeat(2, 1fr); }
-      .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    }
-    @media (max-width: 820px) {
-      .layout { flex-direction: column; }
-      aside { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid var(--border); }
-      main { padding: 20px 18px 60px; }
-    }
+    @media (max-width: 1080px) { .kpi-grid, .kpi-grid-6 { grid-template-columns: repeat(2, 1fr); } .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 820px) { .app { flex-direction: column; } aside { width: 100%; height: auto; position: relative; border-right: none; border-bottom: 1px solid var(--border); } main { padding: 20px 18px 60px; } }
   </style>
 </head>
 <body>
-  <div class="layout">
-    <!-- SIDEBAR -->
+  <div class="app">
     <aside>
       <a class="brand" href="/">
-        <div>
-          <div class="brand-mark">Gem<em>trove</em></div>
-          <span class="studio-tag">Freelancer Studio</span>
-        </div>
+        <span class="brand-mark">Gem<em>trove</em></span>
+        <span class="brand-tag">Freelancer</span>
       </a>
 
-      <div class="nav-label">Workspace</div>
-      <button class="nav-btn active" onclick="showTab('overview', this)"><i class="fa-solid fa-house"></i> Overview</button>
-      <button class="nav-btn" onclick="showTab('portfolio', this)"><i class="fa-solid fa-palette"></i> Portfolio Builder</button>
-      <button class="nav-btn" onclick="showTab('services', this)"><i class="fa-solid fa-briefcase"></i> Services &amp; Gigs</button>
+      <div class="nav-group">Studio</div>
+      <button class="nav-btn active" onclick="goTab('overview', this)"><i class="fa-solid fa-house"></i> Overview</button>
+      <button class="nav-btn" onclick="goTab('analytics', this)"><i class="fa-solid fa-chart-line"></i> Analytics</button>
+      <button class="nav-btn" onclick="goTab('themes', this)"><i class="fa-solid fa-wand-magic-sparkles"></i> Themes &amp; Editor</button>
+      <button class="nav-btn" onclick="goTab('portfolio', this)"><i class="fa-solid fa-images"></i> Portfolio &amp; Media</button>
+      <button class="nav-btn" onclick="goTab('services', this)"><i class="fa-solid fa-briefcase"></i> Services &amp; Gigs</button>
 
-      <div class="nav-label">Clients</div>
-      <button class="nav-btn" onclick="showTab('inquiries', this)"><i class="fa-solid fa-inbox"></i> Hire Inquiries <span class="nav-count hidden" id="inqCount">0</span></button>
-      <button class="nav-btn" onclick="showTab('orders', this)"><i class="fa-solid fa-shield-halved"></i> Escrow Orders</button>
-      <button class="nav-btn" onclick="showTab('testimonials', this)"><i class="fa-solid fa-quote-left"></i> Testimonials</button>
+      <div class="nav-group">Clients</div>
+      <button class="nav-btn" onclick="goTab('inquiries', this)"><i class="fa-solid fa-inbox"></i> Hire Inquiries <span class="nav-badge hidden" id="inqCount">0</span></button>
+      <button class="nav-btn" onclick="goTab('orders', this)"><i class="fa-solid fa-shield-halved"></i> Escrow Orders</button>
+      <button class="nav-btn" onclick="goTab('testimonials', this)"><i class="fa-solid fa-quote-left"></i> Testimonials</button>
 
-      <div class="nav-label">Growth &amp; Money</div>
-      <button class="nav-btn" onclick="showTab('domains', this)"><i class="fa-solid fa-globe"></i> Custom Domains</button>
-      <button class="nav-btn" onclick="showTab('payments', this)"><i class="fa-solid fa-wallet"></i> Crypto &amp; Payouts</button>
+      <div class="nav-group">Settings</div>
+      <button class="nav-btn" onclick="goTab('domains', this)"><i class="fa-solid fa-globe"></i> Custom Domains</button>
+      <button class="nav-btn" onclick="goTab('payments', this)"><i class="fa-solid fa-wallet"></i> Payments &amp; Payouts</button>
 
       <div class="side-footer">
-        <a class="live-chip" id="liveLink" href="#" target="_blank">
-          <span style="display:flex;align-items:center;gap:8px;overflow:hidden"><span class="dot"></span><span id="liveLinkLabel" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">/@portfolio</span></span>
+        <a class="live-pill" id="liveLink" href="#" target="_blank">
+          <span style="display:flex;align-items:center;gap:8px;overflow:hidden"><span class="dot"></span><span id="liveLinkLabel" class="mono" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">/@handle</span></span>
           <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;opacity:.6"></i>
         </a>
         <a class="btn btn-sm" href="/affiliate_dashboard.html" style="width:100%"><i class="fa-solid fa-share-nodes"></i> Affiliate Earnings</a>
@@ -232,347 +234,356 @@
       </div>
     </aside>
 
-    <!-- MAIN -->
     <main>
       <div class="topbar">
         <div>
-          <div class="eyebrow">Freelancer Workspace</div>
-          <h1 class="page-title" id="headerTitle">Loading your studio…</h1>
-          <p class="page-sub" id="headerSub">Manage your live portfolio, case studies, client inquiries, escrow gigs, and payouts.</p>
+          <div class="eyebrow" id="topEyebrow">Overview</div>
+          <h1 class="title" id="headerTitle">Loading studio…</h1>
+          <p class="subtitle" id="headerSub"></p>
         </div>
-        <div class="actions">
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn" onclick="copyPortfolioUrl()"><i class="fa-regular fa-copy"></i> Copy Link</button>
-          <a class="btn btn-accent" href="/product_builder.html?mode=service"><i class="fa-solid fa-plus"></i> New Service Gig</a>
+          <a class="btn btn-ink" id="topPreviewBtn" href="#" target="_blank"><i class="fa-solid fa-eye"></i> View Live</a>
+          <a class="btn btn-accent" href="/product_builder.html?mode=service"><i class="fa-solid fa-plus"></i> New Gig</a>
         </div>
       </div>
 
-      <!-- ── OVERVIEW ── -->
+      <!-- ══ 1. OVERVIEW ══ -->
       <section id="tab-overview">
-        <div class="bento-kpis">
-          <div class="kpi sand">
-            <div class="kpi-label">Available Balance</div>
-            <div class="kpi-val" id="kBalance">$0.00</div>
-            <div class="kpi-sub">Ready to withdraw</div>
+        <div class="kpi-grid">
+          <div class="kpi sand"><div class="kpi-l">Available Balance</div><div class="kpi-v" id="kBalance">$0.00</div><div class="kpi-s">Ready for payout</div></div>
+          <div class="kpi sage"><div class="kpi-l">Escrow Held</div><div class="kpi-v" id="kEscrow">$0.00</div><div class="kpi-s">Active client gigs</div></div>
+          <div class="kpi dark"><div class="kpi-l">Open Inquiries</div><div class="kpi-v" id="kInq">0</div><div class="kpi-s">New client briefs</div></div>
+          <div class="kpi blush"><div class="kpi-l">Portfolio Views (30d)</div><div class="kpi-v" id="kViews">0</div><div class="kpi-s"><span id="kProjects">0</span> case studies live</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-h"><div><h2>Recent Hire Inquiries</h2><p>Latest project briefs from your portfolio.</p></div><button class="btn btn-sm" onclick="goTab('inquiries', document.querySelectorAll('.nav-btn')[5])">View All</button></div>
+            <div id="ovInquiries"></div>
           </div>
-          <div class="kpi sage">
-            <div class="kpi-label">Escrow Held</div>
-            <div class="kpi-val" id="kEscrow">$0.00</div>
-            <div class="kpi-sub">Protected client funds</div>
+          <div class="card">
+            <div class="card-h"><div><h2>Recent Escrow Orders</h2><p>Latest paid and active client gigs.</p></div><button class="btn btn-sm" onclick="goTab('orders', document.querySelectorAll('.nav-btn')[6])">View All</button></div>
+            <div id="ovOrders"></div>
           </div>
-          <div class="kpi dark">
-            <div class="kpi-label">Open Inquiries</div>
-            <div class="kpi-val" id="kInq">0</div>
-            <div class="kpi-sub">Awaiting your quote</div>
+        </div>
+      </section>
+
+      <!-- ══ 2. FULL ANALYTICS SECTION ══ -->
+      <section id="tab-analytics" class="hidden">
+        <div class="card" style="padding:16px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px">
+          <div><strong style="font-size:14px">Performance Range</strong><div style="font-size:12px;color:var(--ink-3)">Real-time data from orders, views, inquiries, and coupons.</div></div>
+          <div style="display:flex;gap:6px">
+            <button class="btn btn-sm" id="rng7" onclick="loadAnalytics(7)">7 Days</button>
+            <button class="btn btn-sm btn-ink" id="rng30" onclick="loadAnalytics(30)">30 Days</button>
+            <button class="btn btn-sm" id="rng90" onclick="loadAnalytics(90)">90 Days</button>
           </div>
-          <div class="kpi blush">
-            <div class="kpi-label">Case Studies</div>
-            <div class="kpi-val" id="kProjects">0</div>
-            <div class="kpi-sub">Live on your portfolio</div>
+        </div>
+
+        <div class="kpi-grid-6">
+          <div class="kpi sand"><div class="kpi-l">Total Revenue</div><div class="kpi-v" id="anRev">$0.00</div><div class="kpi-s">Confirmed sales</div></div>
+          <div class="kpi sage"><div class="kpi-l">Total Orders</div><div class="kpi-v" id="anOrd">0</div><div class="kpi-s">Gigs booked</div></div>
+          <div class="kpi"><div class="kpi-l">Portfolio Views</div><div class="kpi-v" id="anViews">0</div><div class="kpi-s">Unique page loads</div></div>
+          <div class="kpi"><div class="kpi-l">Conversion Rate</div><div class="kpi-v" id="anConv">0.0%</div><div class="kpi-s">Orders ÷ views</div></div>
+          <div class="kpi"><div class="kpi-l">Avg. Order Value</div><div class="kpi-v" id="anAov">$0.00</div><div class="kpi-s">Per client booking</div></div>
+          <div class="kpi"><div class="kpi-l">Coupons Used</div><div class="kpi-v" id="anCpn">0</div><div class="kpi-s">Promo redemptions</div></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-h"><div><h2>Revenue Over Time</h2><p>Daily earnings in selected window.</p></div></div>
+            <canvas id="anRevChart" height="120"></canvas>
+          </div>
+          <div class="card">
+            <div class="card-h"><div><h2>Orders Over Time</h2><p>Daily client bookings.</p></div></div>
+            <canvas id="anOrdChart" height="120"></canvas>
           </div>
         </div>
 
         <div class="grid-2">
           <div class="card">
-            <div class="card-head">
-              <div><h2>Live Portfolio Address</h2><p>Share directly with clients or attach a custom domain.</p></div>
-              <span class="pill green" id="countryPill">—</span>
-            </div>
-            <div class="toggle-box" style="margin-bottom:14px">
-              <div>
-                <div class="mono" style="font-size:14px;font-weight:600" id="overviewUrl">gemtrove.shop/@—</div>
-                <div style="font-size:12px;color:var(--ink-muted);margin-top:2px" id="overviewTheme">Theme: —</div>
-              </div>
-              <a class="btn btn-ink btn-sm" id="overviewVisit" href="#" target="_blank">Preview ↗</a>
-            </div>
-            <div style="display:flex;gap:10px;flex-wrap:wrap">
-              <button class="btn btn-sm" onclick="showTab('portfolio', document.querySelectorAll('.nav-btn')[1])"><i class="fa-solid fa-pen"></i> Edit Portfolio</button>
-              <button class="btn btn-sm" onclick="showTab('domains', document.querySelectorAll('.nav-btn')[6])"><i class="fa-solid fa-globe"></i> Buy Custom Domain</button>
-            </div>
+            <div class="card-h"><div><h2>Top Performing Services</h2><p>Ranked by revenue.</p></div></div>
+            <table><thead><tr><th>Service</th><th>Units</th><th>Revenue</th></tr></thead><tbody id="anTopProducts"></tbody></table>
           </div>
-
           <div class="card">
-            <div class="card-head">
-              <div><h2>FeclesPay Crypto Checkout</h2><p>Accept USDT, BTC, ETH, SOL &amp; 82+ coins (NG accounts only).</p></div>
-              <span class="pill" id="cryptoPill">Checking…</span>
-            </div>
-            <p style="font-size:13.5px;color:var(--ink-light);line-height:1.55;margin-bottom:16px">
-              Give global clients a borderless way to pay your invoices with automatic HMAC-signed webhook confirmation.
-            </p>
-            <button class="btn btn-accent btn-sm" onclick="showTab('payments', document.querySelectorAll('.nav-btn')[7])"><i class="fa-solid fa-sliders"></i> Manage Crypto &amp; Payouts</button>
+            <div class="card-h"><div><h2>Top Coupons</h2><p>Most redeemed discount codes.</p></div></div>
+            <table><thead><tr><th>Code</th><th>Discount</th><th>Uses</th></tr></thead><tbody id="anTopCoupons"></tbody></table>
           </div>
-        </div>
-
-        <div class="card">
-          <div class="card-head"><div><h2>30-Day Earnings Activity</h2><p>Live data from your confirmed orders.</p></div></div>
-          <canvas id="revChart" height="75"></canvas>
         </div>
       </section>
 
-      <!-- ── PORTFOLIO BUILDER ── -->
-      <section id="tab-portfolio" class="hidden">
-        <div class="card">
-          <div class="card-head">
-            <div><h2>Identity &amp; Live Page Settings</h2><p>Synced directly with your live <span class="mono">portfolio.html</span> storefront.</p></div>
-            <button class="btn btn-accent" onclick="saveProfile()"><i class="fa-solid fa-check"></i> Save Changes</button>
-          </div>
-
-          <div class="grid-2">
-            <div class="field">
-              <label>Display Name</label>
-              <input id="pfName" placeholder="Your name or studio name" />
-            </div>
-            <div class="field">
-              <label>Portfolio Handle</label>
-              <div class="slug-input">
-                <span class="slug-prefix">gemtrove.shop/@</span>
-                <input id="pfSlug" placeholder="yourname" />
-              </div>
-            </div>
-          </div>
-
-          <div class="grid-2">
-            <div class="field">
-              <label>Headline / Role Title</label>
-              <input id="pfTagline" placeholder="e.g. Senior Brand Designer & Framer Developer" />
-            </div>
-            <div class="field">
-              <label>WhatsApp Number (for quick hire)</label>
-              <input id="pfWhatsapp" placeholder="+2348012345678" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label>Bio / About You</label>
-            <textarea id="pfBio" placeholder="Describe your craft, specialties, and client outcomes…"></textarea>
-          </div>
-
-          <div class="grid-2">
-            <div class="field">
-              <label>Profile Avatar / Logo</label>
-              <div class="upload-row">
-                <img id="logoPreview" class="avatar-preview" src="" alt="" />
-                <input id="pfLogo" placeholder="https://…" oninput="updatePreviewImg('logoPreview', this.value)" />
-                <label class="btn btn-sm" style="margin:0;cursor:pointer;white-space:nowrap">
-                  Upload <input type="file" accept="image/*" hidden onchange="uploadImage(this,'pfLogo','logoPreview')" />
-                </label>
-              </div>
-            </div>
-            <div class="field">
-              <label>Hero Cover / Banner</label>
-              <div class="upload-row">
-                <input id="pfBanner" placeholder="https://…" oninput="updatePreviewImg('bannerPreview', this.value)" />
-                <label class="btn btn-sm" style="margin:0;cursor:pointer;white-space:nowrap">
-                  Upload <input type="file" accept="image/*" hidden onchange="uploadImage(this,'pfBanner','bannerPreview')" />
-                </label>
-              </div>
-              <img id="bannerPreview" class="banner-preview" src="" alt="" />
-            </div>
-          </div>
-
-          <div class="field">
-            <label>Visual Theme</label>
-            <div class="theme-grid" id="themeGrid"></div>
-          </div>
-
-          <div class="grid-3">
-            <div class="field">
-              <label>Primary Accent Color</label>
-              <div style="display:flex;gap:8px;align-items:center">
-                <input id="pfColor" type="color" value="#FF5335" style="width:54px;height:42px;padding:4px" />
-                <input id="pfColorHex" class="mono" value="#FF5335" oninput="document.getElementById('pfColor').value=this.value" />
-              </div>
-            </div>
-            <div class="field">
-              <label>Typography</label>
-              <select id="pfFont">
-                <option value="Plus Jakarta Sans">Plus Jakarta Sans</option>
-                <option value="Playfair Display">Playfair Display</option>
-                <option value="Inter">Inter</option>
-                <option value="DM Sans">DM Sans</option>
-              </select>
-            </div>
-            <div class="field">
-              <label>Currency</label>
-              <select id="pfCurrency">
-                <option value="USD">USD ($)</option>
-                <option value="NGN">NGN (₦)</option>
-                <option value="GBP">GBP (£)</option>
-                <option value="EUR">EUR (€)</option>
-              </select>
-            </div>
-          </div>
-
-          <div style="border-top:1px solid var(--border);padding-top:18px;margin-top:8px">
-            <label style="font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-light);display:block;margin-bottom:12px">Social Links</label>
-            <div class="grid-3">
-              <div class="field"><label>Website</label><input id="socWeb" placeholder="https://…" /></div>
-              <div class="field"><label>Instagram</label><input id="socIg" placeholder="https://instagram.com/…" /></div>
-              <div class="field"><label>X / Twitter</label><input id="socX" placeholder="https://x.com/…" /></div>
-              <div class="field"><label>LinkedIn</label><input id="socIn" placeholder="https://linkedin.com/in/…" /></div>
-              <div class="field"><label>Behance / Dribbble</label><input id="socBeh" placeholder="https://behance.net/…" /></div>
-              <div class="field"><label>GitHub</label><input id="socGh" placeholder="https://github.com/…" /></div>
-            </div>
-          </div>
-
-          <button class="btn btn-accent" onclick="saveProfile()"><i class="fa-solid fa-check"></i> Save Portfolio Settings</button>
+      <!-- ══ 3. WORDPRESS-STYLE THEMES & DRAG-AND-DROP EDITOR ══ -->
+      <section id="tab-themes" class="hidden">
+        <div class="subtabs">
+          <button class="subtab active" onclick="showThemeSub('gallery', this)">Installed Themes</button>
+          <button class="subtab" onclick="showThemeSub('editor', this)">Drag &amp; Drop Layout Editor</button>
+          <button class="subtab" onclick="showThemeSub('upload', this)">Upload Custom Theme (.html)</button>
         </div>
 
-        <!-- ADD CASE STUDY -->
-        <div class="card">
-          <div class="card-head"><div><h2>Add Portfolio Case Study</h2><p>Displayed in your public work gallery.</p></div></div>
-          <div class="grid-3">
-            <div class="field"><label>Project Title</label><input id="piTitle" placeholder="Paystack Checkout Redesign" /></div>
-            <div class="field"><label>Category</label><input id="piCat" placeholder="Brand Design, Web, Video…" /></div>
-            <div class="field"><label>Live URL (optional)</label><input id="piExt" placeholder="https://…" /></div>
+        <!-- Built-in Themes -->
+        <div id="th-gallery">
+          <div class="card">
+            <div class="card-h"><div><h2>Built-in Portfolio Themes</h2><p>Activate any theme instantly. Changes apply immediately to your live <span class="mono">/@handle</span> page.</p></div></div>
+            <div class="wp-theme-grid" id="wpThemeGrid"></div>
           </div>
+        </div>
+
+        <!-- Drag & Drop Section Editor -->
+        <div id="th-editor" class="hidden">
           <div class="grid-2">
+            <div class="card">
+              <div class="card-h"><div><h2>Drag &amp; Drop Sections</h2><p>Drag sections to reorder your live portfolio page, or toggle visibility.</p></div></div>
+              <div class="dnd-list" id="dndList"></div>
+              <div style="margin-top:16px"><button class="btn btn-accent" onclick="saveLayoutAndStyle()"><i class="fa-solid fa-check"></i> Publish Layout</button></div>
+            </div>
+            <div class="card">
+              <div class="card-h"><div><h2>Brand Colors &amp; Typography</h2><p>Customize accents and fonts on top of your active theme.</p></div></div>
+              <div class="field">
+                <label>Primary Accent Color</label>
+                <div style="display:flex;gap:8px;align-items:center">
+                  <input id="pfColor" type="color" value="#FF5335" style="width:54px;height:42px;padding:4px" />
+                  <input id="pfColorHex" class="mono" value="#FF5335" oninput="document.getElementById('pfColor').value=this.value" />
+                </div>
+              </div>
+              <div class="field">
+                <label>Font Family</label>
+                <select id="pfFont">
+                  <option value="Plus Jakarta Sans">Plus Jakarta Sans (Modern Editorial)</option>
+                  <option value="Playfair Display">Playfair Display (Classic Serif)</option>
+                  <option value="Inter">Inter (Clean Swiss)</option>
+                  <option value="DM Sans">DM Sans (Geometric)</option>
+                </select>
+              </div>
+              <button class="btn btn-ink" onclick="saveLayoutAndStyle()"><i class="fa-solid fa-palette"></i> Apply Styling</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Upload Custom HTML Theme -->
+        <div id="th-upload" class="hidden">
+          <div class="card">
+            <div class="card-h"><div><h2>Upload Custom HTML Theme</h2><p>Upload a standalone <code>.html</code> theme file (max 2MB, PHP tags stripped for security). Works just like WordPress custom themes.</p></div></div>
+            <div class="field"><label>Theme Name</label><input id="ctName" placeholder="e.g. My Custom Minimal Portfolio" /></div>
+            <div class="dropzone" onclick="document.getElementById('ctFile').click()">
+              <i class="fa-solid fa-file-code" style="font-size:28px;color:var(--accent);margin-bottom:8px;display:block"></i>
+              <div class="dz-text" id="ctFileLabel">Click to choose a .html theme file</div>
+              <div class="dz-sub">Max 2MB · Served directly on your /@handle and custom domain</div>
+              <input id="ctFile" type="file" accept=".html" hidden onchange="document.getElementById('ctFileLabel').textContent = this.files[0]?.name || 'Choose .html file'" />
+            </div>
+            <button class="btn btn-accent" style="margin-top:14px" onclick="uploadCustomTheme()"><i class="fa-solid fa-upload"></i> Upload Theme</button>
+          </div>
+
+          <div class="card">
+            <div class="card-h"><div><h2>Your Uploaded Custom Themes</h2></div></div>
+            <div id="customThemesList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══ 4. PORTFOLIO & MEDIA (REAL UPLOADS, NO RAW URL INPUTS) ══ -->
+      <section id="tab-portfolio" class="hidden">
+        <div class="card">
+          <div class="card-h">
+            <div><h2>Profile &amp; Brand Media</h2><p>All changes sync directly to your live <span class="mono">/@handle</span> page.</p></div>
+            <button class="btn btn-accent" onclick="saveProfile()"><i class="fa-solid fa-check"></i> Save Profile</button>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:16px">
             <div class="field">
-              <label>Cover Image URL</label>
-              <div class="upload-row">
-                <input id="piMedia" placeholder="https://…" />
-                <label class="btn btn-sm" style="margin:0;cursor:pointer;white-space:nowrap">Upload <input type="file" accept="image/*" hidden onchange="uploadImage(this,'piMedia','')" /></label>
+              <label>Profile Avatar / Logo</label>
+              <div class="dropzone" onclick="document.getElementById('logoFile').click()">
+                <img id="logoPreview" src="" alt="" />
+                <div class="dz-text" id="logoDzText"><i class="fa-solid fa-cloud-arrow-up"></i> Click to upload avatar / logo</div>
+                <div class="dz-sub">PNG, JPG, WEBP up to 10MB</div>
+                <input id="logoFile" type="file" accept="image/*" hidden onchange="uploadMediaFile(this, 'shop_logo', 'logoUrl', 'logoPreview', 'logoDzText')" />
+                <input type="hidden" id="logoUrl" />
               </div>
             </div>
-            <div class="field"><label>Tags (comma separated)</label><input id="piTags" placeholder="Figma, Identity, SaaS" /></div>
+            <div class="field">
+              <label>Cover Banner</label>
+              <div class="dropzone" onclick="document.getElementById('bannerFile').click()">
+                <img id="bannerPreview" src="" alt="" />
+                <div class="dz-text" id="bannerDzText"><i class="fa-solid fa-cloud-arrow-up"></i> Click to upload cover banner</div>
+                <div class="dz-sub">Recommended 1600×500px</div>
+                <input id="bannerFile" type="file" accept="image/*" hidden onchange="uploadMediaFile(this, 'shop_cover', 'bannerUrl', 'bannerPreview', 'bannerDzText')" />
+                <input type="hidden" id="bannerUrl" />
+              </div>
+            </div>
           </div>
-          <div class="field"><label>Project Story</label><textarea id="piDesc" placeholder="What was the brief, process, and result?"></textarea></div>
+
+          <div class="grid-2">
+            <div class="field"><label>Display Name</label><input id="pfName" /></div>
+            <div class="field"><label>Portfolio URL Handle</label><div class="slug-box"><span>gemtrove.shop/@</span><input id="pfSlug" /></div></div>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>Headline / Role</label><input id="pfTagline" placeholder="Senior Product Designer" /></div>
+            <div class="field"><label>WhatsApp Number</label><input id="pfWhatsapp" placeholder="+234…" /></div>
+            <div class="field"><label>Currency</label><select id="pfCurrency"><option value="USD">USD ($)</option><option value="NGN">NGN (₦)</option><option value="GBP">GBP (£)</option><option value="EUR">EUR (€)</option></select></div>
+          </div>
+          <div class="field"><label>Bio / Description</label><textarea id="pfBio"></textarea></div>
+
+          <div class="grid-3" style="margin-top:8px">
+            <div class="field"><label>Website</label><input id="socWeb" placeholder="https://…" /></div>
+            <div class="field"><label>Instagram</label><input id="socIg" placeholder="https://instagram.com/…" /></div>
+            <div class="field"><label>X / Twitter</label><input id="socX" placeholder="https://x.com/…" /></div>
+            <div class="field"><label>LinkedIn</label><input id="socIn" placeholder="https://linkedin.com/in/…" /></div>
+            <div class="field"><label>Behance / Dribbble</label><input id="socBeh" placeholder="https://behance.net/…" /></div>
+            <div class="field"><label>GitHub</label><input id="socGh" placeholder="https://github.com/…" /></div>
+          </div>
+
+          <button class="btn btn-accent" onclick="saveProfile()"><i class="fa-solid fa-check"></i> Save Profile</button>
+        </div>
+
+        <!-- ADD CASE STUDY WITH REAL MEDIA UPLOAD -->
+        <div class="card">
+          <div class="card-h"><div><h2>Add Portfolio Case Study</h2><p>Upload an image or video directly — no raw links needed.</p></div></div>
+          <div class="grid-3">
+            <div class="field"><label>Project Title</label><input id="piTitle" placeholder="Fintech Mobile App" /></div>
+            <div class="field"><label>Category</label><input id="piCat" placeholder="UI/UX, Branding, Dev…" /></div>
+            <div class="field"><label>Live Project URL (optional)</label><input id="piExt" placeholder="https://…" /></div>
+          </div>
+          <div class="field">
+            <label>Project Media (Image or Video)</label>
+            <div class="dropzone" onclick="document.getElementById('piFile').click()">
+              <img id="piPreview" src="" alt="" />
+              <div class="dz-text" id="piDzText"><i class="fa-solid fa-cloud-arrow-up"></i> Click to upload project cover image</div>
+              <div class="dz-sub">PNG, JPG, WEBP, MP4</div>
+              <input id="piFile" type="file" accept="image/*,video/*" hidden onchange="uploadMediaFile(this, 'portfolio', 'piMediaUrl', 'piPreview', 'piDzText')" />
+              <input type="hidden" id="piMediaUrl" />
+            </div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label>Tags</label><input id="piTags" placeholder="Figma, SaaS, Mobile" /></div>
+            <div class="field"><label>Description</label><input id="piDesc" placeholder="Brief summary of the project & results" /></div>
+          </div>
           <button class="btn btn-ink" onclick="addPortfolioItem()"><i class="fa-solid fa-plus"></i> Publish Case Study</button>
         </div>
 
         <div class="card">
-          <div class="card-head"><div><h2>Your Case Studies</h2><p id="csCount">0 published</p></div></div>
+          <div class="card-h"><div><h2>Published Case Studies</h2></div></div>
           <div class="item-grid" id="portfolioGrid"></div>
         </div>
       </section>
 
-      <!-- ── SERVICES & GIGS ── -->
+      <!-- ══ 5. SERVICES ══ -->
       <section id="tab-services" class="hidden">
         <div class="card">
-          <div class="card-head">
-            <div><h2>Service Packages &amp; Gigs</h2><p>Bookable services clients can purchase directly with escrow protection.</p></div>
-            <a class="btn btn-accent btn-sm" href="/product_builder.html?mode=service"><i class="fa-solid fa-plus"></i> Create Service</a>
-          </div>
+          <div class="card-h"><div><h2>Services &amp; Bookable Gigs</h2><p>Packages clients can book directly with escrow protection.</p></div><a class="btn btn-accent btn-sm" href="/product_builder.html?mode=service">+ Create Service</a></div>
           <div class="item-grid" id="servicesGrid"></div>
         </div>
       </section>
 
-      <!-- ── HIRE INQUIRIES ── -->
+      <!-- ══ 6. HIRE INQUIRIES ══ -->
       <section id="tab-inquiries" class="hidden">
         <div class="card">
-          <div class="card-head"><div><h2>Client Hire Inquiries</h2><p>Leads sent from your portfolio's Hire Me form.</p></div></div>
-          <div style="overflow-x:auto">
-            <table>
-              <thead><tr><th>Client</th><th>Project Brief</th><th>Budget</th><th>Deadline</th><th>Status</th><th>Action</th></tr></thead>
-              <tbody id="inquiriesBody"></tbody>
-            </table>
-          </div>
+          <div class="card-h"><div><h2>Client Hire Inquiries</h2></div></div>
+          <div style="overflow-x:auto"><table><thead><tr><th>Client</th><th>Brief</th><th>Budget</th><th>Deadline</th><th>Status</th><th>Action</th></tr></thead><tbody id="inquiriesBody"></tbody></table></div>
         </div>
       </section>
 
-      <!-- ── ESCROW ORDERS ── -->
+      <!-- ══ 7. ESCROW ORDERS ══ -->
       <section id="tab-orders" class="hidden">
         <div class="card">
-          <div class="card-head"><div><h2>Service &amp; Escrow Orders</h2><p>All client orders booked through your portfolio.</p></div></div>
-          <div style="overflow-x:auto">
-            <table>
-              <thead><tr><th>Order</th><th>Client</th><th>Amount</th><th>Payment</th><th>Status</th><th>Date</th></tr></thead>
-              <tbody id="ordersBody"></tbody>
-            </table>
-          </div>
+          <div class="card-h"><div><h2>Escrow &amp; Service Orders</h2></div></div>
+          <div style="overflow-x:auto"><table><thead><tr><th>Order</th><th>Client</th><th>Amount</th><th>Payment</th><th>Status</th><th>Date</th></tr></thead><tbody id="ordersBody"></tbody></table></div>
         </div>
       </section>
 
-      <!-- ── TESTIMONIALS ── -->
+      <!-- ══ 8. TESTIMONIALS ══ -->
       <section id="tab-testimonials" class="hidden">
         <div class="card">
-          <div class="card-head"><div><h2>Add Client Testimonial</h2><p>Build trust on your public portfolio page.</p></div></div>
+          <div class="card-h"><div><h2>Add Client Testimonial</h2></div></div>
           <div class="grid-3">
-            <div class="field"><label>Client Name</label><input id="tName" placeholder="Ada Obi" /></div>
-            <div class="field"><label>Role / Company</label><input id="tRole" placeholder="Founder, Kora" /></div>
+            <div class="field"><label>Client Name</label><input id="tName" /></div>
+            <div class="field"><label>Title / Company</label><input id="tRole" /></div>
             <div class="field"><label>Rating</label><select id="tRating"><option value="5">5 Stars</option><option value="4">4 Stars</option><option value="3">3 Stars</option></select></div>
           </div>
-          <div class="field"><label>Quote</label><textarea id="tContent" placeholder="Share their feedback…"></textarea></div>
-          <button class="btn btn-ink" onclick="addTestimonial()"><i class="fa-solid fa-plus"></i> Add Testimonial</button>
+          <div class="field"><label>Quote</label><textarea id="tContent"></textarea></div>
+          <button class="btn btn-ink" onclick="addTestimonial()">+ Add Testimonial</button>
         </div>
-        <div class="card">
-          <div class="card-head"><div><h2>Published Testimonials</h2></div></div>
-          <div id="testimonialsList"></div>
-        </div>
+        <div class="card"><div class="card-h"><div><h2>Published Testimonials</h2></div></div><div id="testimonialsList"></div></div>
       </section>
 
-      <!-- ── CUSTOM DOMAINS ── -->
+      <!-- ══ 9. CUSTOM DOMAINS ══ -->
       <section id="tab-domains" class="hidden">
         <div class="card">
-          <div class="card-head"><div><h2>Buy a Custom Domain</h2><p>Direct registration via Porkbun API v3 — auto-connected to your portfolio.</p></div></div>
+          <div class="card-h"><div><h2>Register a Custom Domain</h2><p>Search and purchase directly via Porkbun API v3 — auto-connected to your portfolio.</p></div></div>
           <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
-            <div class="field" style="flex:1;min-width:240px;margin:0"><label>Search Domain</label><input id="domSearch" placeholder="yourname.com or studio.shop" /></div>
-            <button class="btn btn-accent" onclick="searchDomain()"><i class="fa-solid fa-magnifying-glass"></i> Check Availability</button>
+            <div class="field" style="flex:1;min-width:240px;margin:0"><label>Domain</label><input id="domSearch" placeholder="yourname.com" /></div>
+            <button class="btn btn-accent" onclick="searchDomain()">Check Availability</button>
           </div>
           <div id="domResult" style="margin-top:14px"></div>
         </div>
         <div class="card">
-          <div class="card-head"><div><h2>Connect an Existing Domain</h2><p>Already own a domain? Point your DNS records to activate.</p></div></div>
+          <div class="card-h"><div><h2>Connect Existing Domain</h2></div></div>
           <div style="display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap">
-            <div class="field" style="flex:1;min-width:240px;margin:0"><label>Domain Name</label><input id="domConnect" placeholder="yourstudio.com" /></div>
+            <div class="field" style="flex:1;min-width:240px;margin:0"><label>Domain</label><input id="domConnect" placeholder="yourstudio.com" /></div>
             <button class="btn btn-ink" onclick="connectDomain()">Connect</button>
             <button class="btn" onclick="verifyDomain()">Verify DNS</button>
           </div>
-          <div id="dnsBox" style="margin-top:14px;font-size:13px;color:var(--ink-light);line-height:1.8"></div>
+          <div id="dnsBox" style="margin-top:14px;font-size:13px;color:var(--ink-2);line-height:1.8"></div>
         </div>
       </section>
 
-      <!-- ── CRYPTO & PAYOUTS ── -->
+      <!-- ══ 10. PAYMENTS & PAYOUTS (CRYPTO STRICTLY HIDDEN FOR NON-NG) ══ -->
       <section id="tab-payments" class="hidden">
-        <div class="card">
-          <div class="card-head">
-            <div><h2>FeclesPay Crypto Checkout (NG Only)</h2><p>Opt in to accept 86+ cryptocurrencies on your portfolio checkout.</p></div>
-            <span class="pill" id="payEligibilityPill">—</span>
-          </div>
-          <div class="grid-3">
-            <div class="field"><label>Account Country</label>
-              <select id="payCountry">
-                <option value="NG">Nigeria (NG) — Crypto Eligible</option>
-                <option value="GH">Ghana (GH)</option><option value="KE">Kenya (KE)</option>
-                <option value="US">United States (US)</option><option value="GB">United Kingdom (GB)</option><option value="CA">Canada (CA)</option>
-              </select>
-            </div>
-            <div class="field"><label>Preferred Coin</label>
-              <select id="payCoin"><option value="USDT">USDT</option><option value="USDC">USDC</option><option value="BTC">BTC</option><option value="ETH">ETH</option><option value="SOL">SOL</option></select>
-            </div>
-            <div class="field"><label>Network</label><input id="payNet" value="TRON" placeholder="TRON / ERC20 / BEP20" /></div>
-          </div>
-          <div class="field"><label>Crypto Payout Wallet Address</label><input id="payAddr" class="mono" placeholder="T... or 0x..." /></div>
-          <div class="toggle-box" style="margin-bottom:16px">
-            <div>
-              <strong>Accept Crypto at Checkout (FeclesPay)</strong>
-              <div style="font-size:12.5px;color:var(--ink-light)">Clients see crypto alongside card &amp; Paystack options.</div>
-            </div>
-            <label class="switch"><input type="checkbox" id="payToggle" /><span class="slider"></span></label>
-          </div>
-          <button class="btn btn-accent" onclick="savePaymentSettings()"><i class="fa-solid fa-check"></i> Save Crypto Settings</button>
+        <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+          <div class="kpi sand"><div class="kpi-l">Available Balance</div><div class="kpi-v" id="pAvail">$0.00</div><div class="kpi-s">Withdrawable now</div></div>
+          <div class="kpi sage"><div class="kpi-l">Escrow Held</div><div class="kpi-v" id="pEscrow">$0.00</div><div class="kpi-s">Released on client approval</div></div>
+          <div class="kpi"><div class="kpi-l">Payout Region</div><div class="kpi-v" id="pRegion" style="font-size:24px">—</div><div class="kpi-s">Verified account country</div></div>
         </div>
 
         <div class="card">
-          <div class="card-head"><div><h2>Request Payout Withdrawal</h2><p>Available balance: <strong id="wdAvail">$0.00</strong></p></div></div>
+          <div class="card-h"><div><h2>Request Payout Withdrawal</h2><p>Withdraw your available balance to your bank or preferred payout method.</p></div></div>
           <div class="grid-2">
             <div class="field"><label>Amount (USD)</label><input id="wdAmount" type="number" step="0.01" placeholder="50.00" /></div>
-            <div class="field"><label>Method</label><select id="wdMethod"><option value="Bank Transfer">Bank Transfer</option><option value="FeclesPay Crypto">FeclesPay Crypto (USDT)</option></select></div>
+            <div class="field"><label>Payout Method</label><select id="wdMethod"><option value="Bank Transfer">Bank Transfer</option><option value="Paystack">Paystack</option></select></div>
           </div>
-          <div class="field"><label>Account / Wallet Details</label><textarea id="wdDetails" placeholder="Bank name, account number, account name — or USDT wallet address"></textarea></div>
-          <button class="btn btn-ink" onclick="requestWithdrawal()"><i class="fa-solid fa-paper-plane"></i> Submit Withdrawal Request</button>
+          <div class="field"><label>Account Details</label><textarea id="wdDetails" placeholder="Bank name, account number, account name"></textarea></div>
+          <button class="btn btn-ink" onclick="requestWithdrawal()"><i class="fa-solid fa-paper-plane"></i> Submit Withdrawal</button>
+        </div>
+
+        <!-- STRICTLY VISIBLE ONLY WHEN user_country === 'NG' -->
+        <div class="card hidden" id="ngCryptoCard">
+          <div class="card-h">
+            <div><h2>Crypto Checkout (FeclesPay · Nigeria)</h2><p>Optional: accept 86+ cryptocurrencies (USDT, BTC, ETH, SOL) at your checkout.</p></div>
+            <span class="pill green">NG Eligible</span>
+          </div>
+          <div class="toggle-row" style="margin-bottom:16px">
+            <div><strong>Enable FeclesPay Crypto at Checkout</strong><div style="font-size:12.5px;color:var(--ink-2)">Clients can choose crypto alongside card &amp; Paystack.</div></div>
+            <label class="switch"><input type="checkbox" id="payToggle" /><span class="slider"></span></label>
+          </div>
+          <div class="grid-3">
+            <div class="field"><label>Preferred Coin</label><select id="payCoin"><option value="USDT">USDT</option><option value="USDC">USDC</option><option value="BTC">BTC</option><option value="ETH">ETH</option><option value="SOL">SOL</option></select></div>
+            <div class="field"><label>Network</label><input id="payNet" value="TRON" /></div>
+            <div class="field"><label>Wallet Address</label><input id="payAddr" class="mono" placeholder="T… or 0x…" /></div>
+          </div>
+          <button class="btn btn-accent" onclick="saveCryptoSettings()">Save Crypto Option</button>
+        </div>
+
+        <div class="card">
+          <div class="card-h"><div><h2>Withdrawal History</h2></div></div>
+          <div style="overflow-x:auto"><table><thead><tr><th>ID</th><th>Amount</th><th>Method</th><th>Status</th><th>Date</th></tr></thead><tbody id="wdHistBody"></tbody></table></div>
         </div>
       </section>
     </main>
   </div>
 
   <script>
-    const THEMES = [
-      { id: 'cream', name: 'Cream Paper', bg: '#F7F5F0' },
-      { id: 'noir',  name: 'Noir Studio', bg: '#141416' },
-      { id: 'slate', name: 'Slate Pro',   bg: '#2A3342' },
-      { id: 'bloom', name: 'Bloom Soft',  bg: '#F8E7EA' },
-      { id: 'neo',   name: 'Neo Bold',    bg: '#FF5335' },
-      { id: 'vivid', name: 'Vivid Ink',   bg: '#1E3A8A' },
+    const BUILTIN_THEMES = [
+      { id: 'cream', name: 'Cream Paper',  desc: 'Warm editorial paper & vermilion', bg: '#F7F5F0', fg: '#1C1B1A', accent: '#FF5335' },
+      { id: 'noir',  name: 'Noir Studio',  desc: 'High-contrast dark luxury',       bg: '#0B0B0E', fg: '#F4F4F5', accent: '#FFFFFF' },
+      { id: 'slate', name: 'Slate Pro',    desc: 'Deep slate executive layout',     bg: '#0F172A', fg: '#F8FAFC', accent: '#38BDF8' },
+      { id: 'bloom', name: 'Bloom Soft',   desc: 'Warm rose & editorial serif',     bg: '#FDF2F4', fg: '#2A181D', accent: '#E11D48' },
+      { id: 'neo',   name: 'Neo Bold',     desc: 'Crisp Swiss brutalist contrast',  bg: '#FFFBF0', fg: '#111111', accent: '#FF5335' },
+      { id: 'vivid', name: 'Vivid Studio', desc: 'Clean indigo creative showcase',  bg: '#F5F3FF', fg: '#1E1B4B', accent: '#6D28D9' },
+    ];
+    const DEFAULT_LAYOUT = [
+      { id: 'hero', label: 'Hero & Creator Intro', visible: true },
+      { id: 'work', label: 'Portfolio Case Studies Gallery', visible: true },
+      { id: 'services', label: 'Bookable Services & Gigs', visible: true },
+      { id: 'testimonials', label: 'Client Testimonials', visible: true },
+      { id: 'contact', label: 'Contact & Hire CTA', visible: true },
     ];
 
     const token = localStorage.getItem('gt_token') || localStorage.getItem('gemtrove_token');
@@ -581,8 +592,9 @@
 
     let shopId = Number(new URLSearchParams(location.search).get('shop_id') || localStorage.getItem('gt_shop_id') || localStorage.getItem('gemtrove_shop_id') || 0);
     let shopDetails = null;
-    let selectedTheme = 'cream';
-    let revChart = null;
+    let activeTheme = 'cream';
+    let layoutState = [...DEFAULT_LAYOUT];
+    let anRevChart = null, anOrdChart = null, dragIndex = null;
 
     document.getElementById('pfColor').addEventListener('input', e => { document.getElementById('pfColorHex').value = e.target.value; });
 
@@ -591,50 +603,158 @@
       document.body.appendChild(el); setTimeout(() => el.remove(), 3200);
     }
     function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+    function logout() { localStorage.clear(); location.href = '/login.html'; }
+    function copyPortfolioUrl() {
+      const u = 'https://gemtrove.shop/@' + (shopDetails?.slug || shopId);
+      navigator.clipboard?.writeText(u); toast('Copied ' + u);
+    }
 
-    function showTab(id, btn) {
+    function goTab(id, btn) {
       document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
       document.getElementById('tab-' + id).classList.remove('hidden');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) { btn.classList.add('active'); document.getElementById('topEyebrow').textContent = btn.textContent.replace(/\d+$/, '').trim(); }
+      if (id === 'analytics') loadAnalytics(30);
+      if (id === 'themes') loadThemes();
+      if (id === 'payments') loadWithdrawals();
+    }
+    function showThemeSub(sub, btn) {
+      ['gallery','editor','upload'].forEach(k => document.getElementById('th-' + k).classList.toggle('hidden', k !== sub));
+      document.querySelectorAll('.subtab').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
     }
-    function logout() { localStorage.clear(); location.href = '/login.html'; }
-    function copyPortfolioUrl() {
-      const url = 'https://gemtrove.shop/@' + (shopDetails?.slug || shopId);
-      navigator.clipboard?.writeText(url); toast('Copied ' + url);
-    }
-    function updatePreviewImg(id, url) {
-      const img = document.getElementById(id);
-      if (!img) return;
-      if (url) { img.src = url; img.style.display = 'block'; } else { img.style.display = 'none'; }
-    }
-    function renderThemeGrid() {
-      document.getElementById('themeGrid').innerHTML = THEMES.map(t => `
-        <div class="theme-swatch ${selectedTheme === t.id ? 'selected' : ''}" onclick="selectedTheme='${t.id}';renderThemeGrid()">
-          <div class="theme-dot" style="background:${t.bg}"></div>
-          <span>${t.name}</span>
-        </div>
-      `).join('');
-    }
 
-    async function uploadImage(inputEl, targetInputId, previewId) {
-      const file = inputEl.files?.[0];
+    // ── REAL MEDIA UPLOAD (reads j.data.primary_url from api/upload_media.php) ──
+    async function uploadMediaFile(input, mediaType, hiddenId, previewId, textId) {
+      const file = input.files?.[0];
       if (!file) return;
+      const textEl = document.getElementById(textId);
+      if (textEl) textEl.textContent = 'Uploading…';
       const fd = new FormData();
       fd.append('file', file);
-      fd.append('folder', 'portfolio');
+      fd.append('type', mediaType);
       try {
         const res = await fetch('/api/upload_media.php', { method: 'POST', headers: { 'Authorization': 'Bearer ' + token }, body: fd });
         const j = await res.json();
-        const url = j?.data?.url || j?.url || '';
+        const url = j?.data?.primary_url || j?.data?.files?.[0]?.url || '';
         if (url) {
-          document.getElementById(targetInputId).value = url;
-          if (previewId) updatePreviewImg(previewId, url);
-          toast('Image uploaded!');
-        } else toast(j.message || 'Upload failed');
-      } catch { toast('Upload failed'); }
+          document.getElementById(hiddenId).value = url;
+          const img = document.getElementById(previewId);
+          if (img && file.type.startsWith('image/')) { img.src = url; img.style.display = 'inline-block'; }
+          if (textEl) textEl.textContent = 'Uploaded! Click to replace';
+          toast('Uploaded successfully!');
+        } else {
+          if (textEl) textEl.textContent = 'Upload failed — try again';
+          toast(j.message || 'Upload failed');
+        }
+      } catch {
+        if (textEl) textEl.textContent = 'Upload error — try again';
+        toast('Network upload error');
+      }
     }
 
+    // ── DRAG & DROP SECTION EDITOR ──
+    function renderDndList() {
+      const wrap = document.getElementById('dndList');
+      wrap.innerHTML = layoutState.map((sec, idx) => `
+        <div class="dnd-item" draggable="true" ondragstart="dragIndex=${idx};this.classList.add('dragging')" ondragend="this.classList.remove('dragging')" ondragover="event.preventDefault()" ondrop="dropSection(${idx})">
+          <div class="dnd-left">
+            <i class="fa-solid fa-grip-vertical dnd-handle"></i>
+            <div><strong>${esc(sec.label)}</strong><div style="font-size:11.5px;color:var(--ink-3)">${sec.visible ? 'Visible on live page' : 'Hidden'}</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:6px">
+            <button class="btn btn-sm" onclick="moveSection(${idx},-1)" ${idx===0?'disabled':''}>↑</button>
+            <button class="btn btn-sm" onclick="moveSection(${idx},1)" ${idx===layoutState.length-1?'disabled':''}>↓</button>
+            <button class="btn btn-sm" onclick="toggleSection(${idx})"><i class="fa-solid ${sec.visible?'fa-eye':'fa-eye-slash'}"></i></button>
+          </div>
+        </div>
+      `).join('');
+    }
+    function dropSection(targetIdx) {
+      if (dragIndex === null || dragIndex === targetIdx) return;
+      const [moved] = layoutState.splice(dragIndex, 1);
+      layoutState.splice(targetIdx, 0, moved);
+      dragIndex = null; renderDndList();
+    }
+    function moveSection(idx, dir) {
+      const t = idx + dir;
+      if (t < 0 || t >= layoutState.length) return;
+      [layoutState[idx], layoutState[t]] = [layoutState[t], layoutState[idx]];
+      renderDndList();
+    }
+    function toggleSection(idx) { layoutState[idx].visible = !layoutState[idx].visible; renderDndList(); }
+
+    // ── THEMES GALLERY & CUSTOM UPLOAD ──
+    function renderBuiltinThemes() {
+      document.getElementById('wpThemeGrid').innerHTML = BUILTIN_THEMES.map(t => {
+        const isAct = activeTheme === t.id;
+        return `<div class="wp-theme ${isAct?'active':''}">
+          <div class="wp-preview" style="background:${t.bg};color:${t.fg}">
+            <div class="wp-preview-bar"><span></span><span></span><span></span></div>
+            <div class="wp-preview-hero">Hello, I'm <span style="color:${t.accent}">${esc((shopDetails?.name||'Creator').split(' ')[0])}</span></div>
+            <div class="wp-preview-cards"><div></div><div></div><div></div></div>
+          </div>
+          <div class="wp-meta">
+            <div><strong>${t.name}</strong><small>${t.desc}</small></div>
+            ${isAct ? '<span class="pill green">Active</span>' : `<button class="btn btn-sm btn-ink" onclick="activateBuiltinTheme('${t.id}')">Activate</button>`}
+          </div>
+        </div>`;
+      }).join('');
+    }
+    async function loadThemes() {
+      renderBuiltinThemes();
+      try {
+        const r = await (await fetch('/api/themes.php?action=list&shop_id=' + shopId, { headers: hdr() })).json();
+        if (r.status !== 'success') return;
+        const custom = r.data.custom_themes || [];
+        document.getElementById('customThemesList').innerHTML = custom.length ? custom.map(ct => `
+          <div class="toggle-row" style="margin-bottom:10px">
+            <div><strong>${esc(ct.name)}</strong><div style="font-size:12px;color:var(--ink-3)">Uploaded ${(ct.created_at||'').slice(0,10)}</div></div>
+            <div style="display:flex;gap:8px">
+              ${Number(ct.is_active) ? '<span class="pill green">Active</span>' : `<button class="btn btn-sm btn-ink" onclick="activateCustomTheme(${ct.theme_id})">Activate</button>`}
+              <button class="btn btn-sm btn-danger" onclick="deleteCustomTheme(${ct.theme_id})">Delete</button>
+            </div>
+          </div>
+        `).join('') : '<div class="empty">No custom HTML themes uploaded yet.</div>';
+      } catch {}
+    }
+    async function activateBuiltinTheme(themeId) {
+      activeTheme = themeId;
+      await fetch('/api/themes.php?action=activate', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, builtin_theme: themeId }) });
+      await fetch('/api/update_shop_settings.php', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, theme: themeId, portfolio_theme: themeId }) });
+      toast('Theme activated: ' + themeId); loadThemes();
+    }
+    async function uploadCustomTheme() {
+      const file = document.getElementById('ctFile').files?.[0];
+      const name = document.getElementById('ctName').value.trim() || 'Custom Theme';
+      if (!file) { toast('Choose a .html theme file first'); return; }
+      const fd = new FormData();
+      fd.append('shop_id', shopId); fd.append('action', 'upload'); fd.append('theme_name', name); fd.append('theme_file', file);
+      const r = await (await fetch('/api/themes.php?action=upload&shop_id=' + shopId, { method:'POST', headers:{'Authorization':'Bearer '+token}, body: fd })).json();
+      toast(r.message || 'Uploaded'); loadThemes();
+    }
+    async function activateCustomTheme(id) {
+      const r = await (await fetch('/api/themes.php?action=activate', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, theme_id: id }) })).json();
+      toast(r.message || 'Custom theme activated'); loadThemes();
+    }
+    async function deleteCustomTheme(id) {
+      await fetch('/api/themes.php?action=delete', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, theme_id: id }) });
+      toast('Theme deleted'); loadThemes();
+    }
+    async function saveLayoutAndStyle() {
+      const r = await (await fetch('/api/update_shop_settings.php', {
+        method:'POST', headers: hdr(),
+        body: JSON.stringify({
+          shop_id: shopId,
+          portfolio_layout_json: JSON.stringify(layoutState),
+          primary_color: document.getElementById('pfColor').value,
+          font_family: document.getElementById('pfFont').value,
+        })
+      })).json();
+      toast(r.message || 'Layout & style saved!');
+    }
+
+    // ── INIT & LOAD SHOP ──
     async function init() {
       const me = await (await fetch('/api/auth.php?action=me', { headers: hdr() })).json();
       if (me.status !== 'success') { location.href = '/login.html?next=/freelancer_dashboard.html'; return; }
@@ -642,56 +762,56 @@
       if (!shops.length) { location.href = '/setup.html'; return; }
       const chosen = shops.find(s => Number(s.shop_id) === shopId) || shops.find(s => s.mode === 'portfolio') || shops[0];
       shopId = Number(chosen.shop_id);
-      localStorage.setItem('gt_shop_id', shopId);
-      localStorage.setItem('gemtrove_shop_id', shopId);
-
-      await Promise.all([loadShop(), loadOrders(), loadInquiries(), loadDomains(), loadAnalytics()]);
+      localStorage.setItem('gt_shop_id', shopId); localStorage.setItem('gemtrove_shop_id', shopId);
+      await Promise.all([loadShop(), loadOrders(), loadInquiries(), loadDomains(), loadAnalytics(30)]);
     }
 
     async function loadShop() {
       const r = await (await fetch('/api/get_shop.php?shop_id=' + shopId, { headers: hdr() })).json();
-      if (r.status !== 'success') { toast(r.message || 'Failed to load portfolio'); return; }
-
-      // Read exact key returned by api/get_shop.php
-      shopDetails = r.data.shop_details || r.data.shop || {};
+      if (r.status !== 'success') return;
+      shopDetails = r.data.shop_details || {};
       const slug = shopDetails.slug || shopId;
-      const liveUrl = 'https://gemtrove.shop/@' + slug;
+      const liveHref = '/@' + slug;
 
       document.getElementById('headerTitle').textContent = shopDetails.name || 'Freelancer Studio';
-      document.getElementById('headerSub').textContent = shopDetails.tagline || 'Manage your portfolio, case studies, escrow orders, and client inquiries.';
-      document.getElementById('liveLink').href = '/@' + slug;
+      document.getElementById('headerSub').textContent = shopDetails.tagline || 'gemtrove.shop/@' + slug;
+      document.getElementById('liveLink').href = liveHref;
       document.getElementById('liveLinkLabel').textContent = '/@' + slug;
-      document.getElementById('overviewUrl').textContent = 'gemtrove.shop/@' + slug;
-      document.getElementById('overviewVisit').href = '/@' + slug;
+      document.getElementById('topPreviewBtn').href = liveHref;
 
       const avail = Number(shopDetails.available_balance || 0);
       const escrow = Number(shopDetails.escrow_balance || 0);
       document.getElementById('kBalance').textContent = '$' + avail.toFixed(2);
       document.getElementById('kEscrow').textContent = '$' + escrow.toFixed(2);
-      document.getElementById('wdAvail').textContent = '$' + avail.toFixed(2);
+      document.getElementById('pAvail').textContent = '$' + avail.toFixed(2);
+      document.getElementById('pEscrow').textContent = '$' + escrow.toFixed(2);
 
-      // Prefill EVERY Portfolio Builder input accurately
+      // Prefill Profile & Media
       document.getElementById('pfName').value = shopDetails.name || '';
       document.getElementById('pfSlug').value = shopDetails.slug || '';
       document.getElementById('pfTagline').value = shopDetails.tagline || '';
       document.getElementById('pfWhatsapp').value = shopDetails.whatsapp_number || shopDetails.whatsapp_phone || '';
       document.getElementById('pfBio').value = shopDetails.bio || shopDetails.description || '';
-      document.getElementById('pfLogo').value = shopDetails.logo_url || '';
-      document.getElementById('pfBanner').value = shopDetails.banner_url || '';
-      updatePreviewImg('logoPreview', shopDetails.logo_url || '');
-      updatePreviewImg('bannerPreview', shopDetails.banner_url || '');
-
-      selectedTheme = shopDetails.theme || shopDetails.portfolio_theme || 'cream';
-      renderThemeGrid();
-      document.getElementById('overviewTheme').textContent = 'Theme: ' + selectedTheme;
-
-      const pc = shopDetails.primary_color || '#FF5335';
-      document.getElementById('pfColor').value = pc;
-      document.getElementById('pfColorHex').value = pc;
-      document.getElementById('pfFont').value = shopDetails.font_family || 'Plus Jakarta Sans';
       document.getElementById('pfCurrency').value = shopDetails.currency || shopDetails.currency_code || 'USD';
 
-      // Prefill Social Links
+      document.getElementById('logoUrl').value = shopDetails.logo_url || '';
+      if (shopDetails.logo_url) { const i=document.getElementById('logoPreview'); i.src=shopDetails.logo_url; i.style.display='inline-block'; document.getElementById('logoDzText').textContent='Click to replace avatar'; }
+      document.getElementById('bannerUrl').value = shopDetails.banner_url || '';
+      if (shopDetails.banner_url) { const i=document.getElementById('bannerPreview'); i.src=shopDetails.banner_url; i.style.display='inline-block'; document.getElementById('bannerDzText').textContent='Click to replace cover'; }
+
+      activeTheme = shopDetails.theme || shopDetails.portfolio_theme || 'cream';
+      const pc = shopDetails.primary_color || '#FF5335';
+      document.getElementById('pfColor').value = pc; document.getElementById('pfColorHex').value = pc;
+      document.getElementById('pfFont').value = shopDetails.font_family || 'Plus Jakarta Sans';
+
+      if (shopDetails.portfolio_layout_json) {
+        try {
+          const parsed = typeof shopDetails.portfolio_layout_json === 'string' ? JSON.parse(shopDetails.portfolio_layout_json) : shopDetails.portfolio_layout_json;
+          if (Array.isArray(parsed) && parsed.length) layoutState = parsed;
+        } catch {}
+      }
+      renderDndList(); renderBuiltinThemes();
+
       let sl = shopDetails.social_links || {};
       if (typeof sl === 'string') { try { sl = JSON.parse(sl); } catch { sl = {}; } }
       document.getElementById('socWeb').value = sl.website || '';
@@ -701,164 +821,144 @@
       document.getElementById('socBeh').value = sl.behance || sl.dribbble || '';
       document.getElementById('socGh').value = sl.github || '';
 
-      // Prefill Country & FeclesPay
-      const country = (shopDetails.user_country || 'NG').toUpperCase();
-      document.getElementById('payCountry').value = country;
-      document.getElementById('payCoin').value = shopDetails.crypto_payout_coin || 'USDT';
-      document.getElementById('payNet').value = shopDetails.crypto_payout_network || 'TRON';
-      document.getElementById('payAddr').value = shopDetails.crypto_payout_address || '';
-      document.getElementById('payToggle').checked = Number(shopDetails.feclespay_enabled) === 1;
-      document.getElementById('countryPill').textContent = country;
-
+      // STRICT NG-ONLY VISIBILITY FOR FECLESPAY CRYPTO CARD
+      const country = (shopDetails.user_country || '').toUpperCase();
+      document.getElementById('pRegion').textContent = country || 'Global';
       const isNG = country === 'NG';
-      const cryptoPill = document.getElementById('cryptoPill');
-      const payElig = document.getElementById('payEligibilityPill');
-      if (!isNG) {
-        cryptoPill.className = 'pill amber'; cryptoPill.textContent = 'NG Accounts Only';
-        payElig.className = 'pill amber'; payElig.textContent = 'Switch country to NG to enable';
-      } else if (Number(shopDetails.feclespay_enabled) === 1) {
-        cryptoPill.className = 'pill green'; cryptoPill.textContent = 'Active at Checkout';
-        payElig.className = 'pill green'; payElig.textContent = 'Eligible · Active';
-      } else {
-        cryptoPill.className = 'pill accent'; cryptoPill.textContent = 'Eligible · Off';
-        payElig.className = 'pill accent'; payElig.textContent = 'Eligible (NG)';
+      document.getElementById('ngCryptoCard').classList.toggle('hidden', !isNG);
+      if (isNG) {
+        document.getElementById('payToggle').checked = Number(shopDetails.feclespay_enabled) === 1;
+        document.getElementById('payCoin').value = shopDetails.crypto_payout_coin || 'USDT';
+        document.getElementById('payNet').value = shopDetails.crypto_payout_network || 'TRON';
+        document.getElementById('payAddr').value = shopDetails.crypto_payout_address || '';
+        const sel = document.getElementById('wdMethod');
+        if (![...sel.options].some(o => o.value === 'FeclesPay Crypto')) {
+          const opt = document.createElement('option'); opt.value = 'FeclesPay Crypto'; opt.textContent = 'FeclesPay Crypto (USDT)'; sel.appendChild(opt);
+        }
       }
 
-      // Portfolio case studies
+      // Case studies
       const items = r.data.portfolio_items || [];
       document.getElementById('kProjects').textContent = items.length;
-      document.getElementById('csCount').textContent = items.length + ' published';
       document.getElementById('portfolioGrid').innerHTML = items.length ? items.map(i => `
-        <div class="p-card">
-          ${i.media_url ? `<img src="${esc(i.media_url)}" alt="">` : ''}
-          <div class="body">
-            <strong>${esc(i.title)}</strong>
-            <span style="font-size:12px;color:var(--ink-muted)">${esc(i.category || 'Case Study')}</span>
-            <p style="font-size:12.5px;color:var(--ink-light);line-height:1.45">${esc((i.description||'').slice(0,95))}</p>
-            <div style="margin-top:auto;padding-top:8px;display:flex;gap:8px">
-              ${i.external_url ? `<a class="btn btn-sm" href="${esc(i.external_url)}" target="_blank">View ↗</a>` : ''}
-              <button class="btn btn-sm btn-danger" onclick="deletePortfolioItem(${i.item_id})">Delete</button>
-            </div>
-          </div>
+        <div class="p-card">${i.media_url?`<img src="${esc(i.media_url)}">`:''}
+          <div class="body"><strong>${esc(i.title)}</strong><small style="color:var(--ink-3)">${esc(i.category||'Case Study')}</small>
+          <div style="margin-top:auto;padding-top:8px"><button class="btn btn-sm btn-danger" onclick="deletePortfolioItem(${i.item_id})">Delete</button></div></div>
         </div>
-      `).join('') : '<div class="empty" style="grid-column:1/-1"><i class="fa-regular fa-images"></i>No case studies yet. Add your first project above!</div>';
+      `).join('') : '<div class="empty" style="grid-column:1/-1">No case studies uploaded yet.</div>';
 
-      // Services / Gigs (from products)
-      const services = r.data.products || [];
-      document.getElementById('servicesGrid').innerHTML = services.length ? services.map(p => `
-        <div class="p-card">
-          ${p.image_url ? `<img src="${esc(p.image_url)}" alt="">` : ''}
-          <div class="body">
-            <strong>${esc(p.title)}</strong>
-            <span class="mono" style="font-size:13px;font-weight:600;color:var(--accent)">${esc(p.price_formatted || ('$' + Number(p.price||0).toFixed(2)))}</span>
-            <div style="margin-top:auto;padding-top:8px">
-              <a class="btn btn-sm" href="/product.html?id=${p.product_id}" target="_blank">View Gig ↗</a>
-            </div>
-          </div>
+      // Services
+      const prods = r.data.products || [];
+      document.getElementById('servicesGrid').innerHTML = prods.length ? prods.map(p => `
+        <div class="p-card">${p.image_url?`<img src="${esc(p.image_url)}">`:''}
+          <div class="body"><strong>${esc(p.title)}</strong><span class="mono" style="color:var(--accent);font-weight:700">$${Number(p.price||0).toFixed(2)}</span>
+          <div style="margin-top:auto;padding-top:8px"><a class="btn btn-sm" href="/product.html?id=${p.product_id}" target="_blank">View Gig ↗</a></div></div>
         </div>
-      `).join('') : '<div class="empty" style="grid-column:1/-1"><i class="fa-solid fa-briefcase"></i>No service gigs created yet. <br><a class="btn btn-accent btn-sm" style="margin-top:12px" href="/product_builder.html?mode=service">Create Your First Gig</a></div>';
+      `).join('') : '<div class="empty" style="grid-column:1/-1">No bookable services yet.</div>';
 
       // Testimonials
       const tests = r.data.testimonials || [];
       document.getElementById('testimonialsList').innerHTML = tests.length ? tests.map(t => `
-        <div class="toggle-box" style="margin-bottom:10px;align-items:flex-start">
-          <div>
-            <strong>${esc(t.client_name)}</strong> <span style="font-size:12px;color:var(--ink-muted)">${esc(t.client_title||'')} · ${'★'.repeat(t.rating||5)}</span>
-            <p style="font-size:13.5px;color:var(--ink-light);margin-top:6px">"${esc(t.content)}"</p>
-          </div>
+        <div class="toggle-row" style="margin-bottom:10px;align-items:flex-start">
+          <div><strong>${esc(t.client_name)}</strong> <small style="color:var(--ink-3)">${esc(t.client_title||'')} · ${'★'.repeat(t.rating||5)}</small><p style="font-size:13.5px;color:var(--ink-2);margin-top:5px">"${esc(t.content)}"</p></div>
           <button class="btn btn-sm btn-danger" onclick="deleteTestimonial(${t.testimonial_id})">Delete</button>
         </div>
-      `).join('') : '<div class="empty"><i class="fa-regular fa-comment"></i>No client testimonials yet.</div>';
+      `).join('') : '<div class="empty">No testimonials yet.</div>';
     }
 
     async function saveProfile() {
       const social = {
-        website: document.getElementById('socWeb').value.trim(),
-        instagram: document.getElementById('socIg').value.trim(),
-        twitter: document.getElementById('socX').value.trim(),
-        linkedin: document.getElementById('socIn').value.trim(),
-        behance: document.getElementById('socBeh').value.trim(),
-        github: document.getElementById('socGh').value.trim(),
+        website: document.getElementById('socWeb').value.trim(), instagram: document.getElementById('socIg').value.trim(),
+        twitter: document.getElementById('socX').value.trim(), linkedin: document.getElementById('socIn').value.trim(),
+        behance: document.getElementById('socBeh').value.trim(), github: document.getElementById('socGh').value.trim(),
       };
-      const payload = {
-        shop_id: shopId,
-        name: document.getElementById('pfName').value.trim(),
-        slug: document.getElementById('pfSlug').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, ''),
-        tagline: document.getElementById('pfTagline').value.trim(),
-        bio: document.getElementById('pfBio').value.trim(),
-        description: document.getElementById('pfBio').value.trim(),
-        whatsapp_number: document.getElementById('pfWhatsapp').value.trim(),
-        whatsapp_phone: document.getElementById('pfWhatsapp').value.trim(),
-        logo_url: document.getElementById('pfLogo').value.trim(),
-        banner_url: document.getElementById('pfBanner').value.trim(),
-        theme: selectedTheme,
-        portfolio_theme: selectedTheme,
-        primary_color: document.getElementById('pfColor').value,
-        font_family: document.getElementById('pfFont').value,
-        currency: document.getElementById('pfCurrency').value,
-        currency_code: document.getElementById('pfCurrency').value,
-        social_links_json: JSON.stringify(social),
-      };
-      const r = await (await fetch('/api/update_shop_settings.php', { method: 'POST', headers: hdr(), body: JSON.stringify(payload) })).json();
-      toast(r.message || 'Portfolio saved!');
-      loadShop();
+      const r = await (await fetch('/api/update_shop_settings.php', {
+        method:'POST', headers: hdr(),
+        body: JSON.stringify({
+          shop_id: shopId,
+          name: document.getElementById('pfName').value.trim(),
+          slug: document.getElementById('pfSlug').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, ''),
+          tagline: document.getElementById('pfTagline').value.trim(),
+          bio: document.getElementById('pfBio').value.trim(),
+          description: document.getElementById('pfBio').value.trim(),
+          whatsapp_number: document.getElementById('pfWhatsapp').value.trim(),
+          whatsapp_phone: document.getElementById('pfWhatsapp').value.trim(),
+          currency: document.getElementById('pfCurrency').value,
+          currency_code: document.getElementById('pfCurrency').value,
+          logo_url: document.getElementById('logoUrl').value,
+          banner_url: document.getElementById('bannerUrl').value,
+          social_links_json: JSON.stringify(social),
+        })
+      })).json();
+      toast(r.message || 'Profile saved!'); loadShop();
     }
 
     async function addPortfolioItem() {
       const title = document.getElementById('piTitle').value.trim();
-      if (!title) { toast('Project title is required'); return; }
+      if (!title) { toast('Title is required'); return; }
       const r = await (await fetch('/api/portfolio_testimonials.php?action=add_portfolio', {
-        method: 'POST', headers: hdr(),
+        method:'POST', headers: hdr(),
         body: JSON.stringify({
           shop_id: shopId, title,
           category: document.getElementById('piCat').value.trim(),
           external_url: document.getElementById('piExt').value.trim(),
-          media_url: document.getElementById('piMedia').value.trim(),
+          media_url: document.getElementById('piMediaUrl').value,
           tags: document.getElementById('piTags').value.trim(),
           description: document.getElementById('piDesc').value.trim(),
         })
       })).json();
-      toast(r.message || 'Case study added');
-      ['piTitle','piCat','piExt','piMedia','piTags','piDesc'].forEach(id => document.getElementById(id).value = '');
+      toast(r.message || 'Published!');
+      ['piTitle','piCat','piExt','piMediaUrl','piTags','piDesc'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('piPreview').style.display = 'none';
       loadShop();
     }
-    async function deletePortfolioItem(id) {
-      await fetch('/api/portfolio_testimonials.php?action=delete_portfolio', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, item_id: id }) });
-      toast('Case study deleted'); loadShop();
-    }
+    async function deletePortfolioItem(id) { await fetch('/api/portfolio_testimonials.php?action=delete_portfolio', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, item_id: id }) }); toast('Deleted'); loadShop(); }
     async function addTestimonial() {
-      const r = await (await fetch('/api/portfolio_testimonials.php?action=add_testimonial', {
-        method:'POST', headers: hdr(),
-        body: JSON.stringify({
-          shop_id: shopId,
-          client_name: document.getElementById('tName').value.trim(),
-          client_title: document.getElementById('tRole').value.trim(),
-          rating: Number(document.getElementById('tRating').value),
-          content: document.getElementById('tContent').value.trim(),
-        })
-      })).json();
-      toast(r.message || 'Testimonial added');
-      ['tName','tRole','tContent'].forEach(id => document.getElementById(id).value = '');
-      loadShop();
+      const r = await (await fetch('/api/portfolio_testimonials.php?action=add_testimonial', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, client_name: document.getElementById('tName').value.trim(), client_title: document.getElementById('tRole').value.trim(), rating: Number(document.getElementById('tRating').value), content: document.getElementById('tContent').value.trim() }) })).json();
+      toast(r.message || 'Added'); ['tName','tRole','tContent'].forEach(id => document.getElementById(id).value = ''); loadShop();
     }
-    async function deleteTestimonial(id) {
-      await fetch('/api/portfolio_testimonials.php?action=delete_testimonial', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, testimonial_id: id }) });
-      toast('Testimonial deleted'); loadShop();
+    async function deleteTestimonial(id) { await fetch('/api/portfolio_testimonials.php?action=delete_testimonial', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, testimonial_id: id }) }); toast('Deleted'); loadShop(); }
+
+    // ── FULL ANALYTICS ENGINE ──
+    async function loadAnalytics(days = 30) {
+      [7,30,90].forEach(d => document.getElementById('rng'+d)?.classList.toggle('btn-ink', d === days));
+      const to = new Date().toISOString().slice(0,10);
+      const from = new Date(Date.now() - days * 86400000).toISOString().slice(0,10);
+      const r = await (await fetch(`/api/analytics.php?shop_id=${shopId}&from=${from}&to=${to}`, { headers: hdr() })).json();
+      if (r.status !== 'success') return;
+      const d = r.data;
+      const rev = Number(d.total_sales || 0), ord = Number(d.total_orders || 0), views = Number(d.store_views || 0);
+      document.getElementById('kViews').textContent = views;
+      document.getElementById('anRev').textContent = '$' + rev.toFixed(2);
+      document.getElementById('anOrd').textContent = ord;
+      document.getElementById('anViews').textContent = views;
+      document.getElementById('anConv').textContent = (views > 0 ? ((ord / views) * 100).toFixed(1) : '0.0') + '%';
+      document.getElementById('anAov').textContent = '$' + (ord > 0 ? (rev / ord).toFixed(2) : '0.00');
+      document.getElementById('anCpn').textContent = d.coupons_used || 0;
+
+      const pts = d.chart_data || [];
+      if (anRevChart) anRevChart.destroy();
+      anRevChart = new Chart(document.getElementById('anRevChart'), {
+        type: 'line',
+        data: { labels: pts.map(p => p.date.slice(5)), datasets: [{ label: 'Revenue ($)', data: pts.map(p => p.revenue), borderColor: '#FF5335', backgroundColor: 'rgba(255,83,53,.1)', fill: true, tension: 0.35 }] },
+        options: { plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true } } }
+      });
+      if (anOrdChart) anOrdChart.destroy();
+      anOrdChart = new Chart(document.getElementById('anOrdChart'), {
+        type: 'bar',
+        data: { labels: pts.map(p => p.date.slice(5)), datasets: [{ label: 'Orders', data: pts.map(p => p.orders || 0), backgroundColor: '#1C1B1A', borderRadius: 6 }] },
+        options: { plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true, ticks: { stepSize: 1 } } } }
+      });
+
+      document.getElementById('anTopProducts').innerHTML = (d.top_products||[]).length ? d.top_products.map(p => `<tr><td>${esc(p.title)}</td><td>${p.units}</td><td class="mono">$${Number(p.revenue).toFixed(2)}</td></tr>`).join('') : '<tr><td colspan="3" class="empty">No sales in this period.</td></tr>';
+      document.getElementById('anTopCoupons').innerHTML = (d.top_coupons||[]).length ? d.top_coupons.map(c => `<tr><td class="mono"><b>${esc(c.code)}</b></td><td>${c.discount_value}${c.discount_type==='percent'?'%':' USD'}</td><td>${c.used}</td></tr>`).join('') : '<tr><td colspan="3" class="empty">No coupons used.</td></tr>';
     }
 
     async function loadOrders() {
       const r = await (await fetch('/api/get_orders.php?shop_id=' + shopId, { headers: hdr() })).json();
       const orders = r.data?.orders || (Array.isArray(r.data) ? r.data : []);
-      document.getElementById('ordersBody').innerHTML = orders.length ? orders.map(o => `
-        <tr>
-          <td class="mono">#${o.order_id}</td>
-          <td><strong>${esc(o.customer_name||'')}</strong><br><small style="color:var(--ink-muted)">${esc(o.customer_email||'')}</small></td>
-          <td class="mono">$${Number(o.total_amount||0).toFixed(2)}</td>
-          <td><span class="pill ${o.payment_status==='paid'?'green':'amber'}">${esc(o.payment_status||'unpaid')}</span></td>
-          <td><span class="pill">${esc(o.order_status||'pending')}</span></td>
-          <td style="color:var(--ink-muted)">${esc((o.created_at||'').slice(0,10))}</td>
-        </tr>
-      `).join('') : '<tr><td colspan="6" class="empty">No client orders yet.</td></tr>';
+      document.getElementById('ordersBody').innerHTML = orders.length ? orders.map(o => `<tr><td class="mono">#${o.order_id}</td><td><b>${esc(o.customer_name||'')}</b><br><small style="color:var(--ink-3)">${esc(o.customer_email||'')}</small></td><td class="mono">$${Number(o.total_amount||0).toFixed(2)}</td><td><span class="pill ${o.payment_status==='paid'?'green':'amber'}">${esc(o.payment_status||'unpaid')}</span></td><td><span class="pill">${esc(o.order_status||'pending')}</span></td><td>${esc((o.created_at||'').slice(0,10))}</td></tr>`).join('') : '<tr><td colspan="6" class="empty">No orders yet.</td></tr>';
+      document.getElementById('ovOrders').innerHTML = orders.slice(0,4).map(o => `<div class="toggle-row" style="margin-bottom:8px"><div><b>#${o.order_id} · ${esc(o.customer_name||'Client')}</b><div style="font-size:12px;color:var(--ink-3)">${esc((o.created_at||'').slice(0,10))}</div></div><span class="mono" style="font-weight:700">$${Number(o.total_amount||0).toFixed(2)}</span></div>`).join('') || '<div class="empty">No recent orders.</div>';
     }
 
     async function loadInquiries() {
@@ -866,36 +966,9 @@
       const list = r.data?.inquiries || (Array.isArray(r.data) ? r.data : []);
       const open = list.filter(i => i.status === 'new').length;
       document.getElementById('kInq').textContent = open;
-      const b = document.getElementById('inqCount');
-      b.textContent = open; b.classList.toggle('hidden', open === 0);
-      document.getElementById('inquiriesBody').innerHTML = list.length ? list.map(i => `
-        <tr>
-          <td><strong>${esc(i.client_name)}</strong><br><small style="color:var(--ink-muted)">${esc(i.client_email)}</small></td>
-          <td><strong>${esc(i.project_type||'Project')}</strong><br><small style="color:var(--ink-light)">${esc((i.description||'').slice(0,90))}</small></td>
-          <td class="mono">$${i.budget_min||0}–$${i.budget_max||0}</td>
-          <td>${esc(i.deadline||'—')}</td>
-          <td><span class="pill ${i.status==='new'?'amber':'green'}">${esc(i.status)}</span></td>
-          <td><a class="btn btn-sm" href="mailto:${esc(i.client_email)}?subject=Re:${encodeURIComponent(i.project_type||'Inquiry')}">Reply</a></td>
-        </tr>
-      `).join('') : '<tr><td colspan="6" class="empty">No hire inquiries yet.</td></tr>';
-    }
-
-    async function loadAnalytics() {
-      try {
-        const r = await (await fetch('/api/analytics.php?shop_id=' + shopId, { headers: hdr() })).json();
-        if (r.status !== 'success') return;
-        const pts = r.data.chart_data || [];
-        const ctx = document.getElementById('revChart');
-        if (revChart) revChart.destroy();
-        revChart = new Chart(ctx, {
-          type: 'line',
-          data: {
-            labels: pts.map(p => p.date.slice(5)),
-            datasets: [{ label: 'Revenue', data: pts.map(p => p.revenue), borderColor: '#FF5335', backgroundColor: 'rgba(255,83,53,.1)', fill: true, tension: 0.35, borderWidth: 2.5 }]
-          },
-          options: { plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#8A847D', maxTicksLimit: 10 }, grid: { display: false } }, y: { ticks: { color: '#8A847D' }, beginAtZero: true } } }
-        });
-      } catch {}
+      const b = document.getElementById('inqCount'); b.textContent = open; b.classList.toggle('hidden', open === 0);
+      document.getElementById('inquiriesBody').innerHTML = list.length ? list.map(i => `<tr><td><b>${esc(i.client_name)}</b><br><small style="color:var(--ink-3)">${esc(i.client_email)}</small></td><td><b>${esc(i.project_type||'Project')}</b><br><small>${esc((i.description||'').slice(0,90))}</small></td><td class="mono">$${i.budget_min||0}–$${i.budget_max||0}</td><td>${esc(i.deadline||'—')}</td><td><span class="pill ${i.status==='new'?'amber':'green'}">${esc(i.status)}</span></td><td><a class="btn btn-sm" href="mailto:${esc(i.client_email)}">Reply</a></td></tr>`).join('') : '<tr><td colspan="6" class="empty">No hire inquiries yet.</td></tr>';
+      document.getElementById('ovInquiries').innerHTML = list.slice(0,4).map(i => `<div class="toggle-row" style="margin-bottom:8px"><div><b>${esc(i.client_name)}</b><div style="font-size:12px;color:var(--ink-3)">${esc(i.project_type||'Project')}</div></div><span class="pill ${i.status==='new'?'amber':'green'}">${esc(i.status)}</span></div>`).join('') || '<div class="empty">No inquiries yet.</div>';
     }
 
     async function loadDomains() {
@@ -903,58 +976,35 @@
         const r = await (await fetch('/api/domains.php?action=list&shop_id=' + shopId, { headers: hdr() })).json();
         if (r.status !== 'success') return;
         document.getElementById('domConnect').value = r.data.active_domain || '';
-        const recs = (r.data.dns_records || []).map(d => `<div><b>${d.type}</b> · Host <code class="mono">${d.host}</code> → <code class="mono">${d.value}</code></div>`).join('');
+        const recs = (r.data.dns_records || []).map(d => `<div><b>${d.type}</b> · <code class="mono">${d.host}</code> → <code class="mono">${d.value}</code></div>`).join('');
         document.getElementById('dnsBox').innerHTML = `<div>Active Domain: <strong>${esc(r.data.active_domain||'None')}</strong> <span class="pill">${esc(r.data.domain_status)}</span></div><div style="margin-top:8px">${recs}</div>`;
       } catch {}
     }
     async function searchDomain() {
-      const dom = document.getElementById('domSearch').value.trim();
-      const r = await (await fetch('/api/domains.php?action=search&domain=' + encodeURIComponent(dom))).json();
+      const r = await (await fetch('/api/domains.php?action=search&domain=' + encodeURIComponent(document.getElementById('domSearch').value.trim()))).json();
       const box = document.getElementById('domResult');
       if (r.status !== 'success') { box.innerHTML = `<span class="pill red">${esc(r.message)}</span>`; return; }
       const d = r.data;
-      box.innerHTML = `<div class="toggle-box"><div><strong class="mono">${esc(d.domain)}</strong><div style="font-size:12.5px;color:var(--ink-light)">${d.available===true?'Available!':(d.available===false?'Already taken':esc(d.message||'Estimate'))} · $${d.retail_price}/yr</div></div>${d.available===true?`<button class="btn btn-accent btn-sm" onclick="registerDomain('${esc(d.domain)}')">Buy $${d.retail_price}/yr</button>`:''}</div>`;
+      box.innerHTML = `<div class="toggle-row"><div><strong class="mono">${esc(d.domain)}</strong><div style="font-size:12.5px;color:var(--ink-2)">${d.available===true?'Available!':(d.available===false?'Taken':esc(d.message||''))} · $${d.retail_price}/yr</div></div>${d.available===true?`<button class="btn btn-accent btn-sm" onclick="registerDomain('${esc(d.domain)}')">Buy $${d.retail_price}/yr</button>`:''}</div>`;
     }
-    async function registerDomain(domain) {
-      const r = await (await fetch('/api/domains.php?action=register', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, domain }) })).json();
-      toast(r.message); loadDomains(); loadShop();
-    }
-    async function connectDomain() {
-      const domain = document.getElementById('domConnect').value.trim();
-      const r = await (await fetch('/api/domains.php?action=connect', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, domain }) })).json();
-      toast(r.message); loadDomains();
-    }
-    async function verifyDomain() {
-      const domain = document.getElementById('domConnect').value.trim();
-      const r = await (await fetch('/api/domains.php?action=verify_dns', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, domain }) })).json();
-      toast(r.message); loadDomains();
-    }
+    async function registerDomain(domain) { const r = await (await fetch('/api/domains.php?action=register', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, domain }) })).json(); toast(r.message); loadDomains(); loadShop(); }
+    async function connectDomain() { const r = await (await fetch('/api/domains.php?action=connect', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, domain: document.getElementById('domConnect').value.trim() }) })).json(); toast(r.message); loadDomains(); }
+    async function verifyDomain() { const r = await (await fetch('/api/domains.php?action=verify_dns', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, domain: document.getElementById('domConnect').value.trim() }) })).json(); toast(r.message); loadDomains(); }
 
-    async function savePaymentSettings() {
-      const r = await (await fetch('/api/update_shop_settings.php', {
-        method: 'POST', headers: hdr(),
-        body: JSON.stringify({
-          shop_id: shopId,
-          user_country: document.getElementById('payCountry').value,
-          feclespay_enabled: document.getElementById('payToggle').checked ? 1 : 0,
-          crypto_payout_coin: document.getElementById('payCoin').value,
-          crypto_payout_network: document.getElementById('payNet').value.trim(),
-          crypto_payout_address: document.getElementById('payAddr').value.trim(),
-        })
-      })).json();
+    async function saveCryptoSettings() {
+      const r = await (await fetch('/api/update_shop_settings.php', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, feclespay_enabled: document.getElementById('payToggle').checked ? 1 : 0, crypto_payout_coin: document.getElementById('payCoin').value, crypto_payout_network: document.getElementById('payNet').value.trim(), crypto_payout_address: document.getElementById('payAddr').value.trim() }) })).json();
       toast(r.message); loadShop();
     }
     async function requestWithdrawal() {
-      const r = await (await fetch('/api/withdrawals.php?action=request', {
-        method:'POST', headers: hdr(),
-        body: JSON.stringify({
-          shop_id: shopId,
-          amount: Number(document.getElementById('wdAmount').value),
-          payout_method: document.getElementById('wdMethod').value,
-          payout_details: document.getElementById('wdDetails').value.trim(),
-        })
-      })).json();
-      toast(r.message || 'Submitted'); loadShop();
+      const r = await (await fetch('/api/withdrawals.php?action=request', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, amount: Number(document.getElementById('wdAmount').value), payout_method: document.getElementById('wdMethod').value, payout_details: document.getElementById('wdDetails').value.trim() }) })).json();
+      toast(r.message || 'Submitted'); loadShop(); loadWithdrawals();
+    }
+    async function loadWithdrawals() {
+      try {
+        const r = await (await fetch('/api/withdrawals.php?action=list&shop_id=' + shopId, { headers: hdr() })).json();
+        const rows = r.data?.withdrawals || (Array.isArray(r.data) ? r.data : []);
+        document.getElementById('wdHistBody').innerHTML = rows.length ? rows.map(w => `<tr><td class="mono">#${w.withdrawal_id}</td><td class="mono"><b>$${Number(w.amount).toFixed(2)}</b></td><td>${esc(w.payout_method)}</td><td><span class="pill ${w.status==='approved'?'green':(w.status==='rejected'?'red':'amber')}">${esc(w.status)}</span></td><td>${esc((w.requested_at||'').slice(0,10))}</td></tr>`).join('') : '<tr><td colspan="5" class="empty">No withdrawals yet.</td></tr>';
+      } catch {}
     }
 
     init();
