@@ -1613,7 +1613,7 @@
     }
 
     window.onload = async () => {
-      if (!token) { window.location.href = '/login.html'; return; }
+      if (!token) { window.location.href = '/login'; return; }
 
       const _urlP = new URLSearchParams(location.search);
       if (_urlP.get('sub_success') === '1') {
@@ -1627,7 +1627,7 @@
             });
             const _vData = await _vRes.json();
             if (_vData.status === 'success') {
-              history.replaceState({}, '', '/dashboard.html?shop_id=' + _sid);
+              history.replaceState({}, '', '/dashboard?shop_id=' + _sid);
               shopId = parseInt(_sid);
             } else {
               alert('Payment verified but activation failed: ' + (_vData.message || 'Unknown error'));
@@ -1640,15 +1640,15 @@
 
       try {
         const meRes = await fetch('/api/auth.php?action=me', { headers: authHeaders() });
-        if (meRes.status === 401) { window.location.href = '/login.html'; return; }
+        if (meRes.status === 401) { window.location.href = '/login'; return; }
         const me = await meRes.json();
         if (me.status !== 'success') { console.error(me); return; }
         const shopObj = me.data.shop || (me.data.shops && me.data.shops[0]) || null;
         if (!shopId) shopId = shopObj?.shop_id || localStorage.getItem('gt_shop_id') || localStorage.getItem('gemtrove_shop_id');
-        if (!shopId) { window.location.href = '/setup.html'; return; }
+        if (!shopId) { window.location.href = '/setup'; return; }
         localStorage.setItem('gt_shop_id', shopId);
         localStorage.setItem('gemtrove_shop_id', shopId);
-        if (location.search.includes('shop_id=')) history.replaceState({}, '', '/dashboard.html');
+        if (location.search.includes('shop_id=')) history.replaceState({}, '', '/dashboard');
 
         loadData();
       } catch (e) { console.error('Dashboard init error:', e); }

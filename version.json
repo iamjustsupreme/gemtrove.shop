@@ -1,11 +1,12 @@
 {
   "name": "Gemtrove",
-  "version": "3.3.0",
+  "version": "3.4.0",
   "channel": "stable",
   "branch": "main",
   "repo": "iamjustsupreme/gemtrove.shop",
   "released_at": "2026-12-23",
   "changelog": [
+    "v3.4.0: Extensionless clean URLs across the entire platform (/login, /setup, /dashboard, /studio, /affiliates, /notes, /admin), rebuilt login in Gemtrove warm paper/ink/vermilion editorial design, and embedded inline Service/Gig Builder drawer right inside Freelancer Studio",
     "v3.3.0: Customizable Hire Me Form Builder (visibility toggles, custom Project Type chips, custom questions), commercial multi-TLD Domain Storefront UI, and clean dashboard URLs without ?shop_id=",
     "v3.2.0: Fixed portfolio.html /@slug loading (no longer falls back to Test store), live theme & drag-and-drop layout rendering, WordPress-style Themes gallery + custom HTML theme upload, real media upload dropzones, dedicated Analytics section, and strictly NG-only crypto visibility",
     "v3.1.0: Rebuilt Freelancer Studio in Gemtrove warm editorial paper/ink/vermilion design system, fixed get_shop.php shop_details prefill & balance privacy, added visual theme swatches, image uploads, social links, live earnings chart & /@slug canonical URLs",

@@ -42,8 +42,8 @@
     <a class="brand" href="/"><img src="https://socialgem.org/logo.jpg" alt="Gemtrove" /> Gemtrove Notes</a>
     <div class="nav-links">
       <a href="/">Home</a>
-      <a href="/affiliates.html">Affiliates</a>
-      <a href="/login.html">Sign In</a>
+      <a href="/affiliates">Affiliates</a>
+      <a href="/login">Sign In</a>
     </div>
   </nav>
   <main id="app"><p style="color:#a1a1aa">Loading notes…</p></main>
@@ -54,11 +54,11 @@
 
     if (slug) {
       fetch('/api/notes.php?action=get&slug=' + encodeURIComponent(slug)).then(r=>r.json()).then(j=>{
-        if (j.status !== 'success') { app.innerHTML = '<h1>Note not found</h1><a class="back" href="/notes.html">← All Notes</a>'; return; }
+        if (j.status !== 'success') { app.innerHTML = '<h1>Note not found</h1><a class="back" href="/notes">← All Notes</a>'; return; }
         const p = j.data.post;
         document.title = p.title + ' — Gemtrove Notes';
         app.innerHTML = `<article>
-          <a class="back" href="/notes.html">← Back to all Notes</a>
+          <a class="back" href="/notes">← Back to all Notes</a>
           <div class="meta"><span class="cat">${p.category}</span><span>${p.author_name}</span><span>${(p.published_at||'').slice(0,10)}</span><span>${p.read_time_mins} min read</span><span>${p.view_count} views</span></div>
           <h1>${p.title}</h1>
           ${p.cover_image ? `<img src="${p.cover_image}" style="width:100%;border-radius:18px;margin:20px 0;max-height:420px;object-fit:cover" />` : ''}
@@ -74,7 +74,7 @@
           <p class="page-sub">Product releases, partnerships, engineering updates, and stories from the SocialGem &amp; Gemtrove ecosystem.</p>
           <div class="grid">
             ${posts.length ? posts.map(p => `
-              <a class="note-card" href="/notes.html?slug=${encodeURIComponent(p.slug)}">
+              <a class="note-card" href="/notes?slug=${encodeURIComponent(p.slug)}">
                 <div class="meta"><span class="cat">${p.category}</span>${p.is_featured ? '<span style="color:#34d399;font-weight:700">★ FEATURED</span>' : ''}<span>${(p.published_at||'').slice(0,10)}</span><span>${p.read_time_mins} min read</span></div>
                 <h2>${p.title}</h2>
                 <p>${p.excerpt || ''}</p>

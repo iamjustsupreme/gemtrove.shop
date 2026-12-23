@@ -55,7 +55,7 @@
 </head>
 <body>
   <aside>
-    <a class="brand" href="/affiliates.html">
+    <a class="brand" href="/affiliates">
       <img src="https://socialgem.org/logo.jpg" alt="Gemtrove" />
       <div><b>Gemtrove</b><small>Affiliate Network</small></div>
     </a>
@@ -65,9 +65,9 @@
     <button class="nav-btn" onclick="tab('payouts', this)">Withdraw Earnings</button>
     <button class="nav-btn" onclick="tab('settings', this)">Payout Settings</button>
     <div style="margin-top:auto;border-top:1px solid var(--border);padding-top:12px;display:flex;flex-direction:column;gap:6px">
-      <a class="btn" href="/dashboard.html" style="justify-content:center">Seller Dashboard</a>
-      <a class="btn" href="/affiliates.html" style="justify-content:center">Program Terms</a>
-      <button class="btn" onclick="localStorage.clear();location.href='/login.html'" style="justify-content:center">Sign Out</button>
+      <a class="btn" href="/dashboard" style="justify-content:center">Seller Dashboard</a>
+      <a class="btn" href="/affiliates" style="justify-content:center">Program Terms</a>
+      <button class="btn" onclick="localStorage.clear();location.href='/login'" style="justify-content:center">Sign Out</button>
     </div>
   </aside>
 
@@ -184,7 +184,7 @@
 
   <script>
     const token = localStorage.getItem('gt_token') || localStorage.getItem('gemtrove_token');
-    if (!token) location.href = '/login.html?next=/affiliate_dashboard.html';
+    if (!token) location.href = '/login?next=/affiliate-dashboard';
     const headers = () => ({ 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token });
     let aff = null, minPayout = 50, chartInstance = null;
 
@@ -211,7 +211,7 @@
 
     async function load() {
       const res = await fetch('/api/affiliates.php?action=dashboard', { headers: headers() });
-      if (res.status === 401) { location.href = '/login.html?next=/affiliate_dashboard.html'; return; }
+      if (res.status === 401) { location.href = '/login?next=/affiliate-dashboard'; return; }
       const r = await res.json();
       if (r.status !== 'success') { toast(r.message || 'Could not load affiliate data'); return; }
       if (!r.data.enrolled) {
