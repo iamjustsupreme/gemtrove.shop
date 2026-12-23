@@ -2,7 +2,7 @@
 /**
  * order_status.php — Public order status check (for success page polling)
  */
-require_once 'db.php';
+require_once __DIR__ . '/bootstrap.php';
 $pdo = get_pdo();
 
 $orderId = (int)($_GET['order_id'] ?? 0);

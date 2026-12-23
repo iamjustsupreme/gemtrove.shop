@@ -2,7 +2,7 @@
 /**
  * Gemtrove - Scan Event Ticket
  */
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/bootstrap.php';
 set_cors_headers(['GET', 'POST', 'OPTIONS']);
 
 $user = require_auth(); // Only logged-in users (like event organizers) can scan

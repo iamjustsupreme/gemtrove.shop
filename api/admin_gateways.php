@@ -2,7 +2,7 @@
 /**
  * admin_gateways.php — Payment gateway key management (admin only)
  */
-require_once 'db.php';
+require_once __DIR__ . '/bootstrap.php';
 require_admin();
 $pdo = get_pdo();
 

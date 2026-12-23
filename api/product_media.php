@@ -3,7 +3,7 @@
  * product_media.php — CRUD for product media gallery
  * Actions: add, list, delete, reorder, set_primary
  */
-require_once 'db.php';
+require_once __DIR__ . '/bootstrap.php';
 $pdo = get_pdo();
 
 $headers = getallheaders();

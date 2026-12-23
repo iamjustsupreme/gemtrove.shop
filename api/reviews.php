@@ -3,7 +3,7 @@
  * reviews.php — Product reviews (verified buyers only)
  * Actions: list (public), submit (requires review_token), reply (seller), delete (seller)
  */
-require_once 'db.php';
+require_once __DIR__ . '/bootstrap.php';
 $pdo = get_pdo();
 
 $method = $_SERVER['REQUEST_METHOD'];

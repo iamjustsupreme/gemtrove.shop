@@ -3,7 +3,7 @@
  * admin_sellers.php — Seller/shop management for platform admins
  */
 header('Content-Type: application/json');
-require_once 'db.php';
+require_once __DIR__ . '/bootstrap.php';
 
 require_admin();
 $pdo = get_pdo();

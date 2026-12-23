@@ -3,7 +3,7 @@
  * admin_auth.php — Platform admin authentication
  * Uses a separate admin table (not seller accounts)
  */
-require_once 'db.php';
+require_once __DIR__ . '/bootstrap.php';
 
 $pdo = get_pdo();
 

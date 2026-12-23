@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/bootstrap.php';
 set_cors_headers(['GET', 'POST', 'OPTIONS']);
 
 $action = $_GET['action'] ?? $_POST['action'] ?? 'join';

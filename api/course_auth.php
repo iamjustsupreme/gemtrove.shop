@@ -2,7 +2,7 @@
 /**
  * Gemtrove - Secure Course Video Auth
  */
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/bootstrap.php';
 set_cors_headers(['GET', 'OPTIONS']);
 
 $email = $_GET['email'] ?? '';

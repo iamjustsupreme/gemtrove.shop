@@ -6,7 +6,7 @@ header("Content-Type: application/json; charset=UTF-8");
 header("Access-Control-Allow-Methods: PUT, POST");
 header("Access-Control-Allow-Headers: Content-Type, Access-Control-Allow-Headers, Authorization, X-Requested-With");
 
-include_once 'db.php';
+require_once __DIR__ . '/bootstrap.php';
 $pdo = get_pdo();
 
 // --- Authentication ---

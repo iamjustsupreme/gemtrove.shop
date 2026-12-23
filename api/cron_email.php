@@ -3,7 +3,7 @@
  * Gemtrove - Email Broadcast Worker (Cron)
  * Fetches pending broadcasts and simulates sending them to all customers of a shop.
  */
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/bootstrap.php';
 
 // Allow execution from CLI or via HTTP GET
 if (php_sapi_name() !== 'cli' && !isset($_GET['token'])) {

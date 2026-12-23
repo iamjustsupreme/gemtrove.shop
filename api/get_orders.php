@@ -3,7 +3,7 @@
  * Gemtrove - Get Orders API
  */
 
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/bootstrap.php';
 set_cors_headers(['GET', 'OPTIONS']);
 
 $pdo = get_pdo();

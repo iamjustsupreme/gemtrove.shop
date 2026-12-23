@@ -3,7 +3,7 @@
  * cart.php — Cart management and cart sharing
  * Actions: create, get, add_item, update_item, remove_item, clear, share, get_by_share
  */
-require_once 'db.php';
+require_once __DIR__ . '/bootstrap.php';
 $pdo = get_pdo();
 
 $action = $_GET['action'] ?? 'get';

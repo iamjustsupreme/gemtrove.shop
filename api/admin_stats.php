@@ -2,7 +2,7 @@
 /**
  * admin_stats.php — Platform dashboard statistics
  */
-require_once 'db.php';
+require_once __DIR__ . '/bootstrap.php';
 require_admin();
 $pdo = get_pdo();
 

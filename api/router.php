@@ -5,7 +5,7 @@
  *   gemtrove.shop/@shopname  -> shop.html (storefront) OR portfolio.html (freelancer)
  *   customdomain.com         -> shop.html / portfolio.html matched via shops.custom_domain
  */
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/bootstrap.php';
 
 $slug   = strtolower(trim($_GET['slug'] ?? ''));
 $domain = strtolower(trim($_GET['domain'] ?? ''));

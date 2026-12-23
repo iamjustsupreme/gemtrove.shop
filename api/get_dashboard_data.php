@@ -3,7 +3,7 @@
  * Gemtrove - Dashboard Aggregation API
  */
 
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/bootstrap.php';
 set_cors_headers(['GET', 'OPTIONS']);
 
 $shop_id = (int)($_GET['shop_id'] ?? 0);

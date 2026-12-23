@@ -5,7 +5,7 @@
  * POST body: { product_id, cart_id?, bundle_id?, customer_name, customer_email, customer_phone,
  *              shipping_address?, requirements_text?, service_tier?, variants?, coupon_code?, total_amount }
  */
-require_once 'db.php';
+require_once __DIR__ . '/bootstrap.php';
 $pdo = get_pdo();
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

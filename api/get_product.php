@@ -3,7 +3,7 @@
  * Gemtrove - Get Product Details API
  */
 
-require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/bootstrap.php';
 set_cors_headers(['GET', 'OPTIONS']);
 
 $id  = (int)($_GET['id'] ?? 0);
