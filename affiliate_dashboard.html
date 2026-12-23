@@ -183,7 +183,7 @@
   </main>
 
   <script>
-    const token = localStorage.getItem('gt_token');
+    const token = localStorage.getItem('gt_token') || localStorage.getItem('gemtrove_token');
     if (!token) location.href = '/login.html?next=/affiliate_dashboard.html';
     const headers = () => ({ 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token });
     let aff = null, minPayout = 50, chartInstance = null;

@@ -880,7 +880,11 @@ const themeColors = {
 
 window.addEventListener('DOMContentLoaded', async () => {
   const p = new URLSearchParams(location.search);
-  state.accessToken = localStorage.getItem('gemtrove_token');
+  state.accessToken = localStorage.getItem('gemtrove_token') || localStorage.getItem('gt_token');
+  if (state.accessToken) {
+    localStorage.setItem('gemtrove_token', state.accessToken);
+    localStorage.setItem('gt_token', state.accessToken);
+  }
   if (!state.accessToken) {
     window.location.href = '/login.html';
     return;

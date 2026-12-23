@@ -286,7 +286,7 @@
   </main>
 
   <script>
-    const token = localStorage.getItem('gt_token');
+    const token = localStorage.getItem('gt_token') || localStorage.getItem('gemtrove_token');
     if (!token) location.href = '/login.html?next=/freelancer_dashboard.html';
     const headers = () => ({ 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token });
     let shopId = Number(localStorage.getItem('gt_shop_id') || 0);

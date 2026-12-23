@@ -1590,7 +1590,7 @@
        ========================================================= -->
   <script>
     const params = new URLSearchParams(location.search);
-    let token = params.get('access_token') || localStorage.getItem('gemtrove_token');
+    let token = params.get('access_token') || localStorage.getItem('gemtrove_token') || localStorage.getItem('gt_token');
     let shopId = params.get('shop_id');
     let revChart, statChart, revChart2;
     let shopMode = 'store';
