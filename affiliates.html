@@ -3,103 +3,139 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gemtrove Affiliate Network — Earn Commissions Net 30</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>Affiliate Network — Gemtrove</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{background:#000;color:#fff;font-family:'Inter',system-ui,sans-serif;background-image:radial-gradient(rgba(255,255,255,.11) 1px,transparent 1px);background-size:22px 22px;line-height:1.6}
-    nav{display:flex;align-items:center;justify-content:space-between;padding:20px 6%;border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);z-index:20}
-    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
-    .brand img{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
-    .nav-links{display:flex;align-items:center;gap:16px}
-    .nav-links a{color:#a1a1aa;text-decoration:none;font-size:13.5px;font-weight:500}
-    .nav-links a:hover{color:#fff}
-    .btn{padding:10px 20px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:1px solid rgba(255,255,255,.2);color:#fff;background:transparent}
-    .btn-white{background:#fff;color:#000;border-color:#fff}
-    .hero{padding:96px 6% 72px;max-width:1180px;margin:0 auto;text-align:center}
-    .eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid rgba(0,122,255,.4);background:rgba(0,122,255,.1);color:#60a5fa;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:24px}
-    h1{font-size:clamp(38px,6vw,70px);font-weight:200;letter-spacing:-.02em;line-height:1.05;max-width:920px;margin:0 auto 22px}
-    h1 b{font-weight:600;color:#007AFF}
-    .sub{font-size:18px;color:#a1a1aa;max-width:650px;margin:0 auto 38px;font-weight:300}
-    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;max-width:1040px;margin:0 auto 80px;padding:0 6%}
-    .stat{background:#0b0b10;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:24px;text-align:center}
-    .stat strong{display:block;font-size:34px;font-weight:600}
-    .stat span{font-size:12px;color:#a1a1aa;text-transform:uppercase;letter-spacing:.12em}
-    section{max-width:1140px;margin:0 auto 90px;padding:0 6%}
-    .sec-title{font-size:32px;font-weight:200;text-align:center;margin-bottom:14px}
-    .sec-sub{text-align:center;color:#a1a1aa;max-width:580px;margin:0 auto 44px}
-    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-    .step{background:#0b0b10;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:26px}
-    .step-num{font-size:11px;font-weight:700;color:#007AFF;letter-spacing:.18em;margin-bottom:12px}
-    .step h3{font-size:18px;margin-bottom:8px}
-    .step p{font-size:14px;color:#a1a1aa}
-    .rules{background:linear-gradient(135deg,#0d1322,#0b0b10);border:1px solid rgba(0,122,255,.28);border-radius:24px;padding:42px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
-    .rule strong{display:block;font-size:26px;color:#fff;margin-bottom:4px}
-    .rule span{color:#a1a1aa;font-size:13.5px}
-    footer{border-top:1px solid rgba(255,255,255,.08);padding:32px 6%;text-align:center;color:#71717a;font-size:13px}
-    footer a{color:#a1a1aa;text-decoration:none;margin:0 10px}
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F7F5F0; --bg-alt: #EFECE6; --card: #FFFFFF;
+      --ink: #1C1B1A; --ink-2: #57534E; --ink-3: #8A847D;
+      --accent: #FF5335; --accent-hover: #E33E20;
+      --sand: #F4E8D8; --sage: #E8EDDF; --blush: #FAD4D4;
+      --border: rgba(28, 27, 26, 0.1); --border-strong: rgba(28, 27, 26, 0.18);
+      --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --serif: 'Playfair Display', Georgia, serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    html, body { min-height: 100%; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; line-height: 1.6; }
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+      background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="n"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23n)" opacity="0.035"/%3E%3C/svg%3E');
+    }
+
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 6%; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(247,245,240,.92); backdrop-filter: blur(12px); z-index: 40; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); font-family: var(--serif); font-size: 24px; font-weight: 700; }
+    .brand em { color: var(--accent); font-style: italic; }
+    .brand-tag { font-family: var(--sans); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); background: rgba(255,83,53,.1); padding: 3px 9px; border-radius: 999px; }
+    .nav-links { display: flex; align-items: center; gap: 18px; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .nav-links a:hover { color: var(--ink); }
+    .btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 22px; border-radius: 999px; font-size: 13.5px; font-weight: 700; text-decoration: none; border: 1px solid var(--border-strong); color: var(--ink); background: var(--card); transition: .15s; }
+    .btn:hover { background: var(--bg-alt); }
+    .btn-ink { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-ink:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .btn-accent:hover { background: var(--accent-hover); }
+
+    .hero { max-width: 1120px; margin: 0 auto; padding: 88px 6% 64px; text-align: center; }
+    .eyebrow { display: inline-block; padding: 5px 14px; border-radius: 999px; background: rgba(255,83,53,.1); color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 20px; }
+    h1 { font-family: var(--serif); font-size: clamp(40px, 6vw, 72px); font-weight: 600; letter-spacing: -.025em; line-height: 1.04; max-width: 880px; margin: 0 auto 20px; }
+    h1 em { color: var(--accent); font-style: italic; font-weight: 500; }
+    .sub { font-size: 18px; color: var(--ink-2); max-width: 640px; margin: 0 auto 36px; line-height: 1.65; }
+
+    .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 1120px; margin: 0 auto 76px; padding: 0 6%; }
+    .b-card { border-radius: 22px; padding: 26px; border: 1px solid var(--border); }
+    .b-card.sand { background: var(--sand); } .b-card.sage { background: var(--sage); }
+    .b-card.dark { background: var(--ink); color: #fff; } .b-card.blush { background: var(--blush); }
+    .b-card strong { font-family: var(--serif); font-size: 38px; display: block; line-height: 1.1; margin-bottom: 6px; }
+    .b-card span { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; opacity: .72; }
+
+    section { max-width: 1120px; margin: 0 auto 84px; padding: 0 6%; }
+    .sec-h { text-align: center; margin-bottom: 40px; }
+    .sec-h h2 { font-family: var(--serif); font-size: clamp(30px, 4vw, 44px); font-weight: 600; margin-bottom: 10px; }
+    .sec-h p { color: var(--ink-2); font-size: 16px; max-width: 560px; margin: 0 auto; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 28px; }
+    .step-n { font-family: var(--mono); font-size: 11px; font-weight: 700; color: var(--accent); letter-spacing: .14em; margin-bottom: 12px; }
+    .step h3 { font-family: var(--serif); font-size: 22px; margin-bottom: 8px; }
+    .step p { font-size: 14.5px; color: var(--ink-2); }
+
+    .terms-box { background: var(--ink); color: #fff; border-radius: 28px; padding: 48px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; }
+    .terms-box strong { font-family: var(--serif); font-size: 28px; color: #fff; display: block; margin-bottom: 6px; }
+    .terms-box span { font-size: 13.5px; color: rgba(255,255,255,.72); line-height: 1.55; }
+
+    footer { border-top: 1px solid var(--border); padding: 34px 6%; text-align: center; color: var(--ink-3); font-size: 13px; }
+    footer a { color: var(--ink-2); text-decoration: none; margin: 0 12px; font-weight: 600; }
+    @media (max-width: 900px) { .bento, .grid-3, .terms-box { grid-template-columns: 1fr; } .nav-links a:not(.btn) { display: none; } }
   </style>
 </head>
 <body>
   <nav>
-    <a class="brand" href="/"><img src="https://socialgem.org/logo.jpg" alt="Gemtrove" /> Gemtrove Affiliates</a>
+    <a class="brand" href="/">Gem<em>trove</em> <span class="brand-tag">Affiliates</span></a>
     <div class="nav-links">
+      <a href="/">Home</a>
       <a href="/notes">Notes</a>
       <a href="/login?next=/affiliate-dashboard">Sign In</a>
-      <a class="btn btn-white" href="/affiliate-dashboard">Join Network →</a>
+      <a class="btn btn-ink" href="/affiliate-dashboard">Join Network →</a>
     </div>
   </nav>
 
   <div class="hero">
     <span class="eyebrow">Gemtrove Affiliate Network</span>
-    <h1>Promote creators.<br/>Earn <b>real commission</b>.</h1>
-    <p class="sub">Share unique tracking links for digital products, physical goods, and freelancer services across Gemtrove. Transparent tracking, $50 minimum payout, reliable Net 30 settlement.</p>
+    <h1>Promote creators.<br/>Earn <em>real commission.</em></h1>
+    <p class="sub">Share trackable links to digital products, physical goods, and freelancer services across Gemtrove. 30-day attribution, $50 minimum payout, reliable Net 30 settlement.</p>
     <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-      <a class="btn btn-white" href="/affiliate-dashboard" style="padding:14px 28px;font-size:14.5px">Start Earning Free →</a>
-      <a class="btn" href="#how" style="padding:14px 28px;font-size:14.5px">How Net 30 Works</a>
+      <a class="btn btn-accent" href="/affiliate-dashboard" style="padding:14px 30px;font-size:15px">Start Earning Free →</a>
+      <a class="btn" href="#how" style="padding:14px 30px;font-size:15px">How Net 30 Works</a>
     </div>
   </div>
 
-  <div class="stats">
-    <div class="stat"><strong id="sRate">10%</strong><span>Default Commission</span></div>
-    <div class="stat"><strong id="sMin">$50</strong><span>Minimum Payout</span></div>
-    <div class="stat"><strong id="sNet">Net 30</strong><span>Settlement Terms</span></div>
-    <div class="stat"><strong id="sProducts">0+</strong><span>Promotable Products</span></div>
+  <div class="bento">
+    <div class="b-card sand"><strong id="sRate">10%</strong><span>Default Commission</span></div>
+    <div class="b-card sage"><strong id="sMin">$50</strong><span>Minimum Payout</span></div>
+    <div class="b-card dark"><strong id="sNet">Net 30</strong><span>Settlement Terms</span></div>
+    <div class="b-card blush"><strong id="sProducts">0+</strong><span>Promotable Offers</span></div>
   </div>
 
   <section id="how">
-    <h2 class="sec-title">Built like a real partner network</h2>
-    <p class="sec-sub">Sign in with your existing SocialGem account and start sharing trackable links in under 60 seconds.</p>
+    <div class="sec-h">
+      <h2>Built like a real partner network.</h2>
+      <p>Sign in with your SocialGem account and start sharing trackable referral links in under 60 seconds.</p>
+    </div>
     <div class="grid-3">
-      <div class="step"><div class="step-num">01 / ENROLL</div><h3>One SocialGem Sign-In</h3><p>Activate your affiliate handle instantly using your SocialGem credentials. Get your personal referral code and dashboard.</p></div>
-      <div class="step"><div class="step-num">02 / PROMOTE</div><h3>Pick High-Converting Offers</h3><p>Browse every active shop, digital download, and freelancer gig on Gemtrove. Copy your <code>?ref=CODE</code> link in one click.</p></div>
-      <div class="step"><div class="step-num">03 / GET PAID</div><h3>Reliable Net 30 Payouts</h3><p>Every confirmed sale matures after 30 days. Once your matured balance hits $50 USD, withdraw via bank transfer, Paystack, or USDT crypto.</p></div>
+      <div class="step"><div class="step-n">01 / ENROLL</div><h3>One SocialGem Login</h3><p>Activate your affiliate code instantly using your existing SocialGem account. No waiting rooms or bloated approvals.</p></div>
+      <div class="step"><div class="step-n">02 / PROMOTE</div><h3>Browse High-Converting Offers</h3><p>Pick any active storefront, digital download, or freelancer gig on Gemtrove and copy your <code style="font-family:var(--mono);color:var(--accent)">?ref=CODE</code> link in one click.</p></div>
+      <div class="step"><div class="step-n">03 / SETTLE</div><h3>Reliable Net 30 Payouts</h3><p>Commissions mature 30 days after confirmed payment. Once your cleared balance hits $50 USD, withdraw via bank transfer, Paystack, or USDT crypto.</p></div>
     </div>
   </section>
 
   <section>
-    <div class="rules">
-      <div class="rule"><strong>$50.00 USD</strong><span>Minimum withdrawal threshold across all payout methods.</span></div>
-      <div class="rule"><strong>Net 30 Clearing</strong><span>Commissions clear 30 days after confirmed order payment to prevent fraud/refunds.</span></div>
-      <div class="rule"><strong>30-Day Attribution</strong><span>If a buyer clicks your link and checks out within 30 days, you earn the commission.</span></div>
-      <div class="rule"><strong>Bank · Crypto · Paystack</strong><span>Withdraw your cleared earnings however works best for you.</span></div>
+    <div class="terms-box">
+      <div><strong>$50.00 USD</strong><span>Minimum withdrawal threshold across every payout method.</span></div>
+      <div><strong>Net 30 Clearing</strong><span>Sales clear 30 days post-payment to protect against refunds.</span></div>
+      <div><strong>30-Day Window</strong><span>Buyers who check out within 30 days of your click earn you credit.</span></div>
+      <div><strong>Global Payouts</strong><span>Withdraw via Bank Transfer, Paystack, PayPal, or USDT Crypto.</span></div>
     </div>
   </section>
 
   <footer>
     <a href="/">Home</a><a href="/notes">Notes</a><a href="/affiliate-dashboard">Affiliate Dashboard</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
-    <p style="margin-top:14px">© 2026 Gemtrove · A SocialGem Product</p>
+    <p style="margin-top:12px">© 2026 Gemtrove · A SocialGem Product</p>
   </footer>
 
   <script>
-    fetch('/api/affiliates.php?action=public_info').then(r=>r.json()).then(j=>{
-      if(j.status!=='success') return;
+    fetch('/api/affiliates.php?action=public_info').then(r => r.json()).then(j => {
+      if (j.status !== 'success') return;
       const d = j.data;
       document.getElementById('sRate').textContent = d.default_commission_rate + '%';
       document.getElementById('sMin').textContent = '$' + d.min_payout_usd;
       document.getElementById('sNet').textContent = 'Net ' + d.net_terms_days;
       document.getElementById('sProducts').textContent = d.promotable_products + '+';
-    }).catch(()=>{});
+    }).catch(() => {});
   </script>
 </body>
 </html>

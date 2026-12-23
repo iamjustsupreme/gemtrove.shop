@@ -3,83 +3,142 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Notes — Gemtrove &amp; SocialGem Updates</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <title>Notes — Gemtrove Editorial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
   <style>
-    *{box-sizing:border-box;margin:0;padding:0}
-    body{background:#000;color:#fff;font-family:'Inter',system-ui,sans-serif;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:22px 22px;line-height:1.7}
-    nav{display:flex;align-items:center;justify-content:space-between;padding:20px 6%;border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;background:rgba(0,0,0,.85);backdrop-filter:blur(12px)}
-    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
-    .brand img{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
-    .nav-links a{color:#a1a1aa;text-decoration:none;font-size:13.5px;margin-left:18px}
-    .nav-links a:hover{color:#fff}
-    main{max-width:960px;margin:0 auto;padding:60px 24px 100px}
-    .eyebrow{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#007AFF;margin-bottom:12px}
-    h1.page-title{font-size:clamp(36px,6vw,56px);font-weight:200;letter-spacing:-.02em;margin-bottom:12px}
-    .page-sub{color:#a1a1aa;font-size:16px;margin-bottom:44px}
-    .grid{display:grid;gap:20px}
-    .note-card{background:#0b0b10;border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:28px;text-decoration:none;color:#fff;transition:border-color .2s,transform .2s;display:block}
-    .note-card:hover{border-color:rgba(0,122,255,.6);transform:translateY(-2px)}
-    .meta{display:flex;align-items:center;gap:12px;font-size:12px;color:#a1a1aa;margin-bottom:12px;flex-wrap:wrap}
-    .cat{background:rgba(0,122,255,.14);color:#60a5fa;padding:3px 10px;border-radius:999px;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
-    .note-card h2{font-size:24px;font-weight:500;margin-bottom:10px;line-height:1.25}
-    .note-card p{color:#a1a1aa;font-size:15px}
-    article h1{font-size:clamp(30px,5vw,44px);font-weight:500;line-height:1.15;margin:16px 0}
-    article .prose{color:#d4d4d8;font-size:16.5px;line-height:1.8;margin-top:28px}
-    article .prose h2{color:#fff;font-size:24px;margin:34px 0 12px;font-weight:500}
-    article .prose p,article .prose ul,article .prose ol{margin-bottom:18px}
-    article .prose ul,article .prose ol{padding-left:22px}
-    article .prose li{margin-bottom:8px}
-    article .prose code{background:#15151c;padding:2px 7px;border-radius:6px;font-size:14px;color:#60a5fa}
-    article .prose blockquote{border-left:3px solid #007AFF;padding:12px 20px;margin:26px 0;background:#0b0b10;border-radius:0 12px 12px 0;color:#fff;font-style:italic}
-    article .prose a{color:#60a5fa}
-    .back{display:inline-block;color:#a1a1aa;text-decoration:none;font-size:13.5px;margin-bottom:24px}
-    .back:hover{color:#fff}
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F7F5F0; --bg-alt: #EFECE6; --card: #FFFFFF;
+      --ink: #1C1B1A; --ink-2: #57534E; --ink-3: #8A847D;
+      --accent: #FF5335; --accent-hover: #E33E20;
+      --sand: #F4E8D8; --sage: #E8EDDF;
+      --border: rgba(28, 27, 26, 0.1); --border-strong: rgba(28, 27, 26, 0.18);
+      --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --serif: 'Playfair Display', Georgia, serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    html, body { min-height: 100%; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; line-height: 1.7; }
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+      background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="n"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23n)" opacity="0.035"/%3E%3C/svg%3E');
+    }
+
+    nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 18px 6%; border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; background: rgba(247, 245, 240, 0.9); backdrop-filter: blur(12px); z-index: 50;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); font-family: var(--serif); font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand em { color: var(--accent); font-style: italic; }
+    .brand-tag { font-family: var(--sans); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); background: rgba(255,83,53,.1); padding: 3px 9px; border-radius: 999px; }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-links a { color: var(--ink-2); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .nav-links a:hover { color: var(--ink); }
+    .btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; text-decoration: none; background: var(--ink); color: #fff; }
+    .btn:hover { background: var(--accent); color: #fff; }
+
+    main { max-width: 1020px; margin: 0 auto; padding: 64px 24px 110px; }
+    .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); margin-bottom: 10px; }
+    h1.page-title { font-family: var(--serif); font-size: clamp(38px, 6vw, 60px); font-weight: 600; letter-spacing: -.025em; line-height: 1.06; margin-bottom: 14px; }
+    h1.page-title em { color: var(--accent); font-style: italic; font-weight: 500; }
+    .page-sub { color: var(--ink-2); font-size: 17px; max-width: 600px; margin-bottom: 44px; line-height: 1.6; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+    .note-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 28px;
+      text-decoration: none; color: var(--ink); display: flex; flex-direction: column;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+    }
+    .note-card.featured { grid-column: 1 / -1; background: var(--sand); border-color: rgba(28,27,26,.14); padding: 38px; }
+    .note-card:hover { transform: translateY(-3px); border-color: var(--ink); box-shadow: 0 14px 36px rgba(28,27,26,.08); }
+    .meta { display: flex; align-items: center; gap: 10px; font-size: 12px; color: var(--ink-3); margin-bottom: 14px; flex-wrap: wrap; font-weight: 600; }
+    .cat { background: rgba(255,83,53,.12); color: var(--accent); padding: 3px 10px; border-radius: 999px; font-weight: 800; font-size: 10.5px; text-transform: uppercase; letter-spacing: .09em; }
+    .feat-badge { background: var(--ink); color: #fff; padding: 3px 10px; border-radius: 999px; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .note-card h2 { font-family: var(--serif); font-size: 24px; font-weight: 600; line-height: 1.24; margin-bottom: 10px; }
+    .note-card.featured h2 { font-size: clamp(28px, 3.8vw, 38px); }
+    .note-card p { color: var(--ink-2); font-size: 14.5px; line-height: 1.6; }
+    .read-more { margin-top: auto; padding-top: 18px; font-size: 13px; font-weight: 700; color: var(--accent); display: inline-flex; align-items: center; gap: 6px; }
+
+    /* ── ARTICLE READER ── */
+    .article-wrap { max-width: 740px; margin: 0 auto; }
+    .back { display: inline-flex; align-items: center; gap: 7px; color: var(--ink-2); text-decoration: none; font-size: 13.5px; font-weight: 700; margin-bottom: 28px; padding: 7px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--border); }
+    .back:hover { color: var(--ink); border-color: var(--ink); }
+    article h1 { font-family: var(--serif); font-size: clamp(32px, 5vw, 48px); font-weight: 600; line-height: 1.12; letter-spacing: -.02em; margin: 14px 0 22px; }
+    article .prose { color: var(--ink); font-size: 17px; line-height: 1.82; margin-top: 26px; }
+    article .prose .lead { font-size: 19px; color: var(--ink-2); line-height: 1.7; margin-bottom: 24px; }
+    article .prose h2 { font-family: var(--serif); font-size: 27px; margin: 38px 0 12px; font-weight: 600; line-height: 1.2; }
+    article .prose p, article .prose ul, article .prose ol { margin-bottom: 18px; }
+    article .prose ul, article .prose ol { padding-left: 22px; }
+    article .prose li { margin-bottom: 8px; }
+    article .prose code { font-family: var(--mono); background: var(--bg-alt); padding: 2px 7px; border-radius: 6px; font-size: 14px; color: var(--accent); }
+    article .prose blockquote { border-left: 3px solid var(--accent); padding: 16px 22px; margin: 28px 0; background: var(--sand); border-radius: 0 16px 16px 0; font-family: var(--serif); font-size: 19px; font-style: italic; color: var(--ink); }
+    article .prose a { color: var(--accent); font-weight: 600; text-decoration: underline; }
+
+    footer { border-top: 1px solid var(--border); padding: 34px 6%; text-align: center; color: var(--ink-3); font-size: 13px; }
+    footer a { color: var(--ink-2); text-decoration: none; margin: 0 12px; font-weight: 600; }
+    @media (max-width: 700px) { .nav-links a:not(.btn) { display: none; } }
   </style>
 </head>
 <body>
   <nav>
-    <a class="brand" href="/"><img src="https://socialgem.org/logo.jpg" alt="Gemtrove" /> Gemtrove Notes</a>
+    <a class="brand" href="/">Gem<em>trove</em> <span class="brand-tag">Notes</span></a>
     <div class="nav-links">
       <a href="/">Home</a>
       <a href="/affiliates">Affiliates</a>
-      <a href="/login">Sign In</a>
+      <a href="/notes">All Notes</a>
+      <a class="btn" href="/login">Sign In →</a>
     </div>
   </nav>
-  <main id="app"><p style="color:#a1a1aa">Loading notes…</p></main>
+
+  <main id="app"><p style="color:var(--ink-3)">Loading editorial notes…</p></main>
+
+  <footer>
+    <a href="/">Home</a><a href="/notes">Notes</a><a href="/affiliates">Affiliates</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+    <p style="margin-top:12px">© 2026 Gemtrove · A SocialGem Product</p>
+  </footer>
 
   <script>
-    const slug = new URLSearchParams(location.search).get('slug');
+    const slug = new URLSearchParams(location.search).get('slug') || (location.pathname.startsWith('/notes/') ? location.pathname.slice(7).replace(/\/$/, '') : '');
     const app = document.getElementById('app');
 
     if (slug) {
-      fetch('/api/notes.php?action=get&slug=' + encodeURIComponent(slug)).then(r=>r.json()).then(j=>{
-        if (j.status !== 'success') { app.innerHTML = '<h1>Note not found</h1><a class="back" href="/notes">← All Notes</a>'; return; }
+      fetch('/api/notes.php?action=get&slug=' + encodeURIComponent(slug)).then(r => r.json()).then(j => {
+        if (j.status !== 'success') { app.innerHTML = '<div class="article-wrap"><h1>Note not found</h1><a class="back" href="/notes">← Back to Notes</a></div>'; return; }
         const p = j.data.post;
         document.title = p.title + ' — Gemtrove Notes';
-        app.innerHTML = `<article>
-          <a class="back" href="/notes">← Back to all Notes</a>
-          <div class="meta"><span class="cat">${p.category}</span><span>${p.author_name}</span><span>${(p.published_at||'').slice(0,10)}</span><span>${p.read_time_mins} min read</span><span>${p.view_count} views</span></div>
+        app.innerHTML = `<article class="article-wrap">
+          <a class="back" href="/notes"><i class="fa-solid fa-arrow-left"></i> All Notes</a>
+          <div class="meta"><span class="cat">${p.category}</span><span>${p.author_name}</span><span>·</span><span>${(p.published_at || '').slice(0, 10)}</span><span>·</span><span>${p.read_time_mins} min read</span></div>
           <h1>${p.title}</h1>
-          ${p.cover_image ? `<img src="${p.cover_image}" style="width:100%;border-radius:18px;margin:20px 0;max-height:420px;object-fit:cover" />` : ''}
+          ${p.cover_image ? `<img src="${p.cover_image}" style="width:100%;border-radius:20px;margin:18px 0;max-height:440px;object-fit:cover;border:1px solid var(--border)" />` : ''}
           <div class="prose">${p.body_html}</div>
         </article>`;
       });
     } else {
-      fetch('/api/notes.php?action=list&limit=30').then(r=>r.json()).then(j=>{
+      fetch('/api/notes.php?action=list&limit=30').then(r => r.json()).then(j => {
         const posts = j.data?.posts || [];
         app.innerHTML = `
           <div class="eyebrow">Journal &amp; Announcements</div>
-          <h1 class="page-title">Notes</h1>
-          <p class="page-sub">Product releases, partnerships, engineering updates, and stories from the SocialGem &amp; Gemtrove ecosystem.</p>
+          <h1 class="page-title">Gemtrove <em>Notes.</em></h1>
+          <p class="page-sub">Product releases, partnerships, creator stories, and dispatches from the SocialGem &amp; Gemtrove team.</p>
           <div class="grid">
-            ${posts.length ? posts.map(p => `
-              <a class="note-card" href="/notes?slug=${encodeURIComponent(p.slug)}">
-                <div class="meta"><span class="cat">${p.category}</span>${p.is_featured ? '<span style="color:#34d399;font-weight:700">★ FEATURED</span>' : ''}<span>${(p.published_at||'').slice(0,10)}</span><span>${p.read_time_mins} min read</span></div>
+            ${posts.length ? posts.map((p, idx) => `
+              <a class="note-card ${p.is_featured || idx === 0 ? 'featured' : ''}" href="/notes/${encodeURIComponent(p.slug)}">
+                <div class="meta">
+                  <span class="cat">${p.category}</span>
+                  ${p.is_featured ? '<span class="feat-badge">Featured</span>' : ''}
+                  <span>${(p.published_at || '').slice(0, 10)}</span>
+                  <span>·</span>
+                  <span>${p.read_time_mins} min read</span>
+                </div>
                 <h2>${p.title}</h2>
                 <p>${p.excerpt || ''}</p>
+                <span class="read-more">Read Note <i class="fa-solid fa-arrow-right"></i></span>
               </a>
-            `).join('') : '<p style="color:#a1a1aa">No notes published yet.</p>'}
+            `).join('') : '<p style="color:var(--ink-3)">No notes published yet.</p>'}
           </div>`;
       });
     }
