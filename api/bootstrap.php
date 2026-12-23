@@ -251,3 +251,92 @@ if (!function_exists('get_feclespay_config')) {
         ];
     }
 }
+
+if (!function_exists('require_shop_access')) {
+    function require_shop_access(int $shop_id): array
+    {
+        $user = require_auth();
+        $pdo  = get_pdo();
+
+        $stmt = $pdo->prepare("SELECT shop_id FROM shops WHERE shop_id = ? AND user_id = ?");
+        $stmt->execute([$shop_id, $user['user_id']]);
+        if ($stmt->fetch()) {
+            return array_merge($user, ['access' => 'owner']);
+        }
+
+        try {
+            $stmt = $pdo->prepare("SELECT role, permissions_json FROM staff_accounts WHERE shop_id = ? AND user_id = ? AND status = 'active'");
+            $stmt->execute([$shop_id, $user['user_id']]);
+            $staff = $stmt->fetch();
+            if ($staff) {
+                return array_merge($user, ['access' => 'staff', 'staff_role' => $staff['role']]);
+            }
+        } catch (Throwable $e) {}
+
+        json_error('You do not have permission to access this shop.', 403);
+    }
+}
+
+if (!function_exists('optional_auth')) {
+    function optional_auth(): ?array
+    {
+        $token = extract_bearer_token();
+        if (!$token) return null;
+        $pdo  = get_pdo();
+        $stmt = $pdo->prepare("
+            SELECT u.user_id, u.email, u.name, u.role
+            FROM auth_tokens t JOIN users u ON t.user_id = u.user_id
+            WHERE t.token = ? AND t.expires_at > NOW()
+        ");
+        $stmt->execute([$token]);
+        return $stmt->fetch() ?: null;
+    }
+}
+
+if (!function_exists('get_exchange_rates')) {
+    function get_exchange_rates(): array
+    {
+        return ['USD' => 1.0, 'NGN' => 1580.0, 'EUR' => 0.93, 'GBP' => 0.79];
+    }
+}
+
+if (!function_exists('get_shop_plan')) {
+    function get_shop_plan(int $shop_id): array
+    {
+        $default = [
+            'plan_name'       => 'Starter Free',
+            'product_limit'   => 10,
+            'custom_domain'   => false,
+            'staff_limit'     => 1,
+            'commission_rate' => 5.00,
+            'features'        => [
+                'whatsapp_checkout' => true,
+                'digital_products'  => true,
+                'portfolio_mode'    => true,
+                'service_tiers'     => true,
+                'coupons'           => true,
+            ],
+        ];
+        try {
+            $pdo  = get_pdo();
+            $stmt = $pdo->prepare("
+                SELECT p.* FROM shop_subscriptions ss JOIN plans p ON ss.plan_id = p.plan_id
+                WHERE ss.shop_id = ? AND ss.status = 'active'
+                ORDER BY ss.subscription_id DESC LIMIT 1
+            ");
+            $stmt->execute([$shop_id]);
+            $plan = $stmt->fetch();
+            if ($plan) {
+                return [
+                    'plan_name'       => $plan['name'],
+                    'product_limit'   => (int)$plan['product_limit'],
+                    'custom_domain'   => (bool)$plan['custom_domain_allowed'],
+                    'staff_limit'     => (int)$plan['staff_limit'],
+                    'commission_rate' => (float)$plan['commission_rate'],
+                    'features'        => json_decode($plan['features_json'] ?? '{}', true) ?: [],
+                ];
+            }
+        } catch (Throwable $e) {}
+        return $default;
+    }
+}
