@@ -57,11 +57,13 @@ try {
 
     // --- Fetch Shop Details ---
     $shopStmt = $pdo->prepare("
-        SELECT name, slug, description, logo_url, banner_url, mode, whatsapp_phone, currency_code,
+        SELECT user_id, name, slug, description, logo_url, banner_url, mode, whatsapp_phone, currency_code,
                tax_rate, shipping_fee, google_analytics_id, fb_pixel_id, tiktok_pixel_id, gtm_id,
                custom_domain, custom_domain_status, bio, showcase_images_json, social_links_json, simple_portfolio,
                theme, portfolio_theme, portfolio_layout_json, currency, primary_color, font_family, tagline, seo_title, seo_description,
                whatsapp_number, is_active, is_verified, user_country, feclespay_enabled,
+               crypto_payout_coin, crypto_payout_network, crypto_payout_address,
+               available_balance, escrow_balance,
                avg_response_time_hours, completion_rate, avg_rating,
                subscription_status, subscription_expires_at
         FROM shops WHERE shop_id = ?
@@ -84,6 +86,13 @@ try {
         json_error("This shop is temporarily suspended due to billing issues.", 403);
     }
 
+    $ownerUserId = (int)($shopDetails['user_id'] ?? 0);
+    $isOwner = ($userId > 0 && $userId === $ownerUserId);
+    if (!$isOwner) {
+        unset($shopDetails['available_balance'], $shopDetails['escrow_balance'], $shopDetails['crypto_payout_address'], $shopDetails['user_id']);
+    } else {
+        unset($shopDetails['user_id']);
+    }
     $shopDetails['showcase_images'] = json_decode($shopDetails['showcase_images_json'] ?? '[]', true);
     $shopDetails['social_links'] = json_decode($shopDetails['social_links_json'] ?? '{}', true);
     $shopDetails['shop_id'] = $shopId;
@@ -229,7 +238,7 @@ try {
     $canonicalUrl = !empty($shopDetails['custom_domain'])
         ? 'https://' . $shopDetails['custom_domain']
         : (!empty($shopDetails['slug'])
-            ? 'https://' . $shopDetails['slug'] . '.gemtrove.shop'
+            ? 'https://gemtrove.shop/@' . $shopDetails['slug']
             : (($shopDetails['mode'] === 'portfolio' ? '/portfolio.html' : '/shop.html') . '?shop=' . $shopId));
 
     $seo = [
