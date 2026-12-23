@@ -87,7 +87,7 @@ if ($action === 'search') {
             'wholesale_price' => $wholesale,
             'retail_price'    => $retail,
             'currency'        => 'USD',
-            'message'         => 'Live registrar lookup is pending Porkbun API configuration in Network Admin.',
+            'message'         => 'Live domain lookup is currently unavailable. Please try again shortly.',
         ]);
     }
 
@@ -181,7 +181,7 @@ if ($action === 'register') {
     $user = require_shop_access($shopId);
     $cfg  = pb_config();
     if (!$cfg['configured']) {
-        json_error('Domain reseller API is not configured yet. Please contact support or configure Porkbun keys in Network Admin.', 503);
+        json_error('Gemtrove Domains registration is temporarily unavailable. Please contact support.', 503);
     }
 
     // Check price & availability
