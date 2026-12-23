@@ -210,8 +210,10 @@
     }
 
     async function load() {
-      const r = await (await fetch('/api/affiliates.php?action=dashboard', { headers: headers() })).json();
-      if (r.status !== 'success') { location.href = '/login.html?next=/affiliate_dashboard.html'; return; }
+      const res = await fetch('/api/affiliates.php?action=dashboard', { headers: headers() });
+      if (res.status === 401) { location.href = '/login.html?next=/affiliate_dashboard.html'; return; }
+      const r = await res.json();
+      if (r.status !== 'success') { toast(r.message || 'Could not load affiliate data'); return; }
       if (!r.data.enrolled) {
         document.getElementById('enrollView').classList.remove('hidden');
         document.getElementById('dashView').classList.add('hidden');

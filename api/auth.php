@@ -348,7 +348,7 @@ if ($action === 'admin_login') {
 if ($action === 'me') {
     $user  = require_auth();
     $shops = sg_get_user_shops($pdo, (int)$user['user_id']);
-    json_ok(['user' => $user, 'shops' => $shops]);
+    json_ok(['user' => $user, 'shop' => $shops[0] ?? null, 'shops' => $shops]);
 }
 
 // ─── LOGOUT ───────────────────────────────────────────────────────────────────

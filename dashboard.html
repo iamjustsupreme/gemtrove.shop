@@ -1639,13 +1639,18 @@
       }
 
       try {
-        const me = await (await fetch('/api/auth.php?action=me', { headers: authHeaders() })).json();
-        if (me.status !== 'success') throw new Error();
-        if (!shopId) shopId = me.data.shop?.shop_id;
+        const meRes = await fetch('/api/auth.php?action=me', { headers: authHeaders() });
+        if (meRes.status === 401) { window.location.href = '/login.html'; return; }
+        const me = await meRes.json();
+        if (me.status !== 'success') { console.error(me); return; }
+        const shopObj = me.data.shop || (me.data.shops && me.data.shops[0]) || null;
+        if (!shopId) shopId = shopObj?.shop_id || localStorage.getItem('gt_shop_id') || localStorage.getItem('gemtrove_shop_id');
         if (!shopId) { window.location.href = '/setup.html'; return; }
+        localStorage.setItem('gt_shop_id', shopId);
+        localStorage.setItem('gemtrove_shop_id', shopId);
 
         loadData();
-      } catch (e) { window.location.href = '/login.html'; }
+      } catch (e) { console.error('Dashboard init error:', e); }
     };
 
     function switchSection(name, btnElement) {

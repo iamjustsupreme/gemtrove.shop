@@ -756,8 +756,10 @@
 
     // ── INIT & LOAD SHOP ──
     async function init() {
-      const me = await (await fetch('/api/auth.php?action=me', { headers: hdr() })).json();
-      if (me.status !== 'success') { location.href = '/login.html?next=/freelancer_dashboard.html'; return; }
+      const meRes = await fetch('/api/auth.php?action=me', { headers: hdr() });
+      if (meRes.status === 401) { location.href = '/login.html?next=/freelancer_dashboard.html'; return; }
+      const me = await meRes.json();
+      if (me.status !== 'success') { toast(me.message || 'Session error'); return; }
       const shops = me.data.shops || [];
       if (!shops.length) { location.href = '/setup.html'; return; }
       const chosen = shops.find(s => Number(s.shop_id) === shopId) || shops.find(s => s.mode === 'portfolio') || shops[0];

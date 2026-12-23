@@ -117,8 +117,8 @@
 <script>
 const params = new URLSearchParams(location.search);
 let token = localStorage.getItem('gemtrove_token') || localStorage.getItem('gt_token');
-let shopId = params.get('shop_id');
-if(!token || !shopId) window.location.href='/login.html';
+let shopId = params.get('shop_id') || localStorage.getItem('gt_shop_id') || localStorage.getItem('gemtrove_shop_id');
+if (!token) window.location.href = '/login.html?next=' + encodeURIComponent(location.pathname + location.search);
 
 // Default to last 30 days
 const dTo = new Date(); const dFrom = new Date(); dFrom.setDate(dFrom.getDate()-30);
