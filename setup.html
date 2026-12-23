@@ -1,0 +1,1174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Set Up Your Store — Gemtrove</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #F7F5F0;
+      --bg-alt: #EFECE6;
+      --ink: #1C1B1A;
+      --ink-light: #57534E;
+      --ink-muted: #8A847D;
+      --accent: #FF5335;
+      --accent-hover: #E33E20;
+
+      /* Editorial Bento Tones */
+      --bento-1: #F4E8D8;
+      --bento-2: #E8EDDF;
+      --bento-3: #1C1B1A;
+      --bento-4: #FAD4D4;
+
+      --border: rgba(28, 27, 26, 0.1);
+      --border-strong: rgba(28, 27, 26, 0.2);
+      --white: #FFFFFF;
+      --green: #16A34A;
+      --error: #DC2626;
+
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+    }
+
+    html, body { height: 100%; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+    }
+
+    /* Grainy Texture for Tactile Feel */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.035"/%3E%3C/svg%3E');
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+
+    /* ── LEFT PANEL (Charcoal Editorial Studio Sidebar) ── */
+    .left-panel {
+      background: var(--ink);
+      position: sticky; top: 0; height: 100vh;
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      padding: 40px 44px;
+      color: #FFFFFF;
+    }
+    .left-panel::before {
+      content: '';
+      position: absolute;
+      top: -120px; right: -100px;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(255, 83, 53, 0.14) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .left-top-bar {
+      display: flex; align-items: center; justify-content: space-between;
+      position: relative; z-index: 2;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800; font-size: 26px;
+      color: #FFFFFF; text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--accent); }
+
+    .mobile-step-counter {
+      display: none;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.12em;
+      text-transform: uppercase; color: rgba(255,255,255,0.6);
+    }
+
+    /* Live Editorial Storefront Frame */
+    .left-preview {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      z-index: 2;
+      padding: 24px 0;
+    }
+
+    .preview-card {
+      background: var(--bg);
+      color: var(--ink);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      overflow: hidden;
+      width: 100%;
+      max-width: 360px;
+      box-shadow: 0 36px 70px -15px rgba(0, 0, 0, 0.45);
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .preview-frame-bar {
+      height: 40px;
+      padding: 0 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255, 255, 255, 0.55);
+    }
+    .preview-frame-url {
+      font-size: 11.5px; font-weight: 600; color: var(--ink-light);
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 190px;
+    }
+    .preview-frame-status {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--ink);
+    }
+    .preview-frame-status::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%; background: #22C55E;
+    }
+
+    .preview-inner {
+      padding: 20px;
+    }
+
+    .preview-banner {
+      height: 92px; border-radius: 14px;
+      background: linear-gradient(135deg, #EDE8DF, #D4A853);
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .preview-banner svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none;
+    }
+
+    .preview-profile {
+      display: flex; align-items: flex-end; gap: 12px;
+      margin-bottom: 14px; padding: 0 4px;
+    }
+    .preview-logo-circle {
+      width: 52px; height: 52px; border-radius: 14px;
+      background: #FFFFFF; border: 3px solid var(--bg);
+      margin-top: -34px; position: relative; z-index: 3;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; font-weight: 800; color: var(--ink);
+      font-family: 'Playfair Display', serif;
+      box-shadow: 0 8px 16px rgba(28, 27, 26, 0.08);
+      transition: all 0.4s; overflow: hidden; flex-shrink: 0;
+    }
+    .preview-logo-circle img { width: 100%; height: 100%; object-fit: cover; }
+
+    .preview-shop-name {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800; font-size: 18px; line-height: 1.15; color: var(--ink);
+    }
+    .preview-shop-tag {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--accent); margin-top: 2px;
+    }
+
+    .preview-meta-row {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 14px; padding: 0 4px;
+    }
+    .preview-theme-badge {
+      font-size: 11px; font-weight: 600; color: var(--ink-light);
+      letter-spacing: 0.02em;
+    }
+    .preview-free-tag {
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.06em; color: var(--green);
+    }
+
+    .preview-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+    .preview-item {
+      height: 52px; border-radius: 10px;
+      background: #EDE8DF;
+      border: 1px solid rgba(28, 27, 26, 0.06);
+      transition: background 0.4s;
+    }
+
+    /* Left Step List */
+    .left-steps {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px 20px;
+      margin-top: auto;
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      position: relative; z-index: 2;
+    }
+    .left-step {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 12.5px; font-weight: 500;
+      color: rgba(255, 255, 255, 0.35);
+      transition: color 0.3s;
+    }
+    .left-step.active { color: #FFFFFF; font-weight: 700; }
+    .left-step.done { color: rgba(255, 255, 255, 0.68); }
+    .step-dot {
+      width: 22px; height: 22px; border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; flex-shrink: 0;
+      transition: all 0.3s;
+    }
+    .left-step.active .step-dot { border-color: var(--accent); background: var(--accent); color: #FFFFFF; }
+    .left-step.done .step-dot { border-color: rgba(255,255,255,0.35); background: rgba(255,255,255,0.12); color: #FFFFFF; }
+
+    /* ── RIGHT PANEL (Warm Editorial Canvas) ── */
+    .right-panel {
+      padding: 56px 64px;
+      display: flex; flex-direction: column;
+      justify-content: center;
+      min-height: 100vh;
+      overflow-y: auto;
+      max-width: 740px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .progress-bar {
+      height: 2px; background: rgba(28, 27, 26, 0.08);
+      border-radius: 99px; margin-bottom: 44px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; background: var(--accent);
+      border-radius: 99px; transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .step-content { display: none; }
+    .step-content.active { display: flex; flex-direction: column; animation: stepIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @keyframes stepIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Editorial Kicker */
+    .step-num {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--ink-light); margin-bottom: 16px;
+    }
+    .step-num::before {
+      content: ''; width: 24px; height: 1px; background: var(--accent);
+    }
+
+    .step-h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 800; color: var(--ink);
+      line-height: 1.08; letter-spacing: -0.02em; margin-bottom: 14px;
+    }
+    .step-h2 em {
+      font-style: italic; font-weight: 400; color: var(--accent);
+    }
+
+    .step-sub {
+      font-size: 16px; color: var(--ink-light);
+      line-height: 1.65; margin-bottom: 36px; max-width: 520px;
+    }
+
+    /* Form Controls */
+    .form-group { margin-bottom: 22px; }
+    .form-label {
+      display: block; font-size: 13px; font-weight: 700;
+      color: var(--ink); margin-bottom: 8px; letter-spacing: 0.01em;
+    }
+    .form-input, .form-textarea, .form-select {
+      width: 100%; padding: 14px 18px;
+      background: var(--white); border: 1px solid rgba(28, 27, 26, 0.14);
+      border-radius: 14px; font-size: 15px; font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--ink); outline: none; transition: all 0.2s;
+    }
+    .form-input:focus, .form-textarea:focus, .form-select:focus {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(28, 27, 26, 0.06);
+    }
+    .form-input::placeholder, .form-textarea::placeholder { color: var(--ink-muted); }
+    .form-textarea { resize: vertical; min-height: 104px; }
+    .form-hint { font-size: 12.5px; color: var(--ink-light); margin-top: 8px; }
+    .form-error { font-size: 12.5px; font-weight: 600; color: var(--error); margin-top: 8px; display: none; }
+
+    .url-preview {
+      background: var(--bg-alt); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px 16px; font-size: 13px; color: var(--ink-light);
+      margin-top: 10px; display: flex; align-items: center; gap: 8px;
+    }
+    .url-preview i { color: var(--green); font-size: 12px; }
+    .url-preview strong { color: var(--ink); font-weight: 700; }
+
+    /* Step 1: Path Cards */
+    .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    .type-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      background: var(--white);
+      display: flex; flex-direction: column;
+    }
+    .type-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-3px);
+      box-shadow: 0 18px 36px -12px rgba(28, 27, 26, 0.08);
+    }
+    .type-card.selected {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: #FFFFFF;
+      box-shadow: 0 24px 48px -12px rgba(28, 27, 26, 0.22);
+    }
+
+    .type-icon-wrap {
+      width: 48px; height: 48px; border-radius: 50%;
+      background: var(--bento-1); color: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; margin-bottom: 18px;
+      transition: all 0.3s;
+    }
+    #path-portfolio .type-icon-wrap { background: var(--bento-2); }
+    .type-card.selected .type-icon-wrap {
+      background: rgba(255, 255, 255, 0.12);
+      color: #FFFFFF;
+    }
+
+    .type-card-title {
+      font-family: 'Playfair Display', serif;
+      font-weight: 800; font-size: 22px; line-height: 1.2; margin-bottom: 8px;
+    }
+    .type-card-desc {
+      font-size: 13.5px; color: var(--ink-light); line-height: 1.55; margin-bottom: 16px;
+    }
+    .type-card.selected .type-card-desc { color: rgba(255, 255, 255, 0.72); }
+
+    .type-free-tag {
+      font-size: 11px; font-weight: 800; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--accent);
+      margin-bottom: 16px; display: inline-block;
+    }
+
+    .type-features {
+      list-style: none; display: flex; flex-direction: column; gap: 8px;
+      padding-top: 16px; border-top: 1px solid var(--border);
+      font-size: 12.5px; color: var(--ink-light);
+      margin-top: auto;
+    }
+    .type-card.selected .type-features {
+      border-top-color: rgba(255, 255, 255, 0.12);
+      color: rgba(255, 255, 255, 0.85);
+    }
+    .type-features li { display: flex; align-items: center; gap: 8px; }
+    .type-features i { color: var(--accent); font-size: 11px; }
+
+    /* Step 4: Theme Grid */
+    .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .theme-option {
+      border: 1px solid var(--border); border-radius: var(--radius-md);
+      overflow: hidden; cursor: pointer; transition: all 0.25s;
+      background: var(--white);
+    }
+    .theme-option:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+    .theme-option.selected {
+      border-color: var(--ink);
+      box-shadow: 0 0 0 2px var(--ink);
+    }
+    .theme-swatch { height: 68px; }
+    .theme-swatch.cream { background: linear-gradient(135deg, #F7F5F0, #D4A853); }
+    .theme-swatch.noir  { background: linear-gradient(135deg, #1C1B1A, #7C3AED); }
+    .theme-swatch.neo   { background: linear-gradient(135deg, #EBF5FF, #2563EB); }
+    .theme-swatch.bloom { background: linear-gradient(135deg, #FAD4D4, #EC4899); }
+    .theme-swatch.slate { background: linear-gradient(135deg, #EFECE6, #475569); }
+    .theme-swatch.vivid { background: linear-gradient(135deg, #FF5335, #4ECDC4); }
+    .theme-label {
+      padding: 10px 12px; font-size: 13px; font-weight: 700;
+      text-align: center; color: var(--ink);
+    }
+
+    /* Step 3: Upload Zones */
+    .upload-zone {
+      border: 1.5px dashed var(--border-strong); border-radius: 18px;
+      padding: 28px 24px; text-align: center; cursor: pointer;
+      transition: all 0.25s; background: var(--white);
+      position: relative;
+    }
+    .upload-zone:hover { border-color: var(--ink); background: var(--bg-alt); }
+    .upload-zone.has-file { border-color: var(--green); border-style: solid; }
+    .upload-zone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; }
+    .upload-icon-circle {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--bg); color: var(--ink);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 16px; margin-bottom: 10px;
+    }
+    .upload-label { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .upload-sub { font-size: 12.5px; color: var(--ink-light); margin-top: 4px; }
+    .upload-preview { width: 100%; height: 96px; object-fit: cover; border-radius: 12px; margin-top: 14px; display: none; }
+
+    /* Step 5: Editorial Payment Note */
+    .currency-payment-info {
+      margin-top: 14px; padding: 16px 18px;
+      border-radius: 14px; font-size: 13.5px; line-height: 1.55;
+      border: 1px solid var(--border);
+      display: flex; align-items: flex-start; gap: 12px;
+    }
+    .currency-payment-info i { margin-top: 3px; color: var(--accent); }
+    .info-paystack { background: var(--bento-2); color: var(--ink); }
+    .info-stripe   { background: var(--bento-1); color: var(--ink); }
+
+    /* Step 6: Swiss Editorial Review Ledger */
+    .review-ledger {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 8px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 50px -20px rgba(28, 27, 26, 0.08);
+    }
+    .review-row {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 15px 0; border-bottom: 1px solid rgba(28, 27, 26, 0.08);
+      font-size: 14px; gap: 16px;
+    }
+    .review-row:last-child { border-bottom: none; }
+    .review-key { color: var(--ink-light); font-weight: 500; }
+    .review-val { color: var(--ink); font-weight: 700; text-align: right; }
+
+    /* Buttons */
+    .btn-row { display: flex; justify-content: space-between; align-items: center; margin-top: 32px; gap: 16px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 30px; border-radius: var(--radius-pill);
+      font-size: 15px; font-weight: 600; border: none; cursor: pointer;
+      transition: all 0.3s ease; text-decoration: none;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .btn-fill {
+      background: var(--accent); color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(255, 83, 53, 0.28);
+    }
+    .btn-fill:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 83, 53, 0.38);
+    }
+    .btn-fill:disabled { opacity: 0.45; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .btn-ghost {
+      background: transparent; color: var(--ink-light);
+      padding: 14px 20px; border: 1px solid transparent;
+    }
+    .btn-ghost:hover { color: var(--ink); background: rgba(28, 27, 26, 0.05); }
+
+    .btn-outline {
+      background: transparent; color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+    .btn-outline:hover { background: rgba(28, 27, 26, 0.05); }
+
+    /* Alert Box */
+    .setup-alert {
+      display: none; padding: 14px 18px; border-radius: 14px; font-size: 13.5px;
+      margin-bottom: 18px; background: var(--bento-4);
+      border: 1px solid rgba(220, 38, 38, 0.2); color: #991B1B; font-weight: 500;
+    }
+
+    /* Success Screen */
+    .success-screen {
+      text-align: center;
+      padding: 24px 0;
+    }
+    .success-icon {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: var(--ink); color: #FFFFFF;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 24px; font-size: 26px;
+      box-shadow: 0 18px 36px rgba(28, 27, 26, 0.18);
+    }
+    .live-url-box {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--white); border: 1px solid var(--border);
+      padding: 12px 20px; border-radius: var(--radius-pill);
+      font-size: 14px; font-weight: 700; color: var(--ink);
+      margin-bottom: 28px;
+      box-shadow: 0 8px 20px rgba(28, 27, 26, 0.05);
+    }
+    .live-url-box i { color: var(--green); font-size: 12px; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      body { grid-template-columns: 1fr; }
+      .left-panel {
+        position: fixed; top: 0; left: 0; right: 0; height: auto;
+        padding: 16px 24px; z-index: 100;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      .left-panel::before { display: none; }
+      .left-preview, .left-steps { display: none; }
+      .mobile-step-counter { display: inline-block; }
+      .right-panel { padding: 100px 24px 48px; min-height: 100vh; }
+    }
+    @media (max-width: 640px) {
+      .type-grid { grid-template-columns: 1fr; }
+      .theme-grid { grid-template-columns: 1fr 1fr; }
+      .btn-row { flex-direction: row; }
+      .btn { padding: 13px 22px; font-size: 14px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="left-panel">
+  <div class="left-top-bar">
+    <a href="/" class="logo">Gemtrove<span>.</span></a>
+    <span class="mobile-step-counter" id="mobile-step-counter">Step 1 of 6</span>
+  </div>
+
+  <div class="left-preview">
+    <div class="preview-card" id="preview-card">
+      <div class="preview-frame-bar">
+        <span class="preview-frame-url" id="preview-frame-url">yourstore.gemtrove.shop</span>
+        <span class="preview-frame-status">Live · ₦0/mo</span>
+      </div>
+
+      <div class="preview-inner">
+        <div class="preview-banner" id="preview-banner">
+          <svg id="preview-banner-svg" viewBox="0 0 400 120" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <circle cx="320" cy="45" r="70" fill="#FF5335" fill-opacity="0.22"/>
+            <circle cx="95" cy="95" r="45" stroke="#1C1B1A" stroke-opacity="0.12" stroke-width="1.5"/>
+          </svg>
+        </div>
+
+        <div class="preview-profile">
+          <div class="preview-logo-circle" id="preview-logo">G</div>
+          <div>
+            <div class="preview-shop-name" id="preview-name">Your Store</div>
+            <div class="preview-shop-tag" id="preview-type">Business Store</div>
+          </div>
+        </div>
+
+        <div class="preview-meta-row">
+          <span class="preview-theme-badge" id="preview-theme">Cream Theme</span>
+          <span class="preview-free-tag">₦0 / Month</span>
+        </div>
+
+        <div class="preview-grid">
+          <div class="preview-item" id="pi-1"></div>
+          <div class="preview-item" id="pi-2"></div>
+          <div class="preview-item" id="pi-3"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="left-steps" id="steps-list"></div>
+</div>
+
+<div class="right-panel">
+  <div class="progress-bar"><div class="progress-fill" id="progress-fill" style="width:16.6%"></div></div>
+
+  <!-- STEP 1 -->
+  <div class="step-content active" id="step-1">
+    <div class="step-num">Step 01 of 06</div>
+    <h2 class="step-h2">What are you <em>setting up?</em></h2>
+    <p class="step-sub">Choose your path. This sets up your dedicated storefront or portfolio tools and <strong>cannot be changed later</strong>.</p>
+
+    <div class="type-grid">
+      <div class="type-card" id="path-store" onclick="selectPath('store')">
+        <div class="type-icon-wrap"><i class="fa-solid fa-store"></i></div>
+        <div class="type-card-title">Business Store</div>
+        <div class="type-card-desc">Sell physical products, digital files, event tickets, and online courses. Full commerce suite.</div>
+        <div id="store-price-tag" class="type-free-tag">Free to Launch · ₦0/mo</div>
+        <ul class="type-features">
+          <li><i class="fa-solid fa-check"></i> Unlimited products &amp; variants</li>
+          <li><i class="fa-solid fa-check"></i> Paystack &amp; Stripe checkout</li>
+          <li><i class="fa-solid fa-check"></i> Orders, inventory &amp; shipping</li>
+          <li><i class="fa-solid fa-check"></i> Coupons, bundles &amp; flash sales</li>
+          <li><i class="fa-solid fa-check"></i> Affiliate &amp; upsell engine</li>
+        </ul>
+      </div>
+
+      <div class="type-card" id="path-portfolio" onclick="selectPath('portfolio')">
+        <div class="type-icon-wrap"><i class="fa-solid fa-compass-drafting"></i></div>
+        <div class="type-card-title">Freelancer Portfolio</div>
+        <div class="type-card-desc">Showcase your work, accept hire inquiries, book appointments, and protect client milestones.</div>
+        <div id="portfolio-price-tag" class="type-free-tag">Free to Launch · ₦0/mo</div>
+        <ul class="type-features">
+          <li><i class="fa-solid fa-check"></i> Portfolio &amp; case studies</li>
+          <li><i class="fa-solid fa-check"></i> Hire Me &amp; inquiry pipeline</li>
+          <li><i class="fa-solid fa-check"></i> Booking &amp; calendar sync</li>
+          <li><i class="fa-solid fa-check"></i> Escrow contract protection</li>
+          <li><i class="fa-solid fa-check"></i> Creator memberships</li>
+        </ul>
+      </div>
+    </div>
+
+    <div id="path-error" class="setup-alert" style="margin-top:16px; margin-bottom:0;">
+      Please choose a path to continue.
+    </div>
+
+    <div class="btn-row">
+      <span></span>
+      <button class="btn btn-fill" onclick="validateStep1()">Continue <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="step-content" id="step-2">
+    <div class="step-num">Step 02 of 06</div>
+    <h2 class="step-h2">What's your <em>store called?</em></h2>
+    <p class="step-sub">Give your brand a name and claim your free storefront subdomain.</p>
+
+    <div class="form-group">
+      <label class="form-label">Store Name *</label>
+      <input type="text" id="shop-name" class="form-input" placeholder="e.g. Studio Adeola" oninput="updatePreviewName(this.value)" />
+      <div class="form-error" id="name-error">Please enter at least 3 characters</div>
+      <div class="url-preview" id="url-preview">
+        <i class="fa-solid fa-lock"></i>
+        <span><strong id="url-slug">yourstore</strong>.gemtrove.shop</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Tagline (optional)</label>
+      <input type="text" id="shop-tagline" class="form-input" placeholder="e.g. Curated goods &amp; digital design kits" maxlength="120" />
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Description (optional)</label>
+      <textarea id="shop-desc" class="form-textarea" placeholder="Tell customers about your craft or brand..."></textarea>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="prevStep()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+      <button class="btn btn-fill" onclick="validateStep2()">Continue <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="step-content" id="step-3">
+    <div class="step-num">Step 03 of 06</div>
+    <h2 class="step-h2">Brand your <em>storefront.</em></h2>
+    <p class="step-sub">Upload your logo and cover imagery. You can also skip this and add them later.</p>
+
+    <div class="form-group">
+      <label class="form-label">Store Logo</label>
+      <div class="upload-zone" id="logo-zone">
+        <input type="file" accept="image/*" id="logo-file" onchange="handleLogoUpload(this)" />
+        <div class="upload-icon-circle"><i class="fa-regular fa-image"></i></div>
+        <div class="upload-label">Upload Logo</div>
+        <div class="upload-sub">PNG, JPG, WEBP · Square recommended</div>
+        <img class="upload-preview" id="logo-preview" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Banner Image</label>
+      <div class="upload-zone" id="cover-zone">
+        <input type="file" accept="image/*" id="cover-file" onchange="handleCoverUpload(this)" />
+        <div class="upload-icon-circle"><i class="fa-solid fa-arrow-up-from-bracket"></i></div>
+        <div class="upload-label">Upload Cover Image</div>
+        <div class="upload-sub">PNG, JPG, WEBP · Wide landscape format</div>
+        <img class="upload-preview" id="cover-preview" />
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="prevStep()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+      <button class="btn btn-fill" onclick="nextStep()">Continue <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- STEP 4 -->
+  <div class="step-content" id="step-4">
+    <div class="step-num">Step 04 of 06</div>
+    <h2 class="step-h2">Pick your <em>aesthetic.</em></h2>
+    <p class="step-sub">Select a visual theme for your storefront. You can switch themes anytime from your dashboard.</p>
+
+    <div class="theme-grid">
+      <div class="theme-option selected" onclick="selectTheme(this,'cream')" data-theme="cream">
+        <div class="theme-swatch cream"></div>
+        <div class="theme-label">Cream</div>
+      </div>
+      <div class="theme-option" onclick="selectTheme(this,'noir')" data-theme="noir">
+        <div class="theme-swatch noir"></div>
+        <div class="theme-label">Noir</div>
+      </div>
+      <div class="theme-option" onclick="selectTheme(this,'neo')" data-theme="neo">
+        <div class="theme-swatch neo"></div>
+        <div class="theme-label">Neo</div>
+      </div>
+      <div class="theme-option" onclick="selectTheme(this,'bloom')" data-theme="bloom">
+        <div class="theme-swatch bloom"></div>
+        <div class="theme-label">Bloom</div>
+      </div>
+      <div class="theme-option" onclick="selectTheme(this,'slate')" data-theme="slate">
+        <div class="theme-swatch slate"></div>
+        <div class="theme-label">Slate</div>
+      </div>
+      <div class="theme-option" onclick="selectTheme(this,'vivid')" data-theme="vivid">
+        <div class="theme-swatch vivid"></div>
+        <div class="theme-label">Vivid</div>
+      </div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="prevStep()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+      <button class="btn btn-fill" onclick="nextStep()">Continue <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- STEP 5 -->
+  <div class="step-content" id="step-5">
+    <div class="step-num">Step 05 of 06</div>
+    <h2 class="step-h2">Store currency &amp; <em>payments.</em></h2>
+    <p class="step-sub">Select your operating currency. Checkout routing via Paystack and Stripe is configured automatically.</p>
+
+    <div class="form-group">
+      <label class="form-label">Store Currency *</label>
+      <select id="currency-select" class="form-select" onchange="updateCurrencyInfo(this.value)">
+        <option value="USD">USD — US Dollar</option>
+        <option value="NGN">NGN — Nigerian Naira</option>
+        <option value="GBP">GBP — British Pound</option>
+        <option value="EUR">EUR — Euro</option>
+        <option value="CAD">CAD — Canadian Dollar</option>
+        <option value="AUD">AUD — Australian Dollar</option>
+        <option value="GHS">GHS — Ghanaian Cedi</option>
+        <option value="KES">KES — Kenyan Shilling</option>
+      </select>
+      <div id="currency-info" class="currency-payment-info info-stripe">
+        <i class="fa-solid fa-globe"></i>
+        <span>Stripe Checkout will process global card, Apple Pay, and Google Pay transactions for your store.</span>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">WhatsApp Number (optional)</label>
+      <input type="tel" id="whatsapp-num" class="form-input" placeholder="+2348000000000" />
+      <div class="form-hint">Optional: gives buyers an instant WhatsApp support or order inquiry channel.</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-ghost" onclick="prevStep()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+      <button class="btn btn-fill" onclick="nextStep()">Continue <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </div>
+
+  <!-- STEP 6 -->
+  <div class="step-content" id="step-6">
+    <div class="step-num">Step 06 of 06</div>
+    <h2 class="step-h2">Review and <em>launch.</em></h2>
+    <p class="step-sub">Verify your storefront setup below. You are seconds away from going live.</p>
+
+    <div id="review-summary" class="review-ledger"></div>
+    <div id="setup-alert" class="setup-alert"></div>
+
+    <button class="btn btn-fill" id="launch-btn" onclick="launchShop()" style="width:100%; padding:17px; font-size:16px;">
+      Launch My Free Store <i class="fa-solid fa-arrow-right"></i>
+    </button>
+
+    <div class="btn-row" style="margin-top:20px;">
+      <button class="btn btn-ghost" onclick="prevStep()"><i class="fa-solid fa-arrow-left"></i> Back</button>
+      <span></span>
+    </div>
+  </div>
+
+  <!-- STEP 7: Success -->
+  <div class="step-content" id="step-7">
+    <div class="success-screen">
+      <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+      <div class="step-num" style="justify-content:center;">Setup Complete</div>
+      <h2 class="step-h2" style="margin-bottom:14px;">Your store is <em>live.</em></h2>
+      <p class="step-sub" style="text-align:center; margin: 0 auto 24px;">Your storefront is ready for customers. Add your first product or case study from your dashboard.</p>
+
+      <div class="live-url-box" id="live-url-box">
+        <i class="fa-solid fa-lock"></i>
+        <span id="live-store-url">yourstore.gemtrove.shop</span>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:12px; max-width:340px; margin:0 auto;">
+        <a id="go-dashboard" href="#" class="btn btn-fill" style="padding:16px 28px;">Open Dashboard <i class="fa-solid fa-arrow-right"></i></a>
+        <a id="view-store" href="#" class="btn btn-outline" style="padding:15px 28px;">Visit Live Storefront</a>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let currentStep = 1;
+const totalSteps = 6;
+let state = {
+  type: 'store', typeLabel: 'Business Store',
+  name: '', slug: '', tagline: '', description: '',
+  logoUrl: '', coverUrl: '',
+  theme: 'cream',
+  currency: 'USD',
+  whatsapp: '',
+  accessToken: null, shopId: null
+};
+
+// Keep country/currency context for backend compatibility
+let userCountry = 'NG';
+let activationCurrency = 'NGN';
+let activationPrice = '₦0/month';
+
+function buildStoreUrl(slug, shopId) {
+  const isLocal = location.hostname === 'localhost' || location.hostname === '127.0.0.1';
+  if (slug && !isLocal) {
+    return `https://${slug}.gemtrove.shop`;
+  }
+  return slug ? `/shop.html?slug=${encodeURIComponent(slug)}` : `/shop.html?shop=${shopId}`;
+}
+
+async function fetchCountry() {
+  try {
+    const res = await fetch('https://ipapi.co/json/');
+    const data = await res.json();
+    if (data.country_code) {
+      userCountry = data.country_code;
+      activationCurrency = data.country_code === 'NG' ? 'NGN' : 'USD';
+    }
+  } catch (e) {}
+  updatePriceTags();
+}
+
+function updatePriceTags() {
+  const isNg = userCountry === 'NG';
+  const freeLabel = isNg ? 'Free to Launch · ₦0/mo' : 'Free to Launch · $0/mo';
+  const storePriceEl = document.getElementById('store-price-tag');
+  const portfolioPriceEl = document.getElementById('portfolio-price-tag');
+  if (storePriceEl) storePriceEl.textContent = freeLabel;
+  if (portfolioPriceEl) portfolioPriceEl.textContent = freeLabel;
+  activationPrice = isNg ? '₦0/month' : '$0/month';
+}
+fetchCountry();
+
+const stepLabels = [
+  'Store type', 'Name & tagline', 'Logo & cover',
+  'Theme', 'Currency & payment', 'Review & launch'
+];
+
+const themeColors = {
+  cream: { bg: 'linear-gradient(135deg,#F4E8D8,#D4A853)', badge: 'Cream Theme', item1: '#EDE8DF', item2: '#D4A853', item3: '#1C1B1A' },
+  noir:  { bg: 'linear-gradient(135deg,#1C1B1A,#7C3AED)', badge: 'Noir Theme', item1: '#1C1B1A', item2: '#7C3AED', item3: '#3F3F46' },
+  neo:   { bg: 'linear-gradient(135deg,#EBF5FF,#2563EB)', badge: 'Neo Theme', item1: '#DBEAFE', item2: '#2563EB', item3: '#EFF6FF' },
+  bloom: { bg: 'linear-gradient(135deg,#FAD4D4,#EC4899)', badge: 'Bloom Theme', item1: '#FCE7F3', item2: '#EC4899', item3: '#FAD4D4' },
+  slate: { bg: 'linear-gradient(135deg,#EFECE6,#475569)', badge: 'Slate Theme', item1: '#E2E8F0', item2: '#475569', item3: '#F1F5F9' },
+  vivid: { bg: 'linear-gradient(135deg,#FF5335,#4ECDC4)', badge: 'Vivid Theme', item1: '#FF5335', item2: '#4ECDC4', item3: '#FFE66D' },
+};
+
+window.addEventListener('DOMContentLoaded', async () => {
+  const p = new URLSearchParams(location.search);
+  state.accessToken = localStorage.getItem('gemtrove_token');
+  if (!state.accessToken) {
+    window.location.href = '/login.html';
+    return;
+  }
+
+  // Handle return from payment gateway if active
+  if (p.get('sub_success') === '1') {
+    const shopId = p.get('shop_id');
+    const ref = p.get('reference') || p.get('session_id') || p.get('ref');
+    if (!shopId || !ref) {
+      alert('Missing payment reference. Please contact support.');
+    } else {
+      try {
+        const verRes = await fetch('/api/subscription.php?action=verify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + state.accessToken },
+          body: JSON.stringify({ shop_id: parseInt(shopId), gateway_ref: ref })
+        });
+        const verData = await verRes.json();
+        if (verData.status === 'success') {
+          let resolvedSlug = verData.data?.slug || p.get('slug') || '';
+          if (!resolvedSlug) {
+            try {
+              const sRes = await fetch(`/api/get_shop.php?shop_id=${shopId}`);
+              const sData = await sRes.json();
+              if (sData.status === 'success') resolvedSlug = sData.data?.shop_details?.slug || '';
+            } catch (_) {}
+          }
+          const liveUrl = buildStoreUrl(resolvedSlug, shopId);
+          document.getElementById('go-dashboard').href = `/dashboard.html?shop_id=${shopId}`;
+          document.getElementById('view-store').href = liveUrl;
+          document.getElementById('live-store-url').textContent = resolvedSlug ? `${resolvedSlug}.gemtrove.shop` : liveUrl;
+          showStep(7);
+          document.getElementById('progress-fill').style.width = '100%';
+          return;
+        } else {
+          alert('Verification failed: ' + (verData.message || 'Unknown error') + '\n\nPlease contact support with reference: ' + ref);
+        }
+      } catch (e) {
+        alert('Could not verify setup. Please contact support with reference: ' + ref);
+        console.error(e);
+      }
+    }
+  }
+
+  renderStepsList();
+  updateProgress();
+});
+
+function renderStepsList() {
+  const el = document.getElementById('steps-list');
+  el.innerHTML = stepLabels.map((label, i) => {
+    const n = i + 1;
+    const cls = n === currentStep ? 'active' : n < currentStep ? 'done' : '';
+    const dot = n < currentStep ? '<i class="fa-solid fa-check" style="font-size:9px;"></i>' : n;
+    return `<div class="left-step ${cls}">
+      <div class="step-dot">${dot}</div>
+      <span>${label}</span>
+    </div>`;
+  }).join('');
+}
+
+function updateProgress() {
+  const pct = Math.min((currentStep / totalSteps) * 100, 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  const mobCounter = document.getElementById('mobile-step-counter');
+  if (mobCounter) {
+    mobCounter.textContent = currentStep <= totalSteps ? `Step ${currentStep} of ${totalSteps}` : 'Complete';
+  }
+  renderStepsList();
+}
+
+function showStep(n) {
+  document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+  document.getElementById('step-' + n).classList.add('active');
+  currentStep = n;
+  updateProgress();
+  renderReview();
+  window.scrollTo(0, 0);
+}
+
+function nextStep() { if (currentStep < totalSteps) showStep(currentStep + 1); }
+function prevStep() { if (currentStep > 1) showStep(currentStep - 1); }
+
+function selectPath(type) {
+  const isPortfolio = type === 'portfolio';
+  state.type = type;
+  state.typeLabel = isPortfolio ? 'Freelancer Portfolio' : 'Business Store';
+  document.getElementById('path-store').classList.toggle('selected', !isPortfolio);
+  document.getElementById('path-portfolio').classList.toggle('selected', isPortfolio);
+  document.getElementById('preview-type').textContent = state.typeLabel;
+  document.getElementById('path-error').style.display = 'none';
+  updatePriceTags();
+}
+
+function validateStep1() {
+  const hasStore = document.getElementById('path-store').classList.contains('selected');
+  const hasPortfolio = document.getElementById('path-portfolio').classList.contains('selected');
+  if (!hasStore && !hasPortfolio) {
+    document.getElementById('path-error').style.display = 'block';
+    return;
+  }
+  nextStep();
+}
+
+function updatePreviewName(val) {
+  state.name = val;
+  const slug = val.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'yourstore';
+  document.getElementById('preview-name').textContent = val || 'Your Store';
+  document.getElementById('preview-logo').textContent = val ? val.charAt(0).toUpperCase() : 'G';
+  document.getElementById('url-slug').textContent = slug;
+  document.getElementById('preview-frame-url').textContent = `${slug}.gemtrove.shop`;
+}
+
+function validateStep2() {
+  const val = document.getElementById('shop-name').value.trim();
+  if (val.length < 3) {
+    document.getElementById('name-error').style.display = 'block';
+    document.getElementById('shop-name').style.borderColor = 'var(--error)';
+    return;
+  }
+  document.getElementById('name-error').style.display = 'none';
+  document.getElementById('shop-name').style.borderColor = '';
+  state.name = val;
+  state.tagline = document.getElementById('shop-tagline').value.trim();
+  state.description = document.getElementById('shop-desc').value.trim();
+  nextStep();
+}
+
+async function handleLogoUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  document.getElementById('logo-preview').src = url;
+  document.getElementById('logo-preview').style.display = 'block';
+  document.getElementById('logo-zone').classList.add('has-file');
+  document.getElementById('preview-logo').innerHTML = `<img src="${url}" style="width:100%;height:100%;object-fit:cover;" />`;
+  const fd = new FormData(); fd.append('file', file); fd.append('type', 'shop_logo');
+  try {
+    const res = await fetch('/api/upload_media.php', { method: 'POST', headers: { 'Authorization': 'Bearer ' + state.accessToken }, body: fd });
+    const data = await res.json();
+    if (data.status === 'success') state.logoUrl = data.data.primary_url;
+    else alert('Logo upload failed: ' + (data.message || 'Unknown error'));
+  } catch (e) { alert('Logo upload failed. Please try again.'); state.logoUrl = ''; }
+}
+
+async function handleCoverUpload(input) {
+  const file = input.files[0];
+  if (!file) return;
+  const url = URL.createObjectURL(file);
+  document.getElementById('cover-preview').src = url;
+  document.getElementById('cover-preview').style.display = 'block';
+  document.getElementById('cover-zone').classList.add('has-file');
+  const bannerEl = document.getElementById('preview-banner');
+  bannerEl.style.backgroundImage = `url('${url}')`;
+  bannerEl.style.backgroundSize = 'cover';
+  bannerEl.style.backgroundPosition = 'center';
+  const bannerSvg = document.getElementById('preview-banner-svg');
+  if (bannerSvg) bannerSvg.style.display = 'none';
+
+  const fd = new FormData(); fd.append('file', file); fd.append('type', 'shop_cover');
+  try {
+    const res = await fetch('/api/upload_media.php', { method: 'POST', headers: { 'Authorization': 'Bearer ' + state.accessToken }, body: fd });
+    const data = await res.json();
+    if (data.status === 'success') state.coverUrl = data.data.primary_url;
+    else alert('Cover upload failed: ' + (data.message || 'Unknown error'));
+  } catch (e) { alert('Cover upload failed. Please try again.'); state.coverUrl = ''; }
+}
+
+function selectTheme(el, theme) {
+  document.querySelectorAll('.theme-option').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  state.theme = theme;
+  const t = themeColors[theme];
+  if (!state.coverUrl) {
+    document.getElementById('preview-banner').style.background = t.bg;
+  }
+  document.getElementById('preview-theme').textContent = t.badge;
+  document.getElementById('pi-1').style.background = t.item1;
+  document.getElementById('pi-2').style.background = t.item2;
+  document.getElementById('pi-3').style.background = t.item3;
+}
+
+function updateCurrencyInfo(val) {
+  state.currency = val;
+  const info = document.getElementById('currency-info');
+  if (val === 'NGN') {
+    info.className = 'currency-payment-info info-paystack';
+    info.innerHTML = '<i class="fa-solid fa-building-columns"></i><span>Paystack will process transactions for Nigerian customers (cards, bank transfer, and USSD).</span>';
+  } else {
+    info.className = 'currency-payment-info info-stripe';
+    info.innerHTML = `<i class="fa-solid fa-globe"></i><span>Stripe Checkout will process global ${val} transactions via cards, Apple Pay, and Google Pay.</span>`;
+  }
+}
+
+function renderReview() {
+  if (currentStep !== 6) return;
+  const isPortfolio = state.type === 'portfolio';
+  const s = document.getElementById('review-summary');
+  const slug = (state.name || 'yourstore').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || 'yourstore';
+  const rows = [
+    ['Account Type', isPortfolio ? 'Freelancer Portfolio' : 'Business Store'],
+    ['Store Name', state.name || '(not set)'],
+    ['Store Link', `${slug}.gemtrove.shop`],
+    ['Theme', state.theme.charAt(0).toUpperCase() + state.theme.slice(1)],
+    ['Currency', state.currency],
+    ['Monthly Plan', `<span style="color:var(--green);">Free (${activationPrice})</span>`],
+    ['Logo', state.logoUrl ? 'Uploaded' : 'None (add later)'],
+    ['Cover', state.coverUrl ? 'Uploaded' : 'None (add later)'],
+  ];
+  s.innerHTML = rows.map(([k, v]) => `
+    <div class="review-row">
+      <span class="review-key">${k}</span>
+      <span class="review-val">${v}</span>
+    </div>
+  `).join('');
+}
+
+async function launchShop() {
+  const btn = document.getElementById('launch-btn');
+  btn.disabled = true;
+  btn.innerHTML = 'Setting up your store...';
+
+  try {
+    // 1. Initialize Activation Session
+    const subInitRes = await fetch('/api/subscription.php?action=initialize', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + state.accessToken },
+      body: JSON.stringify({ country: userCountry, currency: activationCurrency })
+    });
+    const subData = await subInitRes.json();
+    const payRef = subData.data?.gateway_ref || ('act_' + Date.now());
+    const checkoutUrl = subData.data?.checkout_url;
+
+    // 2. Create Storefront
+    const payload = {
+      name: state.name,
+      description: state.description || '',
+      mode: state.type,
+      theme: state.theme,
+      currency: state.currency,
+      tagline: state.tagline || '',
+      logo_url: state.logoUrl || '',
+      banner_url: state.coverUrl || '',
+      whatsapp_number: document.getElementById('whatsapp-num').value.trim(),
+      user_country: userCountry,
+      billing_currency: activationCurrency,
+      payment_ref: payRef
+    };
+
+    const res = await fetch('/api/create_shop.php', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + state.accessToken },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (!res.ok || data.status !== 'success') throw new Error(data.message || 'Failed to create shop');
+
+    state.shopId = data.shop_id || data.data?.shop_id;
+    state.slug = data.slug || data.data?.slug || '';
+
+    if (checkoutUrl) {
+      window.location.href = checkoutUrl;
+      return;
+    }
+
+    // 3. Confirm Activation
+    await fetch('/api/subscription.php?action=verify', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + state.accessToken },
+      body: JSON.stringify({ shop_id: state.shopId, gateway_ref: payRef })
+    });
+
+    const liveUrl = buildStoreUrl(state.slug, state.shopId);
+    document.getElementById('go-dashboard').href = `/dashboard.html?shop_id=${state.shopId}`;
+    document.getElementById('view-store').href = liveUrl;
+    document.getElementById('live-store-url').textContent = state.slug ? `${state.slug}.gemtrove.shop` : liveUrl;
+    showStep(7);
+    document.getElementById('progress-fill').style.width = '100%';
+
+  } catch (err) {
+    const alert = document.getElementById('setup-alert');
+    alert.textContent = err.message;
+    alert.style.display = 'block';
+    btn.disabled = false;
+    btn.innerHTML = 'Launch My Free Store <i class="fa-solid fa-arrow-right"></i>';
+  }
+}
+</script>
+</body>
+</html>

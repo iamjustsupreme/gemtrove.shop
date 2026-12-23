@@ -1,0 +1,18 @@
+{
+  "name": "Gemtrove",
+  "version": "3.0.0",
+  "channel": "stable",
+  "branch": "main",
+  "repo": "iamjustsupreme/gemtrove.shop",
+  "released_at": "2026-12-23",
+  "changelog": [
+    "Unified SocialGem SSO authentication (login, signup, live username check)",
+    "FeclesPay crypto gateway integration (NG sellers & freelancers only, signed HMAC-SHA256 webhooks)",
+    "Dedicated Freelancer Studio & Portfolio Builder (separate from seller dashboard)",
+    "Full Affiliate Network with public homepage, dashboard, $50 min payout & Net 30 settlement",
+    "Porkbun API v3 custom domain reseller & DNS verification",
+    "Notes Blog CMS with live homepage section & SocialGem x FeclesPay launch post",
+    "Unified Network Admin Control Center with one-click GitHub auto-updater & versioning",
+    "Fixed all 17 undefined $pdo fatal errors, unified coupons, and replaced mock analytics with real SQL queries"
+  ]
+}

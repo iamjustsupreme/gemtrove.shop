@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Freelancer Studio — Gemtrove</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg:#050507; --panel:#0e0e13; --panel2:#15151c; --border:rgba(255,255,255,.09);
+      --text:#f4f4f5; --muted:#a1a1aa; --accent:#007AFF; --green:#10b981; --amber:#f59e0b; --red:#ef4444;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;display:flex;min-height:100vh}
+    aside{width:252px;background:#09090d;border-right:1px solid var(--border);padding:20px 14px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;flex-shrink:0}
+    .brand{display:flex;align-items:center;gap:10px;padding:6px 10px 20px;text-decoration:none;color:#fff}
+    .brand img{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+    .brand b{font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+    .brand small{display:block;font-size:10px;color:var(--accent);letter-spacing:.14em;text-transform:uppercase;margin-top:2px}
+    .nav-btn{width:100%;background:none;border:none;color:var(--muted);padding:10px 12px;border-radius:10px;text-align:left;font-size:13.5px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:space-between;margin-bottom:3px;font-family:inherit}
+    .nav-btn:hover{background:rgba(255,255,255,.04);color:#fff}
+    .nav-btn.active{background:rgba(0,122,255,.14);color:#fff;font-weight:600}
+    .badge{font-size:10.5px;background:var(--accent);color:#fff;padding:1px 7px;border-radius:999px;font-weight:700}
+    .side-footer{margin-top:auto;border-top:1px solid var(--border);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+    .live-link{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:10px;background:var(--panel2);border:1px solid var(--border);color:#fff;text-decoration:none;font-size:12.5px}
+    main{flex:1;padding:28px 34px;max-width:1280px;overflow-x:hidden}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+    header h1{font-size:26px;font-weight:600;letter-spacing:-.02em}
+    header p{font-size:13.5px;color:var(--muted);margin-top:3px}
+    .btn{padding:9px 16px;border-radius:10px;border:1px solid var(--border);background:var(--panel2);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+    .btn-primary{background:#fff;color:#000;border-color:#fff}
+    .btn-blue{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .btn-green{background:var(--green);color:#000;border-color:var(--green)}
+    .btn-red{background:rgba(239,68,68,.15);color:var(--red);border-color:rgba(239,68,68,.3)}
+    .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:24px}
+    .grid-2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+    .kpi{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px}
+    .kpi span{font-size:11.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+    .kpi strong{display:block;font-size:26px;font-weight:600;margin-top:8px}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:16px}
+    .card h2{font-size:16px;font-weight:600;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between}
+    label{display:block;font-size:11.5px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;margin-top:12px}
+    input,select,textarea{width:100%;background:#09090d;border:1px solid var(--border);border-radius:10px;padding:10px 12px;color:#fff;font-size:13.5px;font-family:inherit;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:var(--accent)}
+    textarea{min-height:92px;resize:vertical}
+    table{width:100%;border-collapse:collapse;font-size:13px}
+    th{text-align:left;padding:10px 12px;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--border)}
+    td{padding:12px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top}
+    .pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;background:rgba(255,255,255,.08)}
+    .pill.green{background:rgba(16,185,129,.15);color:#34d399}
+    .pill.amber{background:rgba(245,158,11,.15);color:#fbbf24}
+    .pill.blue{background:rgba(0,122,255,.15);color:#60a5fa}
+    .pill.red{background:rgba(239,68,68,.15);color:#f87171}
+    .row{display:flex;gap:12px;flex-wrap:wrap}
+    .row > *{flex:1;min-width:180px}
+    .hidden{display:none!important}
+    .toggle-box{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:12px;background:var(--panel2);border:1px solid var(--border);margin-top:12px}
+    .toast{position:fixed;bottom:24px;right:24px;background:#fff;color:#000;padding:12px 18px;border-radius:12px;font-size:13px;font-weight:600;box-shadow:0 12px 40px rgba(0,0,0,.5);z-index:999}
+    .item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+    .p-card{background:var(--panel2);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+    .p-card img{width:100%;height:140px;object-fit:cover;background:#09090d;display:block}
+    .p-card .body{padding:12px}
+    @media(max-width:860px){body{flex-direction:column}aside{width:100%;height:auto;position:relative}main{padding:18px}}
+  </style>
+</head>
+<body>
+  <aside>
+    <a class="brand" href="/">
+      <img src="https://socialgem.org/logo.jpg" alt="Gemtrove" />
+      <div><b>Gemtrove</b><small>Freelancer Studio</small></div>
+    </a>
+    <button class="nav-btn active" onclick="tab('overview', this)">Overview</button>
+    <button class="nav-btn" onclick="tab('portfolio', this)">Portfolio Builder</button>
+    <button class="nav-btn" onclick="tab('inquiries', this)">Hire Inquiries <span class="badge hidden" id="inqBadge">0</span></button>
+    <button class="nav-btn" onclick="tab('orders', this)">Escrow Orders</button>
+    <button class="nav-btn" onclick="tab('testimonials', this)">Testimonials</button>
+    <button class="nav-btn" onclick="tab('domains', this)">Custom Domains</button>
+    <button class="nav-btn" onclick="tab('payments', this)">Crypto &amp; Payouts</button>
+
+    <div class="side-footer">
+      <a class="live-link" id="livePortfolioLink" href="#" target="_blank"><span>View Portfolio</span><span>↗</span></a>
+      <a class="live-link" href="/affiliate_dashboard.html"><span>Affiliate Earnings</span><span>→</span></a>
+      <button class="btn" onclick="logout()" style="width:100%;justify-content:center">Sign Out</button>
+    </div>
+  </aside>
+
+  <main>
+    <header>
+      <div>
+        <h1 id="pageTitle">Freelancer Studio</h1>
+        <p id="pageSub">Manage your portfolio, escrow gigs, client inquiries, custom domain, and payouts.</p>
+      </div>
+      <div style="display:flex;gap:8px">
+        <a class="btn" id="copySlugBtn" href="javascript:void(0)" onclick="copyPortfolioUrl()">Copy /@slug</a>
+        <a class="btn btn-primary" href="/product_builder.html?mode=service">+ New Service Gig</a>
+      </div>
+    </header>
+
+    <!-- OVERVIEW -->
+    <section id="sec-overview">
+      <div class="grid-4">
+        <div class="kpi"><span>Escrow Held</span><strong id="kEscrow">$0.00</strong></div>
+        <div class="kpi"><span>Available Balance</span><strong id="kBalance">$0.00</strong></div>
+        <div class="kpi"><span>Open Inquiries</span><strong id="kInq">0</strong></div>
+        <div class="kpi"><span>Active Gigs</span><strong id="kOrders">0</strong></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>Your Portfolio Address</h2>
+          <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px">
+            Share your clean Gemtrove portfolio URL or attach your own custom domain purchased directly through Porkbun.
+          </p>
+          <div class="toggle-box">
+            <div><strong id="slugDisplay">gemtrove.shop/@—</strong><div style="font-size:12px;color:var(--muted)" id="countryTag">Country: —</div></div>
+            <button class="btn btn-blue" onclick="copyPortfolioUrl()">Copy Link</button>
+          </div>
+        </div>
+        <div class="card">
+          <h2>Crypto Checkout Status (NG Only)</h2>
+          <p style="font-size:13px;color:var(--muted);line-height:1.6;margin-bottom:14px">
+            FeclesPay lets eligible Nigerian freelancers accept 86+ cryptocurrencies (USDT, BTC, ETH, SOL) at checkout.
+          </p>
+          <div class="toggle-box">
+            <span id="cryptoStatusText">Checking eligibility…</span>
+            <button class="btn" onclick="tab('payments', document.querySelectorAll('.nav-btn')[6])">Configure</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO BUILDER -->
+    <section id="sec-portfolio" class="hidden">
+      <div class="card">
+        <h2>Profile &amp; Brand Identity</h2>
+        <div class="row">
+          <div><label>Display Name</label><input id="pfName" /></div>
+          <div><label>URL Handle (/@slug)</label><input id="pfSlug" /></div>
+          <div><label>Portfolio Theme</label>
+            <select id="pfTheme">
+              <option value="obsidian">Obsidian Dark (Editorial)</option>
+              <option value="noir">Noir Minimal</option>
+              <option value="cream">Studio Cream</option>
+              <option value="slate">Slate Executive</option>
+              <option value="vivid">Vivid Creative</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div><label>Headline / Tagline</label><input id="pfTagline" placeholder="Senior Brand Designer & Webflow Architect" /></div>
+          <div><label>Accent Color</label><input id="pfColor" type="color" value="#007AFF" style="height:42px;padding:4px" /></div>
+          <div><label>WhatsApp Number</label><input id="pfWhatsapp" placeholder="+2348012345678" /></div>
+        </div>
+        <label>About / Bio</label>
+        <textarea id="pfBio" placeholder="Tell prospective clients about your craft, industries, and results…"></textarea>
+        <div class="row">
+          <div><label>Avatar / Logo URL</label><input id="pfLogo" placeholder="https://…" /></div>
+          <div><label>Hero Banner URL</label><input id="pfBanner" placeholder="https://…" /></div>
+        </div>
+        <div style="margin-top:16px"><button class="btn btn-primary" onclick="saveProfile()">Save Portfolio Settings</button></div>
+      </div>
+
+      <div class="card">
+        <h2>Add Portfolio Case Study</h2>
+        <div class="row">
+          <div><label>Project Title</label><input id="piTitle" placeholder="Fintech Mobile App Redesign" /></div>
+          <div><label>Category</label><input id="piCat" placeholder="UI/UX Design" /></div>
+          <div><label>Live Project URL</label><input id="piExt" placeholder="https://…" /></div>
+        </div>
+        <div class="row">
+          <div><label>Cover Image / Video URL</label><input id="piMedia" placeholder="https://…" /></div>
+          <div><label>Tags (comma separated)</label><input id="piTags" placeholder="Figma, Branding, SaaS" /></div>
+        </div>
+        <label>Description</label>
+        <textarea id="piDesc" placeholder="Problem, process, and measurable outcome…"></textarea>
+        <div style="margin-top:14px"><button class="btn btn-blue" onclick="addPortfolioItem()">+ Add Case Study</button></div>
+      </div>
+
+      <div class="card">
+        <h2>Published Case Studies</h2>
+        <div class="item-grid" id="portfolioGrid"></div>
+      </div>
+    </section>
+
+    <!-- HIRE INQUIRIES -->
+    <section id="sec-inquiries" class="hidden">
+      <div class="card">
+        <h2>Client Hire Inquiries</h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Client</th><th>Project</th><th>Budget</th><th>Deadline</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="inquiriesBody"><tr><td colspan="6" style="color:var(--muted)">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ESCROW ORDERS -->
+    <section id="sec-orders" class="hidden">
+      <div class="card">
+        <h2>Service &amp; Escrow Orders</h2>
+        <div style="overflow-x:auto">
+          <table>
+            <thead><tr><th>Order</th><th>Client</th><th>Amount</th><th>Payment</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody id="ordersBody"><tr><td colspan="6" style="color:var(--muted)">Loading…</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="sec-testimonials" class="hidden">
+      <div class="card">
+        <h2>Add Client Testimonial</h2>
+        <div class="row">
+          <div><label>Client Name</label><input id="tName" placeholder="Tunde Adebayo" /></div>
+          <div><label>Role / Company</label><input id="tRole" placeholder="CEO, Payloop" /></div>
+          <div><label>Rating</label><select id="tRating"><option value="5">5 Stars</option><option value="4">4 Stars</option><option value="3">3 Stars</option></select></div>
+        </div>
+        <label>Quote</label>
+        <textarea id="tContent" placeholder="What did they say about working with you?"></textarea>
+        <div style="margin-top:14px"><button class="btn btn-primary" onclick="addTestimonial()">+ Add Testimonial</button></div>
+      </div>
+      <div class="card">
+        <h2>Published Testimonials</h2>
+        <div id="testimonialsList"></div>
+      </div>
+    </section>
+
+    <!-- CUSTOM DOMAINS -->
+    <section id="sec-domains" class="hidden">
+      <div class="card">
+        <h2>Buy a Custom Domain (Porkbun Reseller)</h2>
+        <div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap">
+          <div style="flex:1;min-width:240px"><label>Search Domain</label><input id="domSearch" placeholder="yourname.com or studio.shop" /></div>
+          <button class="btn btn-primary" onclick="searchDomain()">Check Availability</button>
+        </div>
+        <div id="domResult" style="margin-top:14px"></div>
+      </div>
+      <div class="card">
+        <h2>Connect Existing Domain</h2>
+        <div style="display:flex;gap:10px;align-items:end;flex-wrap:wrap">
+          <div style="flex:1;min-width:240px"><label>Your Domain</label><input id="domConnect" placeholder="yourstudio.com" /></div>
+          <button class="btn btn-blue" onclick="connectDomain()">Connect Domain</button>
+          <button class="btn" onclick="verifyDomain()">Verify DNS</button>
+        </div>
+        <div id="dnsRecordsBox" style="margin-top:14px;font-size:13px;color:var(--muted)"></div>
+      </div>
+    </section>
+
+    <!-- CRYPTO & PAYOUTS -->
+    <section id="sec-payments" class="hidden">
+      <div class="card">
+        <h2>FeclesPay Crypto Checkout (Nigerian Freelancers)</h2>
+        <p style="font-size:13px;color:var(--muted);line-height:1.6">
+          Opt in to accept USDT, BTC, ETH, SOL and 82+ other cryptocurrencies at your portfolio checkout. Strictly available for Nigerian (<code>NG</code>) accounts.
+        </p>
+        <div class="row">
+          <div><label>Account Country</label>
+            <select id="payCountry"><option value="NG">Nigeria (NG) — Crypto Eligible</option><option value="US">United States (US)</option><option value="GB">United Kingdom (GB)</option><option value="GH">Ghana (GH)</option><option value="KE">Kenya (KE)</option><option value="CA">Canada (CA)</option></select>
+          </div>
+          <div><label>Preferred Crypto Coin</label>
+            <select id="payCoin"><option value="USDT">USDT</option><option value="USDC">USDC</option><option value="BTC">BTC</option><option value="ETH">ETH</option><option value="SOL">SOL</option></select>
+          </div>
+          <div><label>Network</label><input id="payNet" value="TRON" placeholder="TRON / ERC20 / BEP20" /></div>
+        </div>
+        <label>Crypto Payout Wallet Address</label>
+        <input id="payAddr" placeholder="T... or 0x..." />
+        <div class="toggle-box">
+          <div><strong>Enable FeclesPay Crypto at Checkout</strong><div style="font-size:12px;color:var(--muted)">Let clients choose crypto alongside card / Paystack</div></div>
+          <input type="checkbox" id="payToggle" style="width:20px;height:20px" />
+        </div>
+        <div style="margin-top:16px"><button class="btn btn-primary" onclick="savePaymentSettings()">Save Crypto Settings</button></div>
+      </div>
+
+      <div class="card">
+        <h2>Request Withdrawal</h2>
+        <div class="row">
+          <div><label>Amount (USD)</label><input id="wdAmount" type="number" step="0.01" placeholder="50.00" /></div>
+          <div><label>Method</label><select id="wdMethod"><option value="Bank Transfer">Bank Transfer</option><option value="FeclesPay Crypto">FeclesPay Crypto (USDT)</option></select></div>
+        </div>
+        <label>Payout Account / Wallet Details</label>
+        <textarea id="wdDetails" placeholder="Bank name, account number, account name OR USDT TRON wallet address"></textarea>
+        <div style="margin-top:14px"><button class="btn btn-green" onclick="requestWithdrawal()">Submit Withdrawal</button></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const token = localStorage.getItem('gt_token');
+    if (!token) location.href = '/login.html?next=/freelancer_dashboard.html';
+    const headers = () => ({ 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token });
+    let shopId = Number(localStorage.getItem('gt_shop_id') || 0);
+    let shopData = null;
+
+    function toast(msg) {
+      const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg;
+      document.body.appendChild(el); setTimeout(() => el.remove(), 3200);
+    }
+    function tab(id, btn) {
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('sec-' + id).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+    function logout() { localStorage.clear(); location.href = '/login.html'; }
+    function copyPortfolioUrl() {
+      const url = 'https://gemtrove.shop/@' + (shopData?.slug || shopId);
+      navigator.clipboard?.writeText(url); toast('Copied: ' + url);
+    }
+
+    async function init() {
+      const me = await (await fetch('/api/auth.php?action=me', { headers: headers() })).json();
+      if (me.status !== 'success') { location.href = '/login.html'; return; }
+      const shops = me.data.shops || [];
+      if (!shops.length) { location.href = '/setup.html'; return; }
+      const pfShop = shops.find(s => s.mode === 'portfolio') || shops[0];
+      shopId = pfShop.shop_id;
+      localStorage.setItem('gt_shop_id', shopId);
+      await loadShop();
+      loadOrders(); loadInquiries(); loadDomains();
+    }
+
+    async function loadShop() {
+      const r = await (await fetch('/api/get_shop.php?shop_id=' + shopId, { headers: headers() })).json();
+      if (r.status !== 'success') return;
+      shopData = r.data.shop || r.data;
+      const slug = shopData.slug || shopId;
+      document.getElementById('pageTitle').textContent = shopData.name || 'Freelancer Studio';
+      document.getElementById('slugDisplay').textContent = 'gemtrove.shop/@' + slug;
+      document.getElementById('livePortfolioLink').href = '/@' + slug;
+      document.getElementById('countryTag').textContent = 'Country: ' + (shopData.user_country || 'Not set');
+      document.getElementById('kEscrow').textContent = '$' + Number(shopData.escrow_balance || 0).toFixed(2);
+      document.getElementById('kBalance').textContent = '$' + Number(shopData.available_balance || 0).toFixed(2);
+
+      document.getElementById('pfName').value = shopData.name || '';
+      document.getElementById('pfSlug').value = shopData.slug || '';
+      document.getElementById('pfTheme').value = shopData.portfolio_theme || 'obsidian';
+      document.getElementById('pfTagline').value = shopData.tagline || '';
+      document.getElementById('pfColor').value = shopData.primary_color || '#007AFF';
+      document.getElementById('pfWhatsapp').value = shopData.whatsapp_number || '';
+      document.getElementById('pfBio').value = shopData.bio || shopData.description || '';
+      document.getElementById('pfLogo').value = shopData.logo_url || '';
+      document.getElementById('pfBanner').value = shopData.banner_url || '';
+
+      document.getElementById('payCountry').value = shopData.user_country || 'NG';
+      document.getElementById('payToggle').checked = Number(shopData.feclespay_enabled) === 1;
+      const isNG = (shopData.user_country || '').toUpperCase() === 'NG';
+      document.getElementById('cryptoStatusText').innerHTML = !isNG
+        ? '<span class="pill amber">NG Accounts Only</span>'
+        : (Number(shopData.feclespay_enabled) === 1 ? '<span class="pill green">Active at Checkout</span>' : '<span class="pill">Eligible — Disabled</span>');
+
+      // Render portfolio items & testimonials from get_shop
+      const items = r.data.portfolio_items || [];
+      document.getElementById('portfolioGrid').innerHTML = items.length ? items.map(i => `
+        <div class="p-card">
+          ${i.media_url ? `<img src="${i.media_url}" alt="">` : ''}
+          <div class="body">
+            <strong>${i.title}</strong>
+            <div style="font-size:12px;color:var(--muted);margin:4px 0">${i.category || 'Case Study'}</div>
+            <button class="btn btn-red" style="margin-top:8px;padding:5px 10px;font-size:11.5px" onclick="deletePortfolioItem(${i.item_id})">Delete</button>
+          </div>
+        </div>
+      `).join('') : '<p style="color:var(--muted);font-size:13px">No case studies yet. Add your first project above.</p>';
+
+      const tests = r.data.testimonials || [];
+      document.getElementById('testimonialsList').innerHTML = tests.length ? tests.map(t => `
+        <div class="toggle-box" style="align-items:flex-start">
+          <div>
+            <strong>${t.client_name}</strong> <span style="color:var(--muted);font-size:12px">${t.client_title || ''} · ${'★'.repeat(t.rating || 5)}</span>
+            <p style="font-size:13px;color:var(--muted);margin-top:6px">"${t.content}"</p>
+          </div>
+          <button class="btn btn-red" style="padding:5px 10px;font-size:11.5px" onclick="deleteTestimonial(${t.testimonial_id})">Delete</button>
+        </div>
+      `).join('') : '<p style="color:var(--muted);font-size:13px">No testimonials yet.</p>';
+    }
+
+    async function saveProfile() {
+      const payload = {
+        shop_id: shopId, mode: 'portfolio',
+        name: document.getElementById('pfName').value.trim(),
+        slug: document.getElementById('pfSlug').value.trim().toLowerCase().replace(/[^a-z0-9_-]/g, ''),
+        portfolio_theme: document.getElementById('pfTheme').value,
+        tagline: document.getElementById('pfTagline').value.trim(),
+        primary_color: document.getElementById('pfColor').value,
+        whatsapp_number: document.getElementById('pfWhatsapp').value.trim(),
+        bio: document.getElementById('pfBio').value.trim(),
+        description: document.getElementById('pfBio').value.trim(),
+        logo_url: document.getElementById('pfLogo').value.trim(),
+        banner_url: document.getElementById('pfBanner').value.trim(),
+      };
+      const r = await (await fetch('/api/update_shop_settings.php', { method:'POST', headers: headers(), body: JSON.stringify(payload) })).json();
+      toast(r.message || 'Saved!'); loadShop();
+    }
+
+    async function addPortfolioItem() {
+      const r = await (await fetch('/api/portfolio_testimonials.php?action=add_portfolio', {
+        method:'POST', headers: headers(),
+        body: JSON.stringify({
+          shop_id: shopId,
+          title: document.getElementById('piTitle').value.trim(),
+          category: document.getElementById('piCat').value.trim(),
+          external_url: document.getElementById('piExt').value.trim(),
+          media_url: document.getElementById('piMedia').value.trim(),
+          tags: document.getElementById('piTags').value.trim(),
+          description: document.getElementById('piDesc').value.trim(),
+        })
+      })).json();
+      toast(r.message || 'Case study added'); loadShop();
+    }
+    async function deletePortfolioItem(id) {
+      await fetch('/api/portfolio_testimonials.php?action=delete_portfolio', { method:'POST', headers: headers(), body: JSON.stringify({ shop_id: shopId, item_id: id }) });
+      toast('Deleted'); loadShop();
+    }
+    async function addTestimonial() {
+      const r = await (await fetch('/api/portfolio_testimonials.php?action=add_testimonial', {
+        method:'POST', headers: headers(),
+        body: JSON.stringify({
+          shop_id: shopId,
+          client_name: document.getElementById('tName').value.trim(),
+          client_title: document.getElementById('tRole').value.trim(),
+          rating: Number(document.getElementById('tRating').value),
+          content: document.getElementById('tContent').value.trim(),
+        })
+      })).json();
+      toast(r.message || 'Testimonial added'); loadShop();
+    }
+    async function deleteTestimonial(id) {
+      await fetch('/api/portfolio_testimonials.php?action=delete_testimonial', { method:'POST', headers: headers(), body: JSON.stringify({ shop_id: shopId, testimonial_id: id }) });
+      toast('Deleted'); loadShop();
+    }
+
+    async function loadOrders() {
+      const r = await (await fetch('/api/get_orders.php?shop_id=' + shopId, { headers: headers() })).json();
+      const orders = r.data?.orders || r.data || [];
+      document.getElementById('kOrders').textContent = orders.length;
+      document.getElementById('ordersBody').innerHTML = orders.length ? orders.map(o => `
+        <tr>
+          <td>#${o.order_id}</td>
+          <td><b>${o.customer_name || ''}</b><br><small style="color:var(--muted)">${o.customer_email || ''}</small></td>
+          <td>$${Number(o.total_amount || 0).toFixed(2)}</td>
+          <td><span class="pill ${o.payment_status==='paid'?'green':'amber'}">${o.payment_status || 'unpaid'}</span><br><small style="color:var(--muted)">${o.payment_gateway || ''}</small></td>
+          <td><span class="pill blue">${o.order_status || 'pending'}</span></td>
+          <td style="color:var(--muted)">${(o.created_at || '').slice(0,10)}</td>
+        </tr>
+      `).join('') : '<tr><td colspan="6" style="color:var(--muted)">No gig orders yet.</td></tr>';
+    }
+
+    async function loadInquiries() {
+      const r = await (await fetch('/api/hire_inquiries.php?action=list&shop_id=' + shopId, { headers: headers() })).json();
+      const list = r.data?.inquiries || r.data || [];
+      const open = list.filter(i => i.status === 'new').length;
+      document.getElementById('kInq').textContent = open;
+      const badge = document.getElementById('inqBadge');
+      badge.textContent = open; badge.classList.toggle('hidden', open === 0);
+      document.getElementById('inquiriesBody').innerHTML = list.length ? list.map(i => `
+        <tr>
+          <td><b>${i.client_name}</b><br><small style="color:var(--muted)">${i.client_email}</small></td>
+          <td><b>${i.project_type || 'Project'}</b><br><small style="color:var(--muted)">${(i.description || '').slice(0,90)}</small></td>
+          <td>$${i.budget_min || 0} – $${i.budget_max || 0}</td>
+          <td>${i.deadline || '—'}</td>
+          <td><span class="pill ${i.status==='new'?'amber':'green'}">${i.status}</span></td>
+          <td><a class="btn" style="padding:5px 10px;font-size:11.5px" href="mailto:${i.client_email}?subject=Re: ${encodeURIComponent(i.project_type || 'Inquiry')}">Reply</a></td>
+        </tr>
+      `).join('') : '<tr><td colspan="6" style="color:var(--muted)">No hire inquiries yet.</td></tr>';
+    }
+
+    async function loadDomains() {
+      const r = await (await fetch('/api/domains.php?action=list&shop_id=' + shopId, { headers: headers() })).json();
+      if (r.status !== 'success') return;
+      document.getElementById('domConnect').value = r.data.active_domain || '';
+      const recs = (r.data.dns_records || []).map(d => `<div><b>${d.type}</b> host <code>${d.host}</code> → <code>${d.value}</code></div>`).join('');
+      document.getElementById('dnsRecordsBox').innerHTML = `<div>Active domain: <b>${r.data.active_domain || 'None'}</b> (${r.data.domain_status})</div><div style="margin-top:8px">${recs}</div>`;
+    }
+    async function searchDomain() {
+      const dom = document.getElementById('domSearch').value.trim();
+      const r = await (await fetch('/api/domains.php?action=search&domain=' + encodeURIComponent(dom))).json();
+      const box = document.getElementById('domResult');
+      if (r.status !== 'success') { box.innerHTML = `<span class="pill red">${r.message}</span>`; return; }
+      const d = r.data;
+      box.innerHTML = `<div class="toggle-box">
+        <div><b>${d.domain}</b><div style="font-size:12px;color:var(--muted)">${d.available === true ? 'Available!' : (d.available === false ? 'Taken' : (d.message || 'Estimate'))} · $${d.retail_price}/yr</div></div>
+        ${d.available === true ? `<button class="btn btn-green" onclick="registerDomain('${d.domain}')">Buy $${d.retail_price}/yr</button>` : ''}
+      </div>`;
+    }
+    async function registerDomain(domain) {
+      const r = await (await fetch('/api/domains.php?action=register', { method:'POST', headers: headers(), body: JSON.stringify({ shop_id: shopId, domain }) })).json();
+      toast(r.message); loadDomains(); loadShop();
+    }
+    async function connectDomain() {
+      const domain = document.getElementById('domConnect').value.trim();
+      const r = await (await fetch('/api/domains.php?action=connect', { method:'POST', headers: headers(), body: JSON.stringify({ shop_id: shopId, domain }) })).json();
+      toast(r.message); loadDomains();
+    }
+    async function verifyDomain() {
+      const domain = document.getElementById('domConnect').value.trim();
+      const r = await (await fetch('/api/domains.php?action=verify_dns', { method:'POST', headers: headers(), body: JSON.stringify({ shop_id: shopId, domain }) })).json();
+      toast(r.message); loadDomains();
+    }
+
+    async function savePaymentSettings() {
+      const payload = {
+        shop_id: shopId,
+        user_country: document.getElementById('payCountry').value,
+        feclespay_enabled: document.getElementById('payToggle').checked ? 1 : 0,
+        crypto_payout_coin: document.getElementById('payCoin').value,
+        crypto_payout_network: document.getElementById('payNet').value.trim(),
+        crypto_payout_address: document.getElementById('payAddr').value.trim(),
+      };
+      const r = await (await fetch('/api/update_shop_settings.php', { method:'POST', headers: headers(), body: JSON.stringify(payload) })).json();
+      toast(r.message); loadShop();
+    }
+    async function requestWithdrawal() {
+      const r = await (await fetch('/api/withdrawals.php?action=request', {
+        method:'POST', headers: headers(),
+        body: JSON.stringify({
+          shop_id: shopId,
+          amount: Number(document.getElementById('wdAmount').value),
+          payout_method: document.getElementById('wdMethod').value,
+          payout_details: document.getElementById('wdDetails').value.trim(),
+        })
+      })).json();
+      toast(r.message || 'Submitted'); loadShop();
+    }
+
+    init();
+  </script>
+</body>
+</html>

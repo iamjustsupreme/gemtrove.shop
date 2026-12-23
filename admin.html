@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Network Admin Control Center — Gemtrove</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root{--bg:#050507;--panel:#0e0e13;--panel2:#16161d;--border:rgba(255,255,255,.09);--text:#f4f4f5;--muted:#a1a1aa;--accent:#007AFF;--green:#10b981;--amber:#f59e0b;--red:#ef4444}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;min-height:100vh}
+    .login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:20px 20px}
+    .login-box{width:100%;max-width:400px;background:var(--panel);border:1px solid var(--border);border-radius:20px;padding:32px}
+    .app{display:flex;min-height:100vh}
+    aside{width:254px;background:#09090d;border-right:1px solid var(--border);padding:18px 12px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh;flex-shrink:0;overflow-y:auto}
+    .brand{display:flex;align-items:center;gap:10px;padding:6px 10px 18px}
+    .brand img{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+    .brand b{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+    .brand small{display:block;font-size:10px;color:var(--amber);letter-spacing:.14em;text-transform:uppercase}
+    .nav-group{font-size:10px;font-weight:700;letter-spacing:.16em;color:#52525b;text-transform:uppercase;padding:12px 12px 4px}
+    .nav-btn{width:100%;background:none;border:none;color:var(--muted);padding:9px 12px;border-radius:9px;text-align:left;font-size:13px;font-weight:500;cursor:pointer;display:flex;align-items:center;justify-content:space-between;margin-bottom:2px;font-family:inherit}
+    .nav-btn:hover{background:rgba(255,255,255,.04);color:#fff}
+    .nav-btn.active{background:rgba(0,122,255,.15);color:#fff;font-weight:600}
+    main{flex:1;padding:26px 32px;max-width:1400px;overflow-x:hidden}
+    header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px;flex-wrap:wrap}
+    header h1{font-size:24px;font-weight:600}
+    .grid-4{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-bottom:18px}
+    .kpi{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:16px}
+    .kpi span{font-size:10.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+    .kpi strong{display:block;font-size:23px;font-weight:600;margin-top:6px}
+    .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:18px;margin-bottom:16px}
+    .card h2{font-size:15.5px;font-weight:600;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    label{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin:10px 0 5px}
+    input,select,textarea{width:100%;background:#09090d;border:1px solid var(--border);border-radius:9px;padding:9px 12px;color:#fff;font-size:13px;font-family:inherit;outline:none}
+    textarea{min-height:110px;resize:vertical}
+    .btn{padding:8px 14px;border-radius:9px;border:1px solid var(--border);background:var(--panel2);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:6px}
+    .btn-primary{background:#fff;color:#000;border-color:#fff}
+    .btn-blue{background:var(--accent);color:#fff;border-color:var(--accent)}
+    .btn-green{background:var(--green);color:#000;border-color:var(--green)}
+    .btn-red{background:rgba(239,68,68,.15);color:#f87171;border-color:rgba(239,68,68,.3)}
+    .sm{padding:5px 10px;font-size:11.5px}
+    table{width:100%;border-collapse:collapse;font-size:12.5px}
+    th{text-align:left;padding:9px;color:var(--muted);font-size:10.5px;text-transform:uppercase;border-bottom:1px solid var(--border)}
+    td{padding:10px 9px;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:top}
+    .pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:600;background:rgba(255,255,255,.08)}
+    .pill.green{background:rgba(16,185,129,.15);color:#34d399}
+    .pill.amber{background:rgba(245,158,11,.15);color:#fbbf24}
+    .pill.red{background:rgba(239,68,68,.15);color:#f87171}
+    .pill.blue{background:rgba(0,122,255,.15);color:#60a5fa}
+    .row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:190px}
+    .hidden{display:none!important}
+    .toast{position:fixed;bottom:24px;right:24px;background:#fff;color:#000;padding:12px 18px;border-radius:12px;font-size:13px;font-weight:600;z-index:999}
+    @media(max-width:860px){.app{flex-direction:column}aside{width:100%;height:auto;position:relative}main{padding:16px}}
+  </style>
+</head>
+<body>
+  <!-- ADMIN LOGIN -->
+  <div id="loginView" class="login-wrap hidden">
+    <div class="login-box">
+      <div class="brand" style="padding:0 0 18px"><img src="https://socialgem.org/logo.jpg" /><div><b>Gemtrove Network</b><small>Admin Control Center</small></div></div>
+      <label>Admin Username / Email (optional)</label>
+      <input id="admUser" placeholder="admin" />
+      <label>Administrator Password</label>
+      <input id="admPass" type="password" placeholder="Enter password" />
+      <div id="admErr" style="color:#f87171;font-size:12.5px;margin-top:8px;min-height:18px"></div>
+      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:11px;margin-top:10px" onclick="adminLogin()">Enter Control Center →</button>
+    </div>
+  </div>
+
+  <!-- CONTROL CENTER -->
+  <div id="appView" class="app hidden">
+    <aside>
+      <div class="brand"><img src="https://socialgem.org/logo.jpg" /><div><b>Gemtrove</b><small>Network Admin</small></div></div>
+      <div class="nav-group">Command</div>
+      <button class="nav-btn active" onclick="tab('overview',this)">Overview</button>
+      <button class="nav-btn" onclick="tab('sellers',this)">Sellers &amp; Shops</button>
+      <button class="nav-btn" onclick="tab('freelancers',this)">Freelancers</button>
+      <div class="nav-group">Money &amp; Trust</div>
+      <button class="nav-btn" onclick="tab('orders',this)">Orders &amp; Payments</button>
+      <button class="nav-btn" onclick="tab('withdrawals',this)">Withdrawals</button>
+      <button class="nav-btn" onclick="tab('disputes',this)">Disputes &amp; Escrow</button>
+      <button class="nav-btn" onclick="tab('affiliates',this)">Affiliates (Net 30)</button>
+      <div class="nav-group">Infrastructure</div>
+      <button class="nav-btn" onclick="tab('gateways',this)">Gateways &amp; FeclesPay</button>
+      <button class="nav-btn" onclick="tab('domains',this)">Domains (Porkbun)</button>
+      <button class="nav-btn" onclick="tab('notes',this)">Notes Blog CMS</button>
+      <button class="nav-btn" onclick="tab('updates',this)">Updates &amp; Version <span id="updBadge" class="pill green hidden" style="font-size:9.5px">NEW</span></button>
+      <button class="nav-btn" onclick="tab('settings',this)">Platform Settings</button>
+      <div style="margin-top:auto;padding-top:14px;border-top:1px solid var(--border)">
+        <button class="btn" style="width:100%;justify-content:center" onclick="adminLogout()">Sign Out</button>
+      </div>
+    </aside>
+
+    <main>
+      <header>
+        <h1 id="viewTitle">Network Overview</h1>
+        <button class="btn" onclick="refreshCurrent()">↻ Refresh</button>
+      </header>
+
+      <!-- OVERVIEW -->
+      <section id="sec-overview">
+        <div class="grid-4" id="kpiGrid"></div>
+        <div class="card"><h2>30-Day Platform Volume</h2><canvas id="revChart" height="80"></canvas></div>
+        <div class="card"><h2>Recent Orders</h2><div style="overflow-x:auto"><table><thead><tr><th>Order</th><th>Shop</th><th>Customer</th><th>Amount</th><th>Gateway</th><th>Status</th><th>Date</th></tr></thead><tbody id="recentOrdersBody"></tbody></table></div></div>
+      </section>
+
+      <!-- SELLERS -->
+      <section id="sec-sellers" class="hidden">
+        <div class="card"><h2>All Storefront Sellers</h2><div style="overflow-x:auto"><table><thead><tr><th>Shop / @slug</th><th>Owner</th><th>Country</th><th>Products</th><th>Balance</th><th>Crypto</th><th>Status</th><th>Actions</th></tr></thead><tbody id="sellersBody"></tbody></table></div></div>
+      </section>
+
+      <!-- FREELANCERS -->
+      <section id="sec-freelancers" class="hidden">
+        <div class="card"><h2>All Freelancers (Portfolio Mode)</h2><div style="overflow-x:auto"><table><thead><tr><th>Portfolio / @slug</th><th>Owner</th><th>Country</th><th>Escrow</th><th>Balance</th><th>Crypto</th><th>Status</th><th>Actions</th></tr></thead><tbody id="freelancersBody"></tbody></table></div></div>
+      </section>
+
+      <!-- ORDERS -->
+      <section id="sec-orders" class="hidden">
+        <div class="card">
+          <h2>All Platform Orders
+            <select id="ordGwFilter" style="max-width:170px" onchange="loadOrders()">
+              <option value="">All Gateways</option><option value="paystack">Paystack</option><option value="stripe">Stripe</option><option value="feclespay">FeclesPay Crypto</option>
+            </select>
+          </h2>
+          <div style="overflow-x:auto"><table><thead><tr><th>ID</th><th>Shop</th><th>Buyer</th><th>Total</th><th>Paid</th><th>Gateway</th><th>Order Status</th><th>Update</th></tr></thead><tbody id="ordersBody"></tbody></table></div>
+        </div>
+      </section>
+
+      <!-- WITHDRAWALS -->
+      <section id="sec-withdrawals" class="hidden">
+        <div class="card"><h2>Merchant &amp; Freelancer Settlements</h2><div style="overflow-x:auto"><table><thead><tr><th>ID</th><th>Shop</th><th>Type</th><th>Amount</th><th>Method &amp; Details</th><th>Status</th><th>Action</th></tr></thead><tbody id="wdBody"></tbody></table></div></div>
+      </section>
+
+      <!-- DISPUTES -->
+      <section id="sec-disputes" class="hidden">
+        <div class="card"><h2>Unified Disputes Queue</h2><div style="overflow-x:auto"><table><thead><tr><th>ID</th><th>Source</th><th>Shop</th><th>Reason</th><th>Status</th><th>Resolve</th></tr></thead><tbody id="disputesBody"></tbody></table></div></div>
+      </section>
+
+      <!-- AFFILIATES -->
+      <section id="sec-affiliates" class="hidden">
+        <div class="card"><h2>Affiliate Payouts Queue (Min $50 · Net 30)</h2><div style="overflow-x:auto"><table><thead><tr><th>ID</th><th>Affiliate</th><th>Amount</th><th>Method &amp; Details</th><th>Net Due</th><th>Status</th><th>Settle</th></tr></thead><tbody id="affPoBody"></tbody></table></div></div>
+        <div class="card"><h2>Registered Affiliates</h2><div style="overflow-x:auto"><table><thead><tr><th>Code</th><th>Email</th><th>Rate</th><th>Clicks</th><th>Conv.</th><th>Earned</th><th>Paid</th><th>Status</th></tr></thead><tbody id="affBody"></tbody></table></div></div>
+      </section>
+
+      <!-- GATEWAYS & FECLESPAY -->
+      <section id="sec-gateways" class="hidden">
+        <div class="card">
+          <h2>FeclesPay Crypto Gateway (NG Sellers &amp; Freelancers Only)</h2>
+          <p style="font-size:12.5px;color:var(--muted);margin-bottom:10px">Webhook URL: <code>https://gemtrove.shop/api/payment_webhook.php?gateway=feclespay</code></p>
+          <div class="row">
+            <div><label>Mode</label><select id="fpMode"><option value="live">Live (wl_live_)</option><option value="test">Test (wl_test_)</option></select></div>
+            <div><label>Live API Key (wl_live_...)</label><input id="fpLive" placeholder="wl_live_..." /></div>
+            <div><label>Test API Key (wl_test_...)</label><input id="fpTest" placeholder="wl_test_..." /></div>
+          </div>
+          <div class="row">
+            <div><label>Withdrawal Key (wl_wk_...)</label><input id="fpWk" placeholder="wl_wk_..." /></div>
+            <div><label>NG Only Gate</label><select id="fpNgOnly"><option value="1">Enabled — Nigeria (NG) Only</option><option value="0">Allow All Countries</option></select></div>
+          </div>
+          <div style="margin-top:14px;display:flex;gap:10px">
+            <button class="btn btn-primary" onclick="saveFeclesPay()">Save FeclesPay Keys</button>
+            <button class="btn" onclick="checkFpBalance()">Check Live Balance</button>
+          </div>
+          <div id="fpBalOut" style="margin-top:10px;font-size:13px;color:#34d399"></div>
+        </div>
+
+        <div class="row">
+          <div class="card">
+            <h2>Paystack</h2>
+            <label>Public Key</label><input id="psPub" />
+            <label>Secret Key</label><input id="psSec" />
+            <button class="btn btn-blue" style="margin-top:12px" onclick="saveGw('paystack','psPub','psSec','')">Save Paystack</button>
+          </div>
+          <div class="card">
+            <h2>Stripe</h2>
+            <label>Publishable Key</label><input id="stPub" />
+            <label>Secret Key</label><input id="stSec" />
+            <label>Webhook Secret</label><input id="stWh" />
+            <button class="btn btn-blue" style="margin-top:12px" onclick="saveGw('stripe','stPub','stSec','stWh')">Save Stripe</button>
+          </div>
+        </div>
+
+        <div class="card"><h2>Recent FeclesPay Webhook Events</h2><div style="overflow-x:auto"><table><thead><tr><th>Event</th><th>Payment ID</th><th>Order</th><th>Test</th><th>Time</th></tr></thead><tbody id="fpEventsBody"></tbody></table></div></div>
+      </section>
+
+      <!-- DOMAINS (PORKBUN) -->
+      <section id="sec-domains" class="hidden">
+        <div class="card">
+          <h2>Porkbun Domain Reseller API v3</h2>
+          <div class="row">
+            <div><label>API Key</label><input id="pbKey" placeholder="pk1_..." /></div>
+            <div><label>Secret API Key</label><input id="pbSec" placeholder="sk1_..." /></div>
+            <div><label>Environment</label><select id="pbSandbox"><option value="1">Sandbox (Testing)</option><option value="0">Production (Live)</option></select></div>
+          </div>
+          <div class="row">
+            <div><label>Retail Markup (%)</label><input id="pbMarkup" type="number" value="20" /></div>
+            <div><label>Target A-Record IP</label><input id="pbIp" value="76.76.21.21" /></div>
+            <div><label>CNAME Target</label><input id="pbCname" value="cname.gemtrove.shop" /></div>
+          </div>
+          <button class="btn btn-primary" style="margin-top:14px" onclick="savePorkbun()">Save Porkbun Config</button>
+        </div>
+        <div class="card"><h2>All Domain Orders &amp; Connections</h2><div style="overflow-x:auto"><table><thead><tr><th>Domain</th><th>Shop</th><th>Action</th><th>Wholesale</th><th>Retail</th><th>Status</th></tr></thead><tbody id="domBody"></tbody></table></div></div>
+      </section>
+
+      <!-- NOTES CMS -->
+      <section id="sec-notes" class="hidden">
+        <div class="card">
+          <h2 id="noteFormTitle">Publish New Note</h2>
+          <input type="hidden" id="noteId" />
+          <div class="row">
+            <div><label>Title</label><input id="noteTitle" placeholder="Headline…" /></div>
+            <div><label>Category</label><input id="noteCat" value="Updates" /></div>
+            <div><label>Status</label><select id="noteStatus"><option value="published">Published</option><option value="draft">Draft</option></select></div>
+          </div>
+          <div class="row">
+            <div><label>Slug (optional)</label><input id="noteSlug" placeholder="auto-generated" /></div>
+            <div><label>Cover Image URL</label><input id="noteCover" placeholder="https://…" /></div>
+            <div><label>Author</label><input id="noteAuthor" value="SocialGem Editorial" /></div>
+          </div>
+          <label>Excerpt</label><input id="noteExcerpt" placeholder="Short summary shown on homepage & Notes archive" />
+          <label>Article Body (HTML supported)</label><textarea id="noteBody" style="min-height:180px" placeholder="<p>Write your update…</p>"></textarea>
+          <div style="margin-top:12px;display:flex;align-items:center;gap:14px">
+            <label style="display:flex;align-items:center;gap:6px;margin:0"><input type="checkbox" id="noteFeat" style="width:auto" /> Featured Note</label>
+            <button class="btn btn-primary" onclick="saveNote()">Save / Publish Note</button>
+            <button class="btn" onclick="clearNoteForm()">Reset</button>
+          </div>
+        </div>
+        <div class="card"><h2>All Notes</h2><div style="overflow-x:auto"><table><thead><tr><th>Title</th><th>Category</th><th>Status</th><th>Views</th><th>Date</th><th>Actions</th></tr></thead><tbody id="notesBody"></tbody></table></div></div>
+      </section>
+
+      <!-- UPDATES & VERSIONING -->
+      <section id="sec-updates" class="hidden">
+        <div class="grid-4">
+          <div class="kpi"><span>Installed Version</span><strong id="updLocalVer">v3.0.0</strong></div>
+          <div class="kpi"><span>Latest on GitHub</span><strong id="updRemoteVer">—</strong></div>
+          <div class="kpi"><span>Update Method</span><strong id="updMethod" style="font-size:18px">—</strong></div>
+          <div class="kpi"><span>Status</span><strong id="updState" style="font-size:17px">Checking…</strong></div>
+        </div>
+
+        <div class="card">
+          <h2>One-Click Platform Update
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn" onclick="loadUpdates()">↻ Check GitHub</button>
+              <button class="btn" onclick="runMigration()">Run DB Migration</button>
+              <button class="btn btn-green" id="updRunBtn" onclick="runUpdate()">↓ Pull &amp; Update Now</button>
+            </div>
+          </h2>
+          <p style="font-size:13px;color:var(--muted);line-height:1.6">
+            Creates an automatic backup in <code>update_backups/</code> before updating. Protected server files (<code>api/db.php</code>, <code>uploads/</code>, <code>.env</code>) are never overwritten.
+          </p>
+          <pre id="updLog" class="hidden" style="margin-top:12px;background:#09090d;border:1px solid var(--border);border-radius:10px;padding:12px;font-size:12px;color:#34d399;overflow-x:auto;white-space:pre-wrap"></pre>
+        </div>
+
+        <div class="row">
+          <div class="card">
+            <h2>GitHub Repository Config</h2>
+            <label>Repository (owner/repo)</label>
+            <input id="updRepo" placeholder="iamjustsupreme/gemtrove.shop" />
+            <label>Branch</label>
+            <input id="updBranch" value="main" />
+            <label>Personal Access Token (optional, for private repos)</label>
+            <input id="updToken" type="password" placeholder="ghp_... (leave blank to keep existing)" />
+            <button class="btn btn-primary" style="margin-top:12px" onclick="saveUpdaterConfig()">Save GitHub Config</button>
+          </div>
+          <div class="card">
+            <h2>Recent GitHub Commits</h2>
+            <div id="updCommits" style="font-size:12.5px;color:var(--muted)">Click "Check GitHub" to load commits.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Update History</h2>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr><th>Time</th><th>Method</th><th>From → To</th><th>Admin</th><th>Status</th></tr></thead>
+              <tbody id="updHistoryBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- PLATFORM SETTINGS -->
+      <section id="sec-settings" class="hidden">
+        <div class="card" style="max-width:680px">
+          <h2>Global Platform Rules</h2>
+          <div class="row">
+            <div><label>Platform Commission (%)</label><input id="setComm" type="number" /></div>
+            <div><label>Default Affiliate Rate (%)</label><input id="setAffRate" type="number" /></div>
+          </div>
+          <div class="row">
+            <div><label>Affiliate Min Payout (USD)</label><input id="setAffMin" type="number" /></div>
+            <div><label>Affiliate Net Terms (Days)</label><input id="setAffNet" type="number" /></div>
+          </div>
+          <label>Global Announcement Banner</label><input id="setBanner" placeholder="Optional banner shown platform-wide" />
+          <button class="btn btn-primary" style="margin-top:14px" onclick="saveGlobalSettings()">Save Settings</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    let adminToken = localStorage.getItem('gt_admin_token') || '';
+    let activeTab = 'overview', revChart = null;
+    const hdr = () => ({ 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + adminToken });
+
+    function toast(msg) {
+      const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg;
+      document.body.appendChild(el); setTimeout(() => el.remove(), 3200);
+    }
+    function showApp() {
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('appView').classList.remove('hidden');
+      loadOverview();
+    }
+    function showLogin() {
+      document.getElementById('appView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+    }
+    async function adminLogin() {
+      const r = await (await fetch('/api/auth.php?action=admin_login', {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body: JSON.stringify({ username: document.getElementById('admUser').value.trim(), password: document.getElementById('admPass').value })
+      })).json();
+      if (r.status === 'success' && r.data?.token) {
+        adminToken = r.data.token;
+        localStorage.setItem('gt_admin_token', adminToken);
+        showApp();
+      } else {
+        document.getElementById('admErr').textContent = r.message || 'Invalid credentials.';
+      }
+    }
+    function adminLogout() { localStorage.removeItem('gt_admin_token'); adminToken = ''; showLogin(); }
+
+    function tab(id, btn) {
+      activeTab = id;
+      document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
+      document.getElementById('sec-' + id).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.getElementById('viewTitle').textContent = btn ? btn.textContent : id;
+      refreshCurrent();
+    }
+    function refreshCurrent() {
+      if (activeTab === 'overview') loadOverview();
+      else if (activeTab === 'sellers') loadShops('storefront', 'sellersBody');
+      else if (activeTab === 'freelancers') loadShops('portfolio', 'freelancersBody');
+      else if (activeTab === 'orders') loadOrders();
+      else if (activeTab === 'withdrawals') loadWithdrawals();
+      else if (activeTab === 'disputes') loadDisputes();
+      else if (activeTab === 'affiliates') loadAffiliates();
+      else if (activeTab === 'gateways' || activeTab === 'settings') loadSettings();
+      else if (activeTab === 'domains') { loadSettings(); loadDomains(); }
+      else if (activeTab === 'notes') loadNotes();
+      else if (activeTab === 'updates') loadUpdates();
+    }
+
+    async function loadOverview() {
+      const r = await (await fetch('/api/admin_control.php?action=overview', { headers: hdr() })).json();
+      if (r.status !== 'success') { showLogin(); return; }
+      const k = r.data.kpis;
+      const cards = [
+        ['Total GMV', '$' + Number(k.gmv).toFixed(2)],
+        ['Orders (Paid)', `${k.total_orders} (${k.paid_orders})`],
+        ['Sellers', k.total_sellers],
+        ['Freelancers', k.total_freelancers],
+        ['NG / Crypto Shops', `${k.ng_shops} / ${k.crypto_enabled}`],
+        ['Escrow Held', '$' + Number(k.escrow_held).toFixed(2)],
+        ['Pending Withdrawals', `$${Number(k.pending_withdrawals).toFixed(2)} (${k.pending_wd_count})`],
+        ['Affiliates / Open Disputes', `${k.total_affiliates} / ${k.open_disputes}`],
+      ];
+      document.getElementById('kpiGrid').innerHTML = cards.map(([l,v]) => `<div class="kpi"><span>${l}</span><strong>${v}</strong></div>`).join('');
+      document.getElementById('recentOrdersBody').innerHTML = (r.data.recent_orders || []).map(o => `
+        <tr><td>#${o.order_id}</td><td>${o.shop_name||'—'}</td><td>${o.customer_name||''}<br><small style="color:var(--muted)">${o.customer_email||''}</small></td>
+        <td>$${Number(o.total_amount).toFixed(2)} ${o.underpaid?'<span class="pill red">UNDERPAID</span>':''}</td>
+        <td>${o.payment_gateway||'—'}</td><td><span class="pill ${o.payment_status==='paid'?'green':'amber'}">${o.payment_status}</span></td><td>${(o.created_at||'').slice(0,10)}</td></tr>
+      `).join('');
+      const rc = r.data.revenue_chart || [];
+      const ctx = document.getElementById('revChart');
+      if (revChart) revChart.destroy();
+      revChart = new Chart(ctx, {
+        type:'bar',
+        data:{ labels: rc.map(x=>x.d), datasets:[{ label:'Revenue', data: rc.map(x=>x.revenue), backgroundColor:'rgba(0,122,255,.55)', borderRadius:6 }] },
+        options:{ plugins:{legend:{display:false}}, scales:{ x:{ticks:{color:'#71717a'}}, y:{ticks:{color:'#71717a'},beginAtZero:true} } }
+      });
+    }
+
+    async function loadShops(mode, bodyId) {
+      const r = await (await fetch('/api/admin_control.php?action=shops&mode=' + mode, { headers: hdr() })).json();
+      document.getElementById(bodyId).innerHTML = (r.data?.shops || []).map(s => `
+        <tr>
+          <td><b>${s.name}</b><br><a href="/@${s.slug}" target="_blank" style="color:#60a5fa;font-size:11.5px">/@${s.slug}</a></td>
+          <td>${s.owner_email||'—'}</td>
+          <td>${s.user_country||'—'}</td>
+          <td>${mode==='portfolio' ? '$'+Number(s.escrow_balance||0).toFixed(2) : s.product_count}</td>
+          <td>$${Number(s.available_balance||0).toFixed(2)}</td>
+          <td>${Number(s.feclespay_enabled)?'<span class="pill green">ON</span>':'<span class="pill">OFF</span>'}</td>
+          <td>${Number(s.is_active)?'<span class="pill green">Active</span>':'<span class="pill red">Suspended</span>'}</td>
+          <td>
+            <button class="btn sm" onclick="toggleShop(${s.shop_id},'is_active',${Number(s.is_active)?0:1},'${mode}','${bodyId}')">${Number(s.is_active)?'Suspend':'Activate'}</button>
+            <button class="btn sm" onclick="toggleShop(${s.shop_id},'is_verified',${Number(s.is_verified)?0:1},'${mode}','${bodyId}')">${Number(s.is_verified)?'Unverify':'Verify'}</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+    async function toggleShop(id, field, val, mode, bodyId) {
+      await fetch('/api/admin_control.php?action=update_shop', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: id, [field]: val }) });
+      toast('Shop updated'); loadShops(mode, bodyId);
+    }
+
+    async function loadOrders() {
+      const gw = document.getElementById('ordGwFilter').value;
+      const r = await (await fetch('/api/admin_control.php?action=orders&gateway=' + gw, { headers: hdr() })).json();
+      document.getElementById('ordersBody').innerHTML = (r.data?.orders || []).map(o => `
+        <tr><td>#${o.order_id}</td><td>${o.shop_name||'—'}</td><td>${o.customer_email||''}</td><td>$${Number(o.total_amount).toFixed(2)}</td>
+        <td><span class="pill ${o.payment_status==='paid'?'green':'amber'}">${o.payment_status}</span> ${o.underpaid?'<span class="pill red">Short</span>':''}</td>
+        <td>${o.payment_gateway||'—'}</td><td>${o.order_status}</td>
+        <td><button class="btn sm btn-green" onclick="markOrder(${o.order_id},'completed','paid')">Mark Paid/Done</button></td></tr>
+      `).join('');
+    }
+    async function markOrder(id, os, ps) {
+      await fetch('/api/admin_control.php?action=update_order', { method:'POST', headers: hdr(), body: JSON.stringify({ order_id: id, order_status: os, payment_status: ps }) });
+      toast('Order updated'); loadOrders();
+    }
+
+    async function loadWithdrawals() {
+      const r = await (await fetch('/api/admin_control.php?action=withdrawals', { headers: hdr() })).json();
+      document.getElementById('wdBody').innerHTML = (r.data?.withdrawals || []).map(w => `
+        <tr><td>#${w.withdrawal_id}</td><td>${w.shop_name||'—'}</td><td>${w.shop_mode||''}</td><td><b>$${Number(w.amount).toFixed(2)}</b></td>
+        <td>${w.payout_method}<br><small style="color:var(--muted)">${w.payout_details}</small></td>
+        <td><span class="pill ${w.status==='approved'?'green':(w.status==='rejected'?'red':'amber')}">${w.status}</span></td>
+        <td>${w.status==='pending'?`<button class="btn sm btn-green" onclick="procWd(${w.withdrawal_id},'approve')">Approve</button> <button class="btn sm btn-red" onclick="procWd(${w.withdrawal_id},'reject')">Reject</button>`:'—'}</td></tr>
+      `).join('');
+    }
+    async function procWd(id, dec) {
+      const r = await (await fetch('/api/admin_control.php?action=process_withdrawal', { method:'POST', headers: hdr(), body: JSON.stringify({ withdrawal_id: id, decision: dec }) })).json();
+      toast(r.message); loadWithdrawals();
+    }
+
+    async function loadDisputes() {
+      const r = await (await fetch('/api/admin_control.php?action=disputes', { headers: hdr() })).json();
+      document.getElementById('disputesBody').innerHTML = (r.data?.disputes || []).map(d => `
+        <tr><td>#${d.dispute_id}</td><td>${d.source}</td><td>${d.shop_name||'—'}</td><td>${d.reason}</td>
+        <td><span class="pill ${d.status==='open'?'amber':'green'}">${d.status}</span></td>
+        <td>${d.status==='open'?`<button class="btn sm btn-green" onclick="resDisp(${d.dispute_id},'${d.source}','resolved_seller')">Seller Wins</button> <button class="btn sm btn-blue" onclick="resDisp(${d.dispute_id},'${d.source}','resolved_buyer')">Buyer Refund</button>`:'—'}</td></tr>
+      `).join('');
+    }
+    async function resDisp(id, src, status) {
+      await fetch('/api/admin_control.php?action=resolve_dispute', { method:'POST', headers: hdr(), body: JSON.stringify({ dispute_id: id, source: src, status }) });
+      toast('Dispute resolved'); loadDisputes();
+    }
+
+    async function loadAffiliates() {
+      const r = await (await fetch('/api/admin_control.php?action=affiliates', { headers: hdr() })).json();
+      document.getElementById('affPoBody').innerHTML = (r.data?.payouts || []).map(p => `
+        <tr><td>#${p.payout_id}</td><td>${p.affiliate_code}<br><small style="color:var(--muted)">${p.affiliate_email}</small></td>
+        <td><b>$${Number(p.amount).toFixed(2)}</b></td><td>${p.payout_method}<br><small style="color:var(--muted)">${p.payout_details}</small></td>
+        <td>${p.net_due_date}</td><td><span class="pill ${p.status==='paid'?'green':(p.status==='rejected'?'red':'amber')}">${p.status}</span></td>
+        <td>${p.status!=='paid'&&p.status!=='rejected'?`<button class="btn sm btn-green" onclick="settleAff(${p.payout_id},'paid')">Mark Paid</button> <button class="btn sm btn-red" onclick="settleAff(${p.payout_id},'reject')">Reject</button>`:'—'}</td></tr>
+      `).join('') || '<tr><td colspan="7" style="color:var(--muted)">No payout requests yet.</td></tr>';
+
+      document.getElementById('affBody').innerHTML = (r.data?.affiliates || []).map(a => `
+        <tr><td><b>${a.affiliate_code}</b></td><td>${a.email}</td><td>${a.commission_rate}%</td><td>${a.total_clicks||0}</td>
+        <td>${a.total_conversions||0}</td><td>$${Number(a.total_earned||0).toFixed(2)}</td><td>$${Number(a.total_paid||0).toFixed(2)}</td><td><span class="pill green">${a.status||'active'}</span></td></tr>
+      `).join('');
+    }
+    async function settleAff(id, dec) {
+      const ref = dec === 'paid' ? (prompt('Payment reference / tx hash (optional):') || '') : '';
+      const r = await (await fetch('/api/admin_control.php?action=settle_affiliate_payout', { method:'POST', headers: hdr(), body: JSON.stringify({ payout_id: id, decision: dec, payment_ref: ref }) })).json();
+      toast(r.message); loadAffiliates();
+    }
+
+    async function loadSettings() {
+      const r = await (await fetch('/api/admin_control.php?action=get_settings', { headers: hdr() })).json();
+      const s = r.data?.settings || {};
+      document.getElementById('fpMode').value = s.feclespay_mode || 'live';
+      document.getElementById('fpLive').value = s.feclespay_api_key || '';
+      document.getElementById('fpTest').value = s.feclespay_test_key || '';
+      document.getElementById('fpWk').value = s.feclespay_withdrawal_key || '';
+      document.getElementById('fpNgOnly').value = s.feclespay_ng_only || '1';
+      document.getElementById('pbKey').value = s.porkbun_api_key || '';
+      document.getElementById('pbSec').value = s.porkbun_secret_key || '';
+      document.getElementById('pbSandbox').value = s.porkbun_sandbox || '1';
+      document.getElementById('pbMarkup').value = s.domain_markup_pct || '20';
+      document.getElementById('pbIp').value = s.domain_target_ip || '76.76.21.21';
+      document.getElementById('pbCname').value = s.domain_cname_target || 'cname.gemtrove.shop';
+      document.getElementById('setComm').value = s.platform_commission_pct || '5';
+      document.getElementById('setAffRate').value = s.affiliate_default_commission || '10';
+      document.getElementById('setAffMin').value = s.affiliate_min_payout_usd || '50';
+      document.getElementById('setAffNet').value = s.affiliate_net_days || '30';
+      document.getElementById('setBanner').value = s.announcement_banner || '';
+
+      (r.data?.gateways || []).forEach(g => {
+        if (g.gateway_name === 'paystack') { document.getElementById('psPub').value = g.public_key||''; document.getElementById('psSec').value = g.secret_key||''; }
+        if (g.gateway_name === 'stripe') { document.getElementById('stPub').value = g.public_key||''; document.getElementById('stSec').value = g.secret_key||''; document.getElementById('stWh').value = g.webhook_secret||''; }
+      });
+
+      document.getElementById('fpEventsBody').innerHTML = (r.data?.feclespay_events || []).map(e => `
+        <tr><td>${e.event_type}</td><td>${e.feclespay_id}</td><td>#${e.order_id}</td><td>${e.is_test?'TEST':'LIVE'}</td><td>${e.created_at}</td></tr>
+      `).join('') || '<tr><td colspan="5" style="color:var(--muted)">No FeclesPay webhooks received yet.</td></tr>';
+    }
+    async function saveFeclesPay() {
+      const r = await (await fetch('/api/admin_control.php?action=save_settings', { method:'POST', headers: hdr(), body: JSON.stringify({
+        feclespay_mode: document.getElementById('fpMode').value,
+        feclespay_api_key: document.getElementById('fpLive').value.trim(),
+        feclespay_test_key: document.getElementById('fpTest').value.trim(),
+        feclespay_withdrawal_key: document.getElementById('fpWk').value.trim(),
+        feclespay_ng_only: document.getElementById('fpNgOnly').value,
+      }) })).json();
+      toast(r.message);
+    }
+    async function checkFpBalance() {
+      const r = await (await fetch('/api/feclespay.php?action=balance', { headers: hdr() })).json();
+      document.getElementById('fpBalOut').textContent = r.status === 'success' ? JSON.stringify(r.data) : ('Error: ' + r.message);
+    }
+    async function saveGw(name, pubId, secId, whId) {
+      const r = await (await fetch('/api/admin_control.php?action=save_gateway', { method:'POST', headers: hdr(), body: JSON.stringify({
+        gateway_name: name, public_key: document.getElementById(pubId).value.trim(), secret_key: document.getElementById(secId).value.trim(),
+        webhook_secret: whId ? document.getElementById(whId).value.trim() : '', is_active: 1
+      }) })).json();
+      toast(r.message);
+    }
+    async function savePorkbun() {
+      const r = await (await fetch('/api/admin_control.php?action=save_settings', { method:'POST', headers: hdr(), body: JSON.stringify({
+        porkbun_api_key: document.getElementById('pbKey').value.trim(),
+        porkbun_secret_key: document.getElementById('pbSec').value.trim(),
+        porkbun_sandbox: document.getElementById('pbSandbox').value,
+        domain_markup_pct: document.getElementById('pbMarkup').value,
+        domain_target_ip: document.getElementById('pbIp').value.trim(),
+        domain_cname_target: document.getElementById('pbCname').value.trim(),
+      }) })).json();
+      toast(r.message);
+    }
+    async function saveGlobalSettings() {
+      const r = await (await fetch('/api/admin_control.php?action=save_settings', { method:'POST', headers: hdr(), body: JSON.stringify({
+        platform_commission_pct: document.getElementById('setComm').value,
+        affiliate_default_commission: document.getElementById('setAffRate').value,
+        affiliate_min_payout_usd: document.getElementById('setAffMin').value,
+        affiliate_net_days: document.getElementById('setAffNet').value,
+        announcement_banner: document.getElementById('setBanner').value.trim(),
+      }) })).json();
+      toast(r.message);
+    }
+    async function loadDomains() {
+      const r = await (await fetch('/api/domains.php?action=admin_list', { headers: hdr() })).json();
+      document.getElementById('domBody').innerHTML = (r.data?.domains || []).map(d => `
+        <tr><td><b>${d.domain_name}</b></td><td>${d.shop_name||'—'}</td><td>${d.action_type}</td><td>$${Number(d.wholesale_price).toFixed(2)}</td><td>$${Number(d.retail_price).toFixed(2)}</td><td><span class="pill blue">${d.registration_status}</span></td></tr>
+      `).join('') || '<tr><td colspan="6" style="color:var(--muted)">No domain orders yet.</td></tr>';
+    }
+
+    async function loadNotes() {
+      const r = await (await fetch('/api/notes.php?action=admin_list', { headers: hdr() })).json();
+      const posts = r.data?.posts || [];
+      window.__notes = posts;
+      document.getElementById('notesBody').innerHTML = posts.map(p => `
+        <tr><td><b>${p.title}</b><br><a href="/notes.html?slug=${p.slug}" target="_blank" style="color:#60a5fa;font-size:11.5px">/notes/${p.slug}</a></td>
+        <td>${p.category}</td><td><span class="pill ${p.status==='published'?'green':'amber'}">${p.status}</span></td><td>${p.view_count}</td><td>${(p.published_at||p.created_at||'').slice(0,10)}</td>
+        <td><button class="btn sm" onclick="editNote(${p.post_id})">Edit</button> <button class="btn sm btn-red" onclick="delNote(${p.post_id})">Delete</button></td></tr>
+      `).join('');
+    }
+    function editNote(id) {
+      const p = (window.__notes||[]).find(x => Number(x.post_id) === Number(id));
+      if (!p) return;
+      document.getElementById('noteFormTitle').textContent = 'Edit Note #' + id;
+      document.getElementById('noteId').value = id;
+      document.getElementById('noteTitle').value = p.title;
+      document.getElementById('noteCat').value = p.category;
+      document.getElementById('noteStatus').value = p.status;
+      document.getElementById('noteSlug').value = p.slug;
+      document.getElementById('noteCover').value = p.cover_image || '';
+      document.getElementById('noteAuthor').value = p.author_name || '';
+      document.getElementById('noteExcerpt').value = p.excerpt || '';
+      document.getElementById('noteBody').value = p.body_html || '';
+      document.getElementById('noteFeat').checked = Number(p.is_featured) === 1;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function clearNoteForm() {
+      document.getElementById('noteFormTitle').textContent = 'Publish New Note';
+      document.getElementById('noteId').value = '';
+      document.getElementById('noteTitle').value = '';
+      document.getElementById('noteSlug').value = '';
+      document.getElementById('noteCover').value = '';
+      document.getElementById('noteExcerpt').value = '';
+      document.getElementById('noteBody').value = '';
+      document.getElementById('noteFeat').checked = false;
+    }
+    async function saveNote() {
+      const id = document.getElementById('noteId').value;
+      const payload = {
+        post_id: id ? Number(id) : undefined,
+        title: document.getElementById('noteTitle').value.trim(),
+        category: document.getElementById('noteCat').value.trim(),
+        status: document.getElementById('noteStatus').value,
+        slug: document.getElementById('noteSlug').value.trim(),
+        cover_image: document.getElementById('noteCover').value.trim(),
+        author_name: document.getElementById('noteAuthor').value.trim(),
+        excerpt: document.getElementById('noteExcerpt').value.trim(),
+        body_html: document.getElementById('noteBody').value,
+        is_featured: document.getElementById('noteFeat').checked ? 1 : 0,
+      };
+      const r = await (await fetch('/api/notes.php?action=' + (id ? 'update' : 'create'), { method:'POST', headers: hdr(), body: JSON.stringify(payload) })).json();
+      toast(r.message); clearNoteForm(); loadNotes();
+    }
+    async function delNote(id) {
+      if (!confirm('Delete this note permanently?')) return;
+      await fetch('/api/notes.php?action=delete', { method:'POST', headers: hdr(), body: JSON.stringify({ post_id: id }) });
+      toast('Deleted'); loadNotes();
+    }
+
+    // ─── GITHUB AUTO-UPDATER & VERSIONING ─────────────────────────────────────
+    async function loadUpdates() {
+      const r = await (await fetch('/api/updater.php?action=status', { headers: hdr() })).json();
+      if (r.status !== 'success') { toast(r.message || 'Could not check updates'); return; }
+      const d = r.data;
+      document.getElementById('updLocalVer').textContent = 'v' + (d.local?.version || '3.0.0') + (d.environment?.local_commit ? ' (' + d.environment.local_commit + ')' : '');
+      document.getElementById('updRemoteVer').textContent = d.remote?.reachable ? ('v' + (d.remote.version || d.local?.version || '?') + ' (' + (d.remote.latest_commit || '') + ')') : 'Offline / Private';
+      document.getElementById('updMethod').textContent = (d.environment?.preferred_method || 'none').toUpperCase();
+      document.getElementById('updState').innerHTML = d.update_available
+        ? '<span style="color:#34d399">Update Available</span>'
+        : (d.remote?.reachable ? '<span style="color:#60a5fa">Up to Date</span>' : '<span style="color:#fbbf24">' + (d.remote?.error || 'Unreachable') + '</span>');
+      document.getElementById('updBadge').classList.toggle('hidden', !d.update_available);
+      document.getElementById('updRepo').value = d.config?.repo || '';
+      document.getElementById('updBranch').value = d.config?.branch || 'main';
+      document.getElementById('updToken').value = '';
+      document.getElementById('updToken').placeholder = d.config?.has_token ? 'Token saved (enter new to replace)' : 'ghp_... (optional for private repos)';
+
+      const commits = d.recent_commits || [];
+      document.getElementById('updCommits').innerHTML = commits.length ? commits.map(c => `
+        <div style="padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06)">
+          <a href="${c.url}" target="_blank" style="color:#60a5fa;font-weight:600;text-decoration:none">${c.sha}</a>
+          <span style="color:#fff"> ${c.message}</span>
+          <div style="font-size:11px;color:var(--muted)">${c.author} · ${(c.date||'').slice(0,10)}</div>
+        </div>
+      `).join('') : '<p style="color:var(--muted)">' + (d.remote?.error || 'No commits found yet.') + '</p>';
+
+      const h = await (await fetch('/api/updater.php?action=history', { headers: hdr() })).json();
+      const hist = h.data?.history || [];
+      document.getElementById('updHistoryBody').innerHTML = hist.length ? hist.map(x => `
+        <tr><td>${(x.timestamp||'').replace('T',' ').slice(0,19)}</td><td>${x.method}</td>
+        <td>v${x.from_version||'?'} → v${x.to_version||'?'}</td><td>${x.admin||'—'}</td>
+        <td><span class="pill ${x.status==='success'?'green':'red'}">${x.status}</span></td></tr>
+      `).join('') : '<tr><td colspan="5" style="color:var(--muted)">No updates performed yet.</td></tr>';
+    }
+    async function saveUpdaterConfig() {
+      const tok = document.getElementById('updToken').value.trim();
+      const r = await (await fetch('/api/updater.php?action=save_config', {
+        method:'POST', headers: hdr(),
+        body: JSON.stringify({
+          repo: document.getElementById('updRepo').value.trim(),
+          branch: document.getElementById('updBranch').value.trim() || 'main',
+          token: tok || 'KEEP',
+        })
+      })).json();
+      toast(r.message); loadUpdates();
+    }
+    async function runUpdate() {
+      if (!confirm('Pull latest update from GitHub? A backup snapshot will be created first.')) return;
+      const btn = document.getElementById('updRunBtn');
+      const logEl = document.getElementById('updLog');
+      btn.disabled = true; btn.textContent = 'Updating…';
+      logEl.classList.remove('hidden'); logEl.textContent = 'Creating backup & pulling from GitHub…\n';
+      try {
+        const r = await (await fetch('/api/updater.php?action=update', { method:'POST', headers: hdr() })).json();
+        logEl.textContent += (r.data?.log || r.message || '');
+        toast(r.message || 'Done');
+        loadUpdates();
+      } catch (e) {
+        logEl.textContent += 'Error: ' + e.message;
+      } finally {
+        btn.disabled = false; btn.textContent = '↓ Pull & Update Now';
+      }
+    }
+    async function runMigration() {
+      if (!confirm('Execute migration_v3_complete.sql (safe/idempotent)?')) return;
+      const r = await (await fetch('/api/updater.php?action=run_migration', { method:'POST', headers: hdr() })).json();
+      toast(r.message);
+    }
+
+    if (adminToken) showApp(); else showLogin();
+  </script>
+</body>
+</html>

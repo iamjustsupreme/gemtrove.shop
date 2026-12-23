@@ -1,0 +1,23 @@
+RewriteEngine On
+RewriteBase /
+
+# Serve existing files and directories directly
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# Route gemtrove.shop/@shopname (storefront or freelancer portfolio)
+RewriteRule ^@([a-zA-Z0-9_-]+)/?$ api/router.php?slug=$1 [L,QSA]
+
+# Clean URL for Notes blog articles: /notes/my-slug
+RewriteRule ^notes/([a-zA-Z0-9_-]+)/?$ notes.html?slug=$1 [L,QSA]
+RewriteRule ^notes/?$ notes.html [L,QSA]
+
+# Clean URL for Affiliates
+RewriteRule ^affiliates/?$ affiliates.html [L,QSA]
+
+# Custom Domain Routing (any host that isn't gemtrove.shop or localhost)
+RewriteCond %{HTTP_HOST} !^(www\.)?gemtrove\.shop$ [NC]
+RewriteCond %{HTTP_HOST} !^localhost [NC]
+RewriteCond %{HTTP_HOST} !^127\.0\.0\.1 [NC]
+RewriteRule ^(.*)$ api/router.php?domain=%{HTTP_HOST}&path=$1 [L,QSA]

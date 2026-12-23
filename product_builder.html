@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Builder — Gemtrove</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root {
+      --bg: #F3F4F6; --bg-card: #FFFFFF;
+      --border: #E5E7EB;
+      --ink: #111827; --ink-2: #374151; --ink-3: #6B7280;
+      --accent: #6366F1; --accent-hover: #4F46E5;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow: 0 4px 6px -1px rgba(0,0,0,0.05), 0 2px 4px -1px rgba(0,0,0,0.03);
+      --radius: 12px;
+      --font-head: 'Plus Jakarta Sans', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+    body { font-family:var(--font-body); background:var(--bg); color:var(--ink); padding:40px; min-height:100vh; -webkit-font-smoothing:antialiased; }
+    
+    .header { display:flex; justify-content:space-between; align-items:center; margin-bottom:32px; max-width:1100px; margin:0 auto 32px; }
+    .title { font-family:var(--font-head); font-size:24px; font-weight:800; letter-spacing:-0.02em; }
+    
+    .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 20px; border-radius:8px; font-size:14px; font-weight:600; font-family:var(--font-head); border:none; cursor:pointer; transition:all 0.2s; text-decoration:none; }
+    .btn-primary { background:linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%); color:white; box-shadow:0 4px 12px rgba(99,102,241,0.3); }
+    .btn-primary:hover { transform:translateY(-1px); box-shadow:0 6px 16px rgba(99,102,241,0.4); }
+    .btn-outline { background:white; border:1px solid var(--border); color:var(--ink-2); box-shadow:var(--shadow-sm); }
+    .btn-outline:hover { color:var(--ink); box-shadow:var(--shadow); border-color:var(--ink-3); }
+    .btn-sm { padding:6px 12px; font-size:12px; border-radius:6px; }
+    
+    .container { max-width:1100px; margin:0 auto; display:grid; grid-template-columns:2fr 1fr; gap:24px; }
+    @media (max-width:900px) { .container { grid-template-columns:1fr; } }
+    
+    .card { background:var(--bg-card); border:1px solid var(--border); border-radius:16px; padding:32px; box-shadow:var(--shadow-sm); margin-bottom:24px; transition:box-shadow 0.3s; }
+    .card:hover { box-shadow:var(--shadow); }
+    .card-title { font-family:var(--font-head); font-size:16px; font-weight:700; margin-bottom:20px; padding-bottom:12px; border-bottom:1px solid var(--border); color:var(--ink); }
+    
+    .form-group { margin-bottom:24px; }
+    .form-label { display:block; font-size:13px; font-weight:600; color:var(--ink-2); margin-bottom:8px; }
+    .form-input, .form-select, .form-textarea { width:100%; padding:12px 16px; background:#F9FAFB; border:1px solid var(--border); border-radius:8px; font-family:var(--font-body); font-size:14px; color:var(--ink); outline:none; box-shadow:inset 0 1px 2px rgba(0,0,0,0.02); transition:all 0.2s; }
+    .form-input:focus, .form-select:focus, .form-textarea:focus { border-color:var(--accent); background:white; box-shadow:0 0 0 3px rgba(99,102,241,0.1); }
+    .form-textarea { min-height:120px; resize:vertical; }
+    .form-row { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    
+    /* Media Grid */
+    .media-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(110px, 1fr)); gap:16px; margin-top:16px; }
+    .media-box { width:100%; aspect-ratio:1; border:2px dashed var(--border); border-radius:12px; display:flex; align-items:center; justify-content:center; background:#F9FAFB; font-size:24px; color:var(--ink-3); cursor:pointer; position:relative; overflow:hidden; transition:border 0.2s, background 0.2s; }
+    .media-box:hover { border-color:var(--accent); background:rgba(99,102,241,0.05); color:var(--accent); }
+    .media-box img { width:100%; height:100%; object-fit:cover; }
+    .media-del { position:absolute; top:6px; right:6px; background:rgba(17,24,39,0.7); color:white; border-radius:50%; width:24px; height:24px; display:flex; align-items:center; justify-content:center; font-size:14px; cursor:pointer; backdrop-filter:blur(4px); transition:background 0.2s; }
+    .media-del:hover { background:var(--red); }
+    
+    /* Variants */
+    .variant-group { background:#F9FAFB; border:1px solid var(--border); padding:20px; border-radius:12px; margin-bottom:16px; }
+    .variant-row { display:flex; gap:12px; margin-bottom:12px; align-items:center; }
+    
+    #alert { padding:16px; border-radius:8px; margin-bottom:24px; display:none; font-weight:600; font-size:14px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div style="display:flex;align-items:center;gap:16px;">
+    <button class="btn btn-outline" onclick="window.location.href='/dashboard.html'">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+      Back
+    </button>
+    <div class="title">Product Builder</div>
+  </div>
+  <button class="btn btn-primary" id="save-btn" onclick="saveProduct()">Publish Product</button>
+</div>
+
+<div id="alert"></div>
+
+<div class="container">
+  <div class="main-col">
+    <div class="card">
+      <div class="card-title">Basic Information</div>
+      <div class="form-group"><label class="form-label">Product Title</label><input type="text" id="title" class="form-input" placeholder="e.g. Signature UX Template"/></div>
+      <div class="form-group"><label class="form-label">Description</label><textarea id="desc" class="form-textarea" placeholder="Describe the product details..."></textarea></div>
+    </div>
+    
+    <div class="card">
+      <div class="card-title">Media (Up to 15 Photos/Videos)</div>
+      <div style="font-size:13px;color:var(--ink-3);margin-bottom:16px;">The first image will be used as the primary thumbnail.</div>
+      <div class="media-grid" id="media-grid">
+        <label class="media-box" id="add-media-btn">+<input type="file" id="media-input" multiple accept="image/*,video/*" style="display:none;" onchange="handleMediaSelect(this)"/></label>
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="card-title">Pricing & Variants</div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Base Price</label><input type="number" id="price" class="form-input" step="0.01" placeholder="0.00"/></div>
+        <div class="form-group"><label class="form-label">Compare at Price (Optional)</label><input type="number" id="compare" class="form-input" step="0.01" placeholder="0.00"/></div>
+      </div>
+      
+      <div style="margin-top:16px;">
+        <label class="form-label">Variants (e.g., Size, Material, License Tier)</label>
+        <div id="variants-list"></div>
+        <button class="btn btn-outline btn-sm" onclick="addVariantGroup()">+ Add Variant Option</button>
+      </div>
+    </div>
+  </div>
+  
+  <div class="side-col">
+    <div class="card">
+      <div class="card-title">Organization</div>
+      <div class="form-group">
+        <label class="form-label">Category</label>
+        <select id="category" class="form-select"><option value="">No Category</option></select>
+      </div>
+      <div class="form-group"><label class="form-label">Tags</label><input type="text" id="tags" class="form-input" placeholder="e.g. template, design, figma"/></div>
+    </div>
+    
+    <div class="card">
+      <div class="card-title">Inventory & Digital Delivery</div>
+      <div class="form-group"><label class="form-label">Stock Quantity</label><input type="number" id="stock" class="form-input" placeholder="Leave empty for unlimited"/></div>
+      <div class="form-group">
+        <label class="form-label">Is this a digital product?</label>
+        <select id="is_digital" class="form-select" onchange="document.getElementById('digital_upload_div').style.display = this.value==='1'?'block':'none'">
+          <option value="0">No (Physical or Service)</option>
+          <option value="1">Yes (Digital Download)</option>
+        </select>
+      </div>
+      <div class="form-group" id="digital_upload_div" style="display:none;">
+        <label class="form-label" style="color:var(--accent);">Upload Digital File</label>
+        <input type="file" id="digital_file" class="form-input" />
+      </div>
+    </div>
+    
+    <div class="card">
+      <div class="card-title">Service Add-ons & Extras</div>
+      <div style="font-size:13px;color:var(--ink-3);margin-bottom:16px;">Offer additional services for an extra fee.</div>
+      <div id="extras-list"></div>
+      <button class="btn btn-outline btn-sm" onclick="addExtra()">+ Add Service Extra</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Gig Requirements Intake</div>
+      <div style="font-size:13px;color:var(--ink-3);margin-bottom:16px;">Questions buyers must answer before the order starts.</div>
+      <div id="requirements-list"></div>
+      <button class="btn btn-outline btn-sm" onclick="addRequirement()">+ Add Requirement</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const params = new URLSearchParams(location.search);
+let token = localStorage.getItem('gemtrove_token');
+let shopId = params.get('shop_id');
+if(!token || !shopId) window.location.href='/login.html';
+
+let mediaFiles = [];
+let variantGroups = [];
+let serviceExtras = [];
+let serviceRequirements = [];
+
+window.onload = async () => {
+  const res = await fetch('/api/manage_categories.php?action=list&shop_id='+shopId, {headers:{'Authorization':'Bearer '+token}});
+  const data = await res.json();
+  if(data.status==='success' && data.data) {
+    const sel = document.getElementById('category');
+    data.data.forEach(c => {
+      const opt = document.createElement('option');
+      opt.value = c.category_id; opt.textContent = c.name;
+      sel.appendChild(opt);
+    });
+  }
+};
+
+function handleMediaSelect(input) {
+  if(!input.files) return;
+  for(let i=0; i<input.files.length; i++){
+    if(mediaFiles.length >= 15) { alert('Maximum 15 media files allowed'); break; }
+    mediaFiles.push(input.files[i]);
+  }
+  renderMedia();
+}
+
+function renderMedia() {
+  const grid = document.getElementById('media-grid');
+  grid.innerHTML = '';
+  mediaFiles.forEach((file, index) => {
+    const box = document.createElement('div'); box.className = 'media-box'; box.style.border = 'none';
+    if(file.type.startsWith('image/')) {
+      const img = document.createElement('img'); img.src = URL.createObjectURL(file);
+      box.appendChild(img);
+    } else {
+      box.innerHTML = '<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>';
+    }
+    const del = document.createElement('div');
+    del.className = 'media-del'; del.innerHTML = '&times;';
+    del.onclick = (e) => { e.stopPropagation(); mediaFiles.splice(index,1); renderMedia(); };
+    box.appendChild(del);
+    grid.appendChild(box);
+  });
+  if(mediaFiles.length < 15) {
+    const add = document.createElement('label'); add.className = 'media-box'; add.innerHTML = '+<input type="file" multiple accept="image/*,video/*" style="display:none;" onchange="handleMediaSelect(this)"/>';
+    grid.appendChild(add);
+  }
+}
+
+function addVariantGroup() {
+  variantGroups.push({ name: '', options: [{value:'', price_adj:0}] });
+  renderVariants();
+}
+
+function renderVariants() {
+  const list = document.getElementById('variants-list');
+  list.innerHTML = '';
+  variantGroups.forEach((vg, gIndex) => {
+    const div = document.createElement('div');
+    div.className = 'variant-group';
+    
+    div.innerHTML = `
+      <div style="display:flex;justify-content:space-between;margin-bottom:16px;">
+        <input type="text" class="form-input" value="${vg.name}" onchange="updateVG(${gIndex}, 'name', this.value)" style="width:240px;font-weight:600;" placeholder="Option Name (e.g. License Tier)" />
+        <button class="btn-outline btn-sm" style="color:var(--red);border:none;box-shadow:none;background:transparent;" onclick="delVG(${gIndex})">Remove Option</button>
+      </div>
+      <div style="display:grid;grid-template-columns:2fr 1fr;gap:12px;font-size:12px;font-weight:600;margin-bottom:8px;color:var(--ink-3);text-transform:uppercase;letter-spacing:0.05em;">
+        <div>Option Value</div><div>Price Adj. ($)</div>
+      </div>
+    `;
+    
+    vg.options.forEach((opt, oIndex) => {
+      const r = document.createElement('div'); r.className = 'variant-row';
+      r.innerHTML = `
+        <input type="text" class="form-input" style="flex:2;" value="${opt.value}" onchange="updateOpt(${gIndex}, ${oIndex}, 'value', this.value)" placeholder="e.g. Commercial" />
+        <input type="number" class="form-input" style="flex:1;" value="${opt.price_adj}" step="0.01" onchange="updateOpt(${gIndex}, ${oIndex}, 'price_adj', this.value)" placeholder="0.00" />
+        <button class="btn-outline" style="border:none;padding:8px;box-shadow:none;" onclick="delOpt(${gIndex}, ${oIndex})">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      `;
+      div.appendChild(r);
+    });
+    
+    const addBtn = document.createElement('button'); addBtn.className = 'btn-outline btn-sm'; addBtn.textContent = '+ Add Value';
+    addBtn.onclick = () => { vg.options.push({value:'', price_adj:0}); renderVariants(); };
+    div.appendChild(addBtn);
+    
+    list.appendChild(div);
+  });
+}
+
+function updateVG(gIdx, f, v) { variantGroups[gIdx][f] = v; }
+function updateOpt(gIdx, oIdx, f, v) { variantGroups[gIdx].options[oIdx][f] = f==='price_adj'?parseFloat(v||0):v; }
+function delVG(i) { variantGroups.splice(i,1); renderVariants(); }
+function delOpt(g, o) { variantGroups[g].options.splice(o,1); renderVariants(); }
+
+function addExtra() { serviceExtras.push({title:'', description:'', extra_price:0, extra_days:0}); renderExtras(); }
+function renderExtras() {
+  const list = document.getElementById('extras-list'); list.innerHTML = '';
+  serviceExtras.forEach((ex, i) => {
+    const div = document.createElement('div'); div.className = 'variant-group';
+    div.innerHTML = `
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+        <input type="text" class="form-input" style="font-weight:600;" placeholder="Extra Title (e.g. Fast Delivery)" value="${ex.title}" onchange="serviceExtras[${i}].title=this.value"/>
+        <button class="btn-outline btn-sm" style="color:var(--red);border:none;" onclick="serviceExtras.splice(${i},1);renderExtras()">Remove</button>
+      </div>
+      <textarea class="form-textarea" style="min-height:60px;margin-bottom:12px;" placeholder="Description..." onchange="serviceExtras[${i}].description=this.value">${ex.description}</textarea>
+      <div class="form-row">
+        <div><label class="form-label">Extra Price ($)</label><input type="number" class="form-input" step="0.01" value="${ex.extra_price}" onchange="serviceExtras[${i}].extra_price=this.value"/></div>
+        <div><label class="form-label">Extra Days</label><input type="number" class="form-input" value="${ex.extra_days}" onchange="serviceExtras[${i}].extra_days=this.value"/></div>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+function addRequirement() { serviceRequirements.push({question:'', type:'text', is_required:true}); renderRequirements(); }
+function renderRequirements() {
+  const list = document.getElementById('requirements-list'); list.innerHTML = '';
+  serviceRequirements.forEach((rq, i) => {
+    const div = document.createElement('div'); div.className = 'variant-group';
+    div.innerHTML = `
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px;">
+        <input type="text" class="form-input" style="font-weight:600;" placeholder="Question (e.g. What is your brand color?)" value="${rq.question}" onchange="serviceRequirements[${i}].question=this.value"/>
+        <button class="btn-outline btn-sm" style="color:var(--red);border:none;" onclick="serviceRequirements.splice(${i},1);renderRequirements()">Remove</button>
+      </div>
+      <div class="form-row">
+        <div><label class="form-label">Type</label><select class="form-select" onchange="serviceRequirements[${i}].type=this.value"><option value="text" ${rq.type==='text'?'selected':''}>Text Input</option><option value="file" ${rq.type==='file'?'selected':''}>File Upload</option></select></div>
+        <div><label class="form-label">Required?</label><select class="form-select" onchange="serviceRequirements[${i}].is_required=this.value==='1'"><option value="1" ${rq.is_required?'selected':''}>Yes</option><option value="0" ${!rq.is_required?'selected':''}>No</option></select></div>
+      </div>
+    `;
+    list.appendChild(div);
+  });
+}
+
+async function saveProduct() {
+  const btn = document.getElementById('save-btn'); btn.disabled=true; btn.textContent='Publishing...';
+  const al = document.getElementById('alert'); al.style.display='none';
+  
+  const title = document.getElementById('title').value;
+  const price = document.getElementById('price').value;
+  if(!title || !price) { al.textContent='Title and Base Price are required.'; al.style.cssText='display:block;background:rgba(239,68,68,0.1);color:var(--red);border:1px solid rgba(239,68,68,0.2);'; btn.disabled=false; btn.textContent='Publish Product'; return; }
+  
+  // 1. Upload Media
+  let primaryImg = '';
+  const mediaUrls = [];
+  for(let i=0; i<mediaFiles.length; i++) {
+    const fd = new FormData(); fd.append('file', mediaFiles[i]); fd.append('type', 'product');
+    try {
+      const uRes = await (await fetch('/api/upload_media.php',{method:'POST',headers:{'Authorization':'Bearer '+token},body:fd})).json();
+      if(uRes.status==='success') {
+        if(i===0) primaryImg = uRes.data.primary_url;
+        else mediaUrls.push(uRes.data.primary_url);
+      }
+    }catch(e){}
+  }
+  
+  // 2. Upload Digital File (if any)
+  let digitalUrl = '';
+  const dFile = document.getElementById('digital_file').files[0];
+  if (document.getElementById('is_digital').value === '1' && dFile) {
+    const fd = new FormData(); fd.append('file', dFile); fd.append('type', 'digital_product');
+    try {
+      const uRes = await (await fetch('/api/upload_media.php',{method:'POST',headers:{'Authorization':'Bearer '+token},body:fd})).json();
+      if(uRes.status==='success') digitalUrl = uRes.data.primary_url;
+    }catch(e){}
+  }
+  
+  // 3. Save Product
+  const payload = {
+    shop_id: shopId, title: title, description: document.getElementById('desc').value,
+    price: parseFloat(price), compare_price: document.getElementById('compare').value?parseFloat(document.getElementById('compare').value):null,
+    stock_quantity: document.getElementById('stock').value?parseInt(document.getElementById('stock').value):null,
+    is_digital: parseInt(document.getElementById('is_digital').value), digital_file_url: digitalUrl,
+    category_id: document.getElementById('category').value?parseInt(document.getElementById('category').value):null,
+    tags: document.getElementById('tags').value, image_url: primaryImg, additional_media: mediaUrls,
+    variants_json: variantGroups.length ? variantGroups : null
+  };
+  
+  try {
+    const res = await (await fetch('/api/add_product.php',{method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify(payload)})).json();
+    if(res.status==='success') {
+      const pid = res.data.product_id;
+      // Save Extras & Requirements
+      if(serviceExtras.length > 0) {
+        await fetch('/api/service_features.php?action=save_extras', {method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({product_id:pid, extras:serviceExtras})});
+      }
+      if(serviceRequirements.length > 0) {
+        await fetch('/api/service_features.php?action=save_requirements', {method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({product_id:pid, requirements:serviceRequirements})});
+      }
+      window.location.href = '/dashboard.html?shop_id='+shopId;
+    } else { throw new Error(res.message); }
+  } catch(e) {
+    al.textContent = e.message || 'Error saving product';
+    al.style.cssText='display:block;background:rgba(239,68,68,0.1);color:var(--red);border:1px solid rgba(239,68,68,0.2);';
+  }
+  btn.disabled=false; btn.textContent='Publish Product';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — Gemtrove</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    :root{
+      --cream:#FAFAF7;--cream-2:#F4F1EC;--cream-3:#EDE8DF;
+      --ink:#0D0D0D;--ink-2:#2A2A2A;--ink-3:#5A5A5A;--ink-4:#9A9A9A;
+      --accent:#7C3AED;--border:rgba(0,0,0,0.08);--white:#FFFFFF;
+      --green:#1A7A4A;--gold:#F59E0B;--red:#EF4444;
+    }
+    html{scroll-behavior:smooth;}
+    body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--ink);}
+    .container{max-width:1200px;margin:0 auto;padding:0 24px;}
+    .btn{display:inline-flex;align-items:center;gap:7px;padding:12px 22px;border-radius:10px;font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;text-decoration:none;border:none;cursor:pointer;transition:all .2s;}
+    .btn-dark{background:var(--ink);color:white;}
+    .btn-dark:hover{background:var(--ink-2);transform:translateY(-1px);}
+    .btn-accent{background:var(--accent);color:white;}
+    .btn-accent:hover{filter:brightness(1.08);}
+    .btn-outline{border:1.5px solid var(--border);color:var(--ink-2);background:transparent;}
+    .btn-outline:hover{border-color:var(--ink-3);}
+    .btn-full{width:100%;justify-content:center;}
+    .btn-lg{padding:15px 28px;font-size:16px;border-radius:12px;}
+
+    /* NAV */
+    nav{background:rgba(250,250,247,.92);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;}
+    .nav-back{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;font-weight:600;color:var(--ink-3);transition:color .2s;}
+    .nav-back:hover{color:var(--ink);}
+    .nav-cart-btn{position:relative;background:var(--cream-2);border:1px solid var(--border);border-radius:10px;width:42px;height:42px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:18px;}
+    .nav-cart-btn svg{stroke:var(--ink);}
+    .nav-cart-count{position:absolute;top:-6px;right:-6px;background:var(--ink);color:white;border-radius:99px;width:18px;height:18px;font-size:10px;font-weight:700;display:none;align-items:center;justify-content:center;}
+    .nav-cart-count.has{display:flex;}
+
+    /* PRODUCT LAYOUT */
+    .product-layout{display:grid;grid-template-columns:1fr 1fr;gap:60px;padding:48px 0 80px;align-items:start;}
+
+    .gallery{position:sticky;top:80px;}
+    .gallery-main{border-radius:20px;overflow:hidden;background:var(--cream-2);aspect-ratio:4/3;position:relative;cursor:zoom-in;}
+    .gallery-main img,.gallery-main video{width:100%;height:100%;object-fit:cover;}
+    .gallery-main-empty{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ink-4);}
+    .gallery-nav-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.85);backdrop-filter:blur(4px);border:none;width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;transition:all .2s;}
+    .gallery-nav-btn:hover{background:white;}
+    .gallery-nav-btn.prev{left:12px;}
+    .gallery-nav-btn.next{right:12px;}
+    .gallery-counter{position:absolute;bottom:12px;right:12px;background:rgba(0,0,0,.5);color:white;border-radius:99px;padding:3px 10px;font-size:12px;font-weight:600;}
+    .gallery-thumbs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;}
+    .gallery-thumb{width:64px;height:64px;border-radius:10px;overflow:hidden;cursor:pointer;border:2px solid transparent;transition:all .2s;flex-shrink:0;background:var(--cream-2);}
+    .gallery-thumb img,.gallery-thumb video{width:100%;height:100%;object-fit:cover;}
+    .gallery-thumb.active{border-color:var(--ink);}
+    .gallery-type-badge{position:absolute;top:12px;left:12px;background:rgba(0,0,0,.6);color:white;border-radius:6px;padding:4px 10px;font-size:11px;font-weight:700;}
+
+    .breadcrumb{font-size:13px;color:var(--ink-4);margin-bottom:16px;}
+    .breadcrumb a{color:var(--ink-3);text-decoration:none;}
+    .breadcrumb a:hover{color:var(--ink);}
+    .product-title{font-family:'Playfair Display',serif;font-size:clamp(26px,3vw,38px);font-weight:900;line-height:1.15;margin-bottom:12px;}
+    .product-rating-row{display:flex;align-items:center;gap:10px;margin-bottom:16px;flex-wrap:wrap;}
+    .stars{color:var(--gold);font-size:16px;}
+    .rating-count{font-size:13px;color:var(--ink-3);}
+    .verified-badge{background:rgba(26,122,74,.1);color:var(--green);border-radius:99px;padding:3px 10px;font-size:11px;font-weight:700;}
+
+    .product-price-row{display:flex;align-items:baseline;gap:14px;margin-bottom:24px;}
+    .product-price{font-family:'Plus Jakarta Sans',sans-serif;font-size:36px;font-weight:900;}
+    .product-compare{font-size:20px;color:var(--ink-4);text-decoration:line-through;}
+    .product-discount-badge{background:var(--red);color:white;border-radius:8px;padding:4px 12px;font-size:13px;font-weight:700;}
+
+    .product-desc{font-size:15px;color:var(--ink-3);line-height:1.7;margin-bottom:28px;}
+
+    .variants-section{margin-bottom:24px;}
+    .variant-label{font-size:13px;font-weight:700;margin-bottom:10px;color:var(--ink-2);}
+    .variant-options{display:flex;flex-wrap:wrap;gap:8px;}
+    .variant-chip{padding:7px 16px;border-radius:8px;border:1.5px solid var(--border);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;}
+    .variant-chip:hover{border-color:var(--ink-3);}
+    .variant-chip.selected{background:var(--ink);color:white;border-color:var(--ink);}
+
+    .service-tiers{display:flex;flex-direction:column;gap:10px;margin-bottom:24px;}
+    .tier-card{border:1.5px solid var(--border);border-radius:12px;padding:14px 16px;cursor:pointer;transition:all .2s;}
+    .tier-card:hover{border-color:var(--ink-3);}
+    .tier-card.selected{border-color:var(--ink);background:var(--ink);color:white;}
+    .tier-name{font-weight:700;font-size:14px;margin-bottom:3px;}
+    .tier-desc{font-size:12px;opacity:.7;}
+    .tier-price{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:18px;margin-top:6px;}
+
+    .stock-info{display:flex;align-items:center;gap:8px;margin-bottom:20px;font-size:13px;}
+    .stock-dot{width:8px;height:8px;border-radius:50%;}
+    .stock-dot.in{background:var(--green);}
+    .stock-dot.low{background:var(--gold);}
+    .stock-dot.out{background:var(--red);}
+
+    .qty-row{display:flex;align-items:center;gap:12px;margin-bottom:20px;}
+    .qty-label{font-size:13px;font-weight:700;color:var(--ink-2);}
+    .qty-control{display:flex;align-items:center;gap:0;border:1.5px solid var(--border);border-radius:10px;overflow:hidden;}
+    .qty-btn{width:38px;height:38px;border:none;background:var(--cream-2);cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;}
+    .qty-btn:hover{background:var(--cream-3);}
+    .qty-num{width:48px;text-align:center;font-weight:700;font-size:15px;}
+
+    .action-btns{display:flex;flex-direction:column;gap:12px;margin-bottom:28px;}
+    .action-btns-row{display:flex;gap:10px;}
+
+    .product-meta{border-top:1px solid var(--border);padding-top:20px;margin-top:4px;}
+    .meta-row{display:flex;gap:8px;font-size:13px;margin-bottom:8px;align-items:flex-start;}
+    .meta-key{color:var(--ink-4);min-width:100px;font-weight:600;}
+    .meta-val{color:var(--ink-2);}
+
+    .reviews-section{padding:60px 0;}
+    .section-title{font-family:'Playfair Display',serif;font-size:32px;font-weight:900;margin-bottom:6px;}
+    .section-sub{font-size:14px;color:var(--ink-3);margin-bottom:40px;}
+    .reviews-layout{display:grid;grid-template-columns:280px 1fr;gap:40px;align-items:start;}
+    .rating-summary{background:white;border:1px solid var(--border);border-radius:18px;padding:28px;text-align:center;}
+    .rating-big{font-family:'Plus Jakarta Sans',sans-serif;font-size:56px;font-weight:900;line-height:1;}
+    .rating-stars-big{font-size:20px;color:var(--gold);margin:8px 0;}
+    .rating-count-text{font-size:13px;color:var(--ink-4);margin-bottom:20px;}
+    .rating-bars{display:flex;flex-direction:column;gap:6px;text-align:left;}
+    .rating-bar-row{display:flex;align-items:center;gap:8px;font-size:12px;}
+    .rating-bar-label{width:12px;text-align:right;color:var(--ink-3);}
+    .rating-bar-track{flex:1;height:6px;background:var(--cream-3);border-radius:99px;overflow:hidden;}
+    .rating-bar-fill{height:100%;background:var(--gold);border-radius:99px;transition:width .5s;}
+    .rating-bar-count{width:24px;color:var(--ink-4);}
+    .review-list{display:flex;flex-direction:column;gap:20px;}
+    .review-card{background:white;border:1px solid var(--border);border-radius:16px;padding:22px;}
+    .review-card-header{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+    .review-avatar{width:38px;height:38px;border-radius:50%;background:var(--cream-3);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;}
+    .review-name{font-weight:700;font-size:14px;}
+    .review-date{font-size:12px;color:var(--ink-4);}
+    .review-stars{color:var(--gold);font-size:13px;margin-bottom:8px;}
+    .review-text{font-size:14px;color:var(--ink-2);line-height:1.65;}
+    .review-verified{font-size:11px;color:var(--green);font-weight:600;margin-top:6px;}
+    .seller-reply{background:var(--cream-2);border-radius:10px;padding:12px 16px;margin-top:12px;font-size:13px;color:var(--ink-2);border-left:3px solid var(--ink);}
+    .seller-reply-header{font-size:11px;font-weight:700;color:var(--ink-3);margin-bottom:6px;}
+    .write-review-btn{border:1.5px dashed var(--border);background:transparent;color:var(--ink-3);border-radius:16px;padding:24px;font-size:14px;cursor:pointer;text-align:center;transition:all .2s;width:100%;}
+    .write-review-btn:hover{border-color:var(--ink-3);color:var(--ink);}
+    .review-modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:500;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(6px);}
+    .review-modal-overlay.open{display:flex;}
+    .review-modal{background:white;border-radius:20px;padding:36px;max-width:480px;width:100%;}
+    .review-modal-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:800;margin-bottom:6px;}
+    .review-modal-sub{font-size:13px;color:var(--ink-3);margin-bottom:24px;}
+    .star-picker{display:flex;gap:8px;margin-bottom:18px;font-size:32px;}
+    .star-picker span{cursor:pointer;transition:transform .1s;}
+    .star-picker span:hover{transform:scale(1.2);}
+    .form-group{margin-bottom:16px;}
+    .form-label{display:block;font-size:13px;font-weight:600;color:var(--ink-2);margin-bottom:7px;}
+    .form-input,.form-textarea{width:100%;padding:11px 14px;background:var(--cream-2);border:1.5px solid var(--border);border-radius:99px;color:var(--ink);font-size:14px;outline:none;transition:border .2s;font-family:'Inter',sans-serif;}
+    .form-textarea{border-radius:10px;resize:vertical;min-height:90px;}
+    .form-input:focus,.form-textarea:focus{border-color:var(--ink);}
+    .review-modal-btns{display:flex;gap:10px;justify-content:flex-end;margin-top:20px;}
+
+    .related-section{padding:0 0 80px;}
+    .related-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:24px;}
+
+    .toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--ink);color:white;border-radius:10px;padding:12px 20px;font-size:14px;font-weight:600;z-index:999;transition:transform .3s,opacity .3s;opacity:0;}
+    .toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+    @media(max-width:900px){
+      .product-layout{grid-template-columns:1fr;gap:32px;}
+      .gallery{position:static;}
+      .reviews-layout{grid-template-columns:1fr;}
+      .related-grid{grid-template-columns:repeat(2,1fr);}
+    }
+    @media(max-width:480px){.related-grid{grid-template-columns:1fr;}}
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-back" href="javascript:history.back()">&larr; Back to Store</a>
+  <div style="display:flex;gap:10px;align-items:center;">
+    <div class="nav-cart-btn" onclick="goToCart()">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+      <div class="nav-cart-count" id="cart-count">0</div>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <div class="product-layout" id="product-layout">
+    <div style="text-align:center;padding:80px 0;color:var(--ink-4);">Loading product...</div>
+  </div>
+</div>
+
+<div class="container">
+  <div class="reviews-section" id="reviews-section" style="display:none;">
+    <h2 class="section-title">Customer Reviews</h2>
+    <p class="section-sub" id="reviews-sub"></p>
+    <div class="reviews-layout">
+      <div class="rating-summary" id="rating-summary"></div>
+      <div>
+        <div class="review-list" id="review-list"></div>
+        <div style="margin-top:16px;" id="write-review-area"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="related-section" id="related-section" style="display:none;">
+    <h3 class="section-title" style="font-size:24px;">Recommended Products</h3>
+    <div class="related-grid" id="related-grid"></div>
+  </div>
+</div>
+
+<div class="review-modal-overlay" id="review-modal">
+  <div class="review-modal">
+    <div class="review-modal-title">Write a Review</div>
+    <div class="review-modal-sub">Submit your rating and feedback for this product.</div>
+    <div id="review-alert" style="display:none;padding:10px;border-radius:8px;font-size:13px;margin-bottom:12px;"></div>
+    <div class="star-picker" id="star-picker">
+      <span onclick="setRating(1)">☆</span><span onclick="setRating(2)">☆</span>
+      <span onclick="setRating(3)">☆</span><span onclick="setRating(4)">☆</span>
+      <span onclick="setRating(5)">☆</span>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Review Details</label>
+      <textarea id="review-text" class="form-textarea" placeholder="Share your experience..."></textarea>
+    </div>
+    <div class="review-modal-btns">
+      <button class="btn btn-outline" onclick="closeReviewModal()">Cancel</button>
+      <button class="btn btn-dark" id="submit-review-btn" onclick="submitReview()">Submit Review &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const params = new URLSearchParams(location.search);
+const productId = parseInt(params.get('id') || params.get('product_id') || 0, 10);
+const shopId = params.get('shop') || params.get('shop_id') || 1;
+const reviewToken = params.get('review_token') || '';
+
+let product = null;
+let currency = 'USD';
+let selectedRating = 0;
+let selectedVariants = {};
+let selectedTier = null;
+let selectedExtras = [];
+let basePrice = 0;
+let extrasPrice = 0;
+let quantity = 1;
+let mediaItems = [];
+let activeMediaIdx = 0;
+let cartToken = localStorage.getItem('cart_' + shopId) || '';
+
+const symbols = { USD:'$',NGN:'₦',GBP:'£',EUR:'€',GHS:'GH₵',KES:'KSh',ZAR:'R',INR:'₹',JPY:'¥' };
+function fmtPrice(a) { return (symbols[currency]||'$') + parseFloat(a).toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+
+async function loadProduct() {
+  const layout = document.getElementById('product-layout');
+  try {
+    const [productRes, shopRes] = await Promise.all([
+      fetch('/api/get_product.php?product_id=' + productId),
+      fetch('/api/get_shop.php?shop_id=' + shopId)
+    ]);
+    const pData = await productRes.json();
+    const sData = await shopRes.json();
+
+    if (pData.status !== 'success') throw new Error(pData.message || 'Product not found');
+    product = pData.data;
+    currency = sData.data?.shop_details?.currency || 'USD';
+
+    mediaItems = product.media || [];
+    if (!mediaItems.length && product.image_url) {
+      mediaItems = [{ url: product.image_url, type: 'image' }];
+    }
+    
+    basePrice = product.price;
+    extrasPrice = 0;
+    selectedExtras = [];
+
+    document.title = product.title + ' — Gemtrove';
+    renderProduct(product, sData.data?.shop_details);
+    loadReviews();
+    loadRelated(sData.data?.products || []);
+
+  } catch(err) {
+    layout.innerHTML = `<div style="grid-column:1/-1;text-align:center;padding:80px 0;color:#DC2626;">${err.message}</div>`;
+  }
+}
+
+function renderProduct(p, shop) {
+  const layout = document.getElementById('product-layout');
+  const hasDiscount = p.compare_price && p.compare_price > p.price;
+  const discountPct = hasDiscount ? Math.round((1 - p.price / p.compare_price) * 100) : 0;
+  const tiers = p.service_tiers || {};
+  const tierKeys = Object.keys(tiers);
+  const variants = p.variants || {};
+  const variantKeys = Object.keys(variants);
+  const lowStock = p.stock_quantity !== null && p.stock_quantity <= 5 && p.stock_quantity > 0;
+  const outOfStock = p.stock_quantity !== null && p.stock_quantity <= 0;
+
+  layout.innerHTML = `
+    <div class="gallery">
+      <div class="gallery-main" id="gallery-main" onclick="openLightbox(${activeMediaIdx})">
+        ${renderMainMedia(0)}
+        ${mediaItems.length > 1 ? `<button class="gallery-nav-btn prev" onclick="event.stopPropagation();navMedia(-1)">&lsaquo;</button><button class="gallery-nav-btn next" onclick="event.stopPropagation();navMedia(1)">&rsaquo;</button><div class="gallery-counter" id="gallery-counter">1 / ${mediaItems.length}</div>` : ''}
+      </div>
+      ${mediaItems.length > 1 ? `
+      <div class="gallery-thumbs" id="gallery-thumbs">
+        ${mediaItems.map((m, i) => `
+          <div class="gallery-thumb ${i===0?'active':''}" onclick="setMedia(${i})">
+            ${m.type === 'video' ? `<video src="${m.url}" preload="none"></video>` : `<img src="${m.url}" loading="lazy" />`}
+          </div>`).join('')}
+      </div>` : ''}
+    </div>
+
+    <div class="product-info">
+      <div class="breadcrumb"><a href="/shop.html?shop=${shopId}">${shop?.name || 'Store'}</a> / ${p.title}</div>
+      <h1 class="product-title">${p.title}</h1>
+      
+      ${p.review_count > 0 ? `
+      <div class="product-rating-row">
+        <span class="stars">${'★'.repeat(Math.round(p.avg_rating))}${'☆'.repeat(5-Math.round(p.avg_rating))}</span>
+        <span class="rating-count">${p.avg_rating} (${p.review_count} reviews)</span>
+        <span class="verified-badge">Verified Purchases</span>
+      </div>` : ''}
+      
+      <div class="product-price-row">
+        <span class="product-price" id="displayed-price">${fmtPrice(p.price)}</span>
+        ${hasDiscount ? `<span class="product-compare">${fmtPrice(p.compare_price)}</span><span class="product-discount-badge">-${discountPct}%</span>` : ''}
+      </div>
+      
+      ${p.description ? `<div class="product-desc">${p.description.replace(/\n/g,'<br/>')}</div>` : ''}
+      
+      ${variantKeys.map(vk => `
+      <div class="variants-section">
+        <div class="variant-label">${vk.charAt(0).toUpperCase()+vk.slice(1)}</div>
+        <div class="variant-options">
+          ${(variants[vk]||[]).map((opt,i) => `
+            <div class="variant-chip ${i===0?'selected':''}" onclick="selectVariant('${vk}','${opt}',this)">${opt}</div>
+          `).join('')}
+        </div>
+      </div>`).join('')}
+      
+      ${tierKeys.length ? `
+      <div class="service-tiers" id="service-tiers">
+        ${tierKeys.map((k,i) => `
+          <div class="tier-card ${i===0?'selected':''}" onclick="selectTier('${k}',${tiers[k].price||p.price},this)">
+            <div class="tier-name">${k.charAt(0).toUpperCase()+k.slice(1)}</div>
+            ${tiers[k].description ? `<div class="tier-desc">${tiers[k].description}</div>` : ''}
+            <div class="tier-price">${fmtPrice(tiers[k].price || p.price)}</div>
+          </div>`).join('')}
+      </div>` : ''}
+
+      ${p.extras && p.extras.length ? `
+      <div class="variants-section">
+        <div class="variant-label">Optional Add-ons</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${p.extras.map(ex => `
+            <label class="tier-card" style="display:flex;align-items:center;gap:12px;padding:12px;cursor:pointer;">
+              <input type="checkbox" onchange="toggleExtra('${ex.extra_id}', ${ex.extra_price}, this.checked)" style="width:16px;height:16px;accent-color:var(--ink);"/>
+              <div style="flex:1;">
+                <div style="font-weight:700;font-size:14px;color:var(--ink);">${ex.title} <span style="font-size:12px;color:var(--ink-3);font-weight:400;">(+${ex.extra_days} days)</span></div>
+                ${ex.description ? `<div style="font-size:12px;color:var(--ink-4);">${ex.description}</div>` : ''}
+              </div>
+              <div style="font-family:'Plus Jakarta Sans';font-weight:700;color:var(--ink);">+${fmtPrice(ex.extra_price)}</div>
+            </label>
+          `).join('')}
+        </div>
+      </div>` : ''}
+
+      <div class="stock-info">
+        <div class="stock-dot ${outOfStock?'out':lowStock?'low':'in'}"></div>
+        <span style="font-weight:600;">${outOfStock ? 'Out of Stock' : lowStock ? 'Only ' + p.stock_quantity + ' remaining' : 'In Stock'}</span>
+      </div>
+
+      ${!outOfStock && p.product_type !== 'service' ? `
+      <div class="qty-row">
+        <span class="qty-label">Quantity</span>
+        <div class="qty-control">
+          <button class="qty-btn" onclick="changeQty(-1)">&minus;</button>
+          <span class="qty-num" id="qty-display">1</span>
+          <button class="qty-btn" onclick="changeQty(1)">&plus;</button>
+        </div>
+      </div>` : ''}
+
+      <div class="action-btns">
+        ${!outOfStock ? `
+        <button class="btn btn-dark btn-full btn-lg" onclick="addToCart()">Add to Cart</button>
+        <div class="action-btns-row">
+          <button class="btn btn-accent btn-full" onclick="buyNow()">Buy Now &rarr;</button>
+        </div>` : '<button class="btn btn-outline btn-full btn-lg" disabled>Out of Stock</button>'}
+      </div>
+
+      <div class="product-meta">
+        ${p.tags ? `<div class="meta-row"><span class="meta-key">Tags</span><span class="meta-val">${p.tags}</span></div>` : ''}
+        ${p.is_digital ? `<div class="meta-row"><span class="meta-key">Delivery</span><span class="meta-val">Instant digital download after payment</span></div>` : ''}
+      </div>
+    </div>`;
+}
+
+function renderMainMedia(idx) {
+  if (!mediaItems.length) return '<div class="gallery-main-empty">No Media</div>';
+  const m = mediaItems[idx];
+  if (!m) return '<div class="gallery-main-empty">No Media</div>';
+  if (m.type === 'video') {
+    return `<video src="${m.url}" controls preload="metadata" style="width:100%;height:100%;object-fit:cover;"></video><div class="gallery-type-badge">Video</div>`;
+  }
+  return `<img src="${m.url}" alt="${product?.title||''}" />`;
+}
+
+function setMedia(idx) {
+  activeMediaIdx = idx;
+  document.getElementById('gallery-main').innerHTML = renderMainMedia(idx) +
+    (mediaItems.length > 1 ? `<button class="gallery-nav-btn prev" onclick="event.stopPropagation();navMedia(-1)">&lsaquo;</button><button class="gallery-nav-btn next" onclick="event.stopPropagation();navMedia(1)">&rsaquo;</button><div class="gallery-counter">${idx+1} / ${mediaItems.length}</div>` : '');
+}
+
+function navMedia(dir) {
+  const newIdx = (activeMediaIdx + dir + mediaItems.length) % mediaItems.length;
+  setMedia(newIdx);
+}
+
+function openLightbox(idx) {
+  const m = mediaItems[idx];
+  if (!m) return;
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.95);z-index:999;display:flex;align-items:center;justify-content:center;cursor:pointer;';
+  overlay.onclick = () => overlay.remove();
+  if (m.type === 'video') {
+    overlay.innerHTML = `<video src="${m.url}" controls autoplay style="max-width:94vw;max-height:90vh;border-radius:12px;"></video>`;
+  } else {
+    overlay.innerHTML = `<img src="${m.url}" style="max-width:94vw;max-height:90vh;border-radius:12px;object-fit:contain;"/>`;
+  }
+  document.body.appendChild(overlay);
+}
+
+function selectVariant(key, value, el) {
+  selectedVariants[key] = value;
+  el.closest('.variant-options').querySelectorAll('.variant-chip').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function selectTier(key, price, el) {
+  selectedTier = key;
+  basePrice = price;
+  updatePrice();
+  el.closest('.service-tiers').querySelectorAll('.tier-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+function toggleExtra(id, price, checked) {
+  if(checked) {
+    selectedExtras.push(id);
+    extrasPrice += parseFloat(price);
+  } else {
+    selectedExtras = selectedExtras.filter(x => x !== id);
+    extrasPrice -= parseFloat(price);
+  }
+  updatePrice();
+}
+
+function updatePrice() {
+  document.getElementById('displayed-price').textContent = fmtPrice(basePrice + extrasPrice);
+}
+
+function changeQty(dir) {
+  quantity = Math.max(1, Math.min(99, quantity + dir));
+  const el = document.getElementById('qty-display');
+  if (el) el.textContent = quantity;
+}
+
+async function addToCart() {
+  try {
+    const res = await fetch('/api/cart.php?action=add_item', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ shop_id: shopId, product_id: productId, quantity, variant: Object.keys(selectedVariants).length ? selectedVariants : null, service_tier: selectedTier, service_extras: selectedExtras, cart_token: cartToken || undefined })
+    });
+    const data = await res.json();
+    if (data.status === 'success') {
+      cartToken = data.data.cart_token;
+      localStorage.setItem('cart_' + shopId, cartToken);
+      const cc = document.getElementById('cart-count');
+      cc.textContent = data.data.count;
+      cc.classList.toggle('has', data.data.count > 0);
+      showToast('Added to cart');
+    }
+  } catch(e) { showToast('Failed to add to cart'); }
+}
+
+function buyNow() {
+  addToCart().then(() => {
+    window.location.href = '/checkout.html?cart_token=' + cartToken + '&shop=' + shopId;
+  });
+}
+
+function goToCart() { window.location.href = '/shop.html?shop=' + shopId; }
+
+async function loadReviews() {
+  const section = document.getElementById('reviews-section');
+  try {
+    const res = await fetch('/api/reviews.php?action=list&product_id=' + productId);
+    const data = await res.json();
+    if (data.status !== 'success') return;
+    const { reviews, stats } = data.data;
+    if (!reviews.length && !reviewToken) return;
+    section.style.display = '';
+    document.getElementById('reviews-sub').textContent = stats?.total ? `${stats.total} reviews with average rating of ${stats.avg} stars` : '';
+    renderRatingSummary(stats);
+    renderReviewList(reviews);
+    setupWriteReview();
+  } catch(e) {}
+}
+
+function renderRatingSummary(stats) {
+  const el = document.getElementById('rating-summary');
+  if (!stats) { el.innerHTML = '<div style="color:var(--ink-4);font-size:14px;">No reviews yet</div>'; return; }
+  const total = parseInt(stats.total) || 1;
+  const bars = [5,4,3,2,1].map(n => {
+    const cnt = parseInt(stats['r'+n] || 0);
+    const pct = Math.round(cnt/total*100);
+    return `<div class="rating-bar-row">
+      <span class="rating-bar-label">${n}</span>
+      <div class="rating-bar-track"><div class="rating-bar-fill" style="width:${pct}%"></div></div>
+      <span class="rating-bar-count">${cnt}</span>
+    </div>`;
+  }).join('');
+  el.innerHTML = `
+    <div class="rating-big">${stats.avg || '—'}</div>
+    <div class="rating-stars-big">${'★'.repeat(Math.round(stats.avg||0))}${'☆'.repeat(5-Math.round(stats.avg||0))}</div>
+    <div class="rating-count-text">${stats.total || 0} verified reviews</div>
+    <div class="rating-bars">${bars}</div>`;
+}
+
+function renderReviewList(reviews) {
+  const list = document.getElementById('review-list');
+  if (!reviews.length) { list.innerHTML = '<div style="color:var(--ink-4);font-size:14px;padding:24px 0;">No reviews written yet</div>'; return; }
+  list.innerHTML = reviews.map(r => `
+    <div class="review-card">
+      <div class="review-card-header">
+        <div class="review-avatar">${r.customer_name.charAt(0).toUpperCase()}</div>
+        <div>
+          <div class="review-name">${r.customer_name}</div>
+          <div class="review-date">${new Date(r.created_at).toLocaleDateString()}</div>
+        </div>
+      </div>
+      <div class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+      ${r.review_text ? `<div class="review-text">${r.review_text}</div>` : ''}
+      <div class="review-verified">Verified Purchase</div>
+      ${r.seller_reply ? `<div class="seller-reply"><div class="seller-reply-header">Seller Response:</div>${r.seller_reply}</div>` : ''}
+    </div>`).join('');
+}
+
+function setupWriteReview() {
+  const area = document.getElementById('write-review-area');
+  if (reviewToken) {
+    area.innerHTML = `<button class="write-review-btn" onclick="openReviewModal()">Write a Review (Verified Purchase)</button>`;
+  }
+}
+
+function openReviewModal() { document.getElementById('review-modal').classList.add('open'); }
+function closeReviewModal() { document.getElementById('review-modal').classList.remove('open'); }
+
+function setRating(n) {
+  selectedRating = n;
+  document.querySelectorAll('#star-picker span').forEach((s,i) => { s.textContent = i < n ? '★' : '☆'; s.style.color = i < n ? '#F59E0B' : ''; });
+}
+
+async function submitReview() {
+  const btn = document.getElementById('submit-review-btn');
+  const alertEl = document.getElementById('review-alert');
+  alertEl.style.display = 'none';
+  if (!selectedRating) { alertEl.textContent='Please select a rating'; alertEl.style.display='block'; return; }
+  btn.disabled = true; btn.textContent = 'Submitting...';
+  try {
+    const res = await fetch('/api/reviews.php?action=submit', {
+      method:'POST', headers:{'Content-Type':'application/json'},
+      body: JSON.stringify({ review_token: reviewToken, rating: selectedRating, review_text: document.getElementById('review-text').value.trim() })
+    });
+    const data = await res.json();
+    if (data.status !== 'success') throw new Error(data.message);
+    closeReviewModal();
+    showToast('Review submitted');
+    loadReviews();
+  } catch(err) {
+    alertEl.textContent = err.message || 'Failed to submit review'; 
+    alertEl.style.display='block';
+    btn.disabled = false; btn.textContent = 'Submit Review \u2192';
+  }
+}
+
+function loadRelated(allProducts) {
+  const related = allProducts.filter(p => p.product_id != productId).slice(0, 4);
+  if (!related.length) return;
+  const sec = document.getElementById('related-section');
+  const grid = document.getElementById('related-grid');
+  sec.style.display = '';
+  grid.innerHTML = related.map(p => `
+    <div onclick="window.location='/product.html?id=${p.product_id}&shop=${shopId}'" style="cursor:pointer;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:white;transition:all .2s;">
+      <div style="height:160px;background:var(--cream-2);overflow:hidden;">
+        ${p.image_url ? `<img src="${p.image_url}" style="width:100%;height:100%;object-fit:cover;" loading="lazy"/>` : '<div style="height:100%;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--ink-4);">No Image</div>'}
+      </div>
+      <div style="padding:12px 14px;">
+        <div style="font-weight:700;font-size:14px;margin-bottom:4px;">${p.title}</div>
+        <div style="font-family:'Plus Jakarta Sans';font-weight:800;font-size:16px;">${fmtPrice(p.price)}</div>
+      </div>
+    </div>`).join('');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+loadProduct();
+</script>
+<script src="/features.js"></script>
+</body>
+</html>

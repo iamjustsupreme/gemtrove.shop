@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout — Gemtrove</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #0A0B0F;
+      --bg-card: rgba(255, 255, 255, 0.03);
+      --border: rgba(255, 255, 255, 0.08);
+      --primary: #7C3AED;
+      --text: #F9FAFB;
+      --text-muted: #9CA3AF;
+      --text-dim: #6B7280;
+      --input-bg: rgba(255,255,255,0.05);
+      --green: #10B981;
+    }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 40px 16px;
+    }
+    .container { width: 100%; max-width: 900px; margin: 0 auto; }
+    .header-logo { text-align: center; margin-bottom: 32px; }
+    .logo-text { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 24px; font-weight: 800; background: linear-gradient(135deg, #A78BFA, #818CF8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    .checkout-grid { display: grid; grid-template-columns: 1fr 340px; gap: 32px; }
+    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 20px; padding: 28px; backdrop-filter: blur(20px); }
+    h2 { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 20px; }
+
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: 12.5px; font-weight: 500; color: var(--text-muted); margin-bottom: 6px; }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 11px 14px; background: var(--input-bg); border: 1px solid var(--border);
+      border-radius: 10px; font-size: 13.5px; font-family: 'Inter', sans-serif; color: var(--text); outline: none;
+    }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--primary); }
+
+    .pay-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .pay-btn { border: 1px solid var(--border); border-radius: 10px; padding: 12px; text-align: center; cursor: pointer; font-size: 13px; font-weight: 600; background: rgba(255,255,255,0.02); transition: all 0.2s; }
+    .pay-btn.selected { border-color: var(--primary); background: rgba(124,58,237,0.15); color: #A78BFA; }
+
+    .summary-item { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 12px; color: var(--text-muted); }
+    .summary-total { display: flex; justify-content: space-between; font-size: 18px; font-weight: 800; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text); border-top: 1px solid var(--border); padding-top: 16px; margin-top: 16px; }
+
+    .btn-submit { width: 100%; padding: 14px; background: linear-gradient(135deg, #7C3AED, #4F46E5); border: none; border-radius: 10px; font-weight: 700; font-size: 15px; color: #fff; cursor: pointer; margin-top: 20px; transition: all 0.2s; }
+    .btn-submit:hover { opacity: 0.9; }
+
+    .alert { padding: 12px; border-radius: 10px; font-size: 13px; margin-bottom: 16px; display: none; background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.2); color: #FCA5A5; }
+
+    @media (max-width: 768px) { .checkout-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+<div class="container">
+  <div class="header-logo">
+    <span class="logo-text">Gemtrove Checkout</span>
+  </div>
+
+  <div id="alert-box" class="alert"></div>
+
+  <div class="checkout-grid">
+    <div class="card">
+      <h2>1. Customer Details</h2>
+      <form id="checkout-form" onsubmit="handleCheckout(event)">
+        <div class="form-group">
+          <label>Full Name *</label>
+          <input type="text" id="cust-name" required placeholder="John Doe" />
+        </div>
+        <div class="form-group">
+          <label>Email Address *</label>
+          <input type="email" id="cust-email" required placeholder="you@example.com" />
+        </div>
+        <div class="form-group">
+          <label>Phone Number (WhatsApp optional)</label>
+          <input type="tel" id="cust-phone" placeholder="+1234567890" />
+        </div>
+
+        <div id="physical-fields" style="display:none;">
+          <h2 style="margin-top:24px;">2. Shipping Address</h2>
+          <div class="form-group">
+            <label>Full Delivery Address</label>
+            <textarea id="shipping-address" rows="3" placeholder="Street, City, State, Country, Postal Code"></textarea>
+          </div>
+        </div>
+
+        <div id="service-fields" style="display:none;">
+          <h2 style="margin-top:24px;">2. Project Requirements</h2>
+          <div class="form-group">
+            <label>Provide clear instructions for the freelancer</label>
+            <textarea id="requirements-text" rows="4" placeholder="Detail your project goals, preferred style, links to reference files, etc."></textarea>
+          </div>
+        </div>
+
+        <h2 style="margin-top:24px;">3. Payment Method</h2>
+        <div class="pay-methods">
+          <div class="pay-btn selected" id="pay-card" onclick="selectPay('card')">Card / Escrow</div>
+          <div class="pay-btn" id="pay-whatsapp" onclick="selectPay('whatsapp')">WhatsApp Direct</div>
+        </div>
+      </form>
+    </div>
+
+    <!-- Summary side -->
+    <div>
+      <div class="card">
+        <h2>Order Summary</h2>
+        <div class="summary-item">
+          <span id="item-title">Loading item…</span>
+          <span id="item-price">$0.00</span>
+        </div>
+        <div class="summary-item" id="discount-row" style="display:none;">
+          <span>Discount</span>
+          <span id="discount-val">-$0.00</span>
+        </div>
+
+        <div style="margin:20px 0 10px; display:flex; gap:8px;">
+          <input type="text" id="coupon-code" placeholder="Coupon Code" style="flex:1; padding:8px 10px; background:var(--input-bg); border:1px solid var(--border); border-radius:8px; font-size:12.5px; color:#fff;" />
+          <button class="pay-btn" onclick="applyCoupon()" style="padding:8px 14px;">Apply</button>
+        </div>
+
+        <div class="summary-total">
+          <span>Total</span>
+          <span id="total-price">$0.00</span>
+        </div>
+
+        <button type="submit" form="checkout-form" class="btn-submit" id="pay-btn">Complete Purchase</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  const productId = params.get('id');
+  const tier = params.get('tier') || 'basic';
+  let product = null;
+  let selectedPay = 'card';
+  let appliedDiscount = 0;
+
+  function selectPay(m) {
+    selectedPay = m;
+    document.getElementById('pay-card').classList.toggle('selected', m === 'card');
+    document.getElementById('pay-whatsapp').classList.toggle('selected', m === 'whatsapp');
+    document.getElementById('pay-btn').textContent = m === 'whatsapp' ? 'Continue on WhatsApp' : 'Complete Purchase';
+  }
+
+  async function loadCheckout() {
+    try {
+      const res = await fetch('/api/get_product.php?id=' + productId);
+      const data = await res.json();
+      if (data.status !== 'success') throw new Error(data.message);
+      
+      product = data.data;
+      document.getElementById('item-title').textContent = product.title + (product.product_type==='service'? ` (${tier.toUpperCase()})` : '');
+      
+      let price = parseFloat(product.price);
+      if (product.product_type === 'service' && product.service_tiers_json) {
+        const tiers = typeof product.service_tiers_json === 'string' ? JSON.parse(product.service_tiers_json) : product.service_tiers_json;
+        if (tiers[tier]) price = parseFloat(tiers[tier].price);
+      }
+      product.finalPrice = price;
+      updateTotal();
+
+      if (product.product_type === 'physical') {
+        document.getElementById('physical-fields').style.display = 'block';
+      } else if (product.product_type === 'service') {
+        document.getElementById('service-fields').style.display = 'block';
+      }
+
+    } catch(err) {
+      document.getElementById('alert-box').textContent = err.message;
+      document.getElementById('alert-box').style.display = 'block';
+    }
+  }
+
+  function updateTotal() {
+    const finalAmt = Math.max(0, product.finalPrice - appliedDiscount);
+    document.getElementById('item-price').textContent = '$' + product.finalPrice.toFixed(2);
+    document.getElementById('total-price').textContent = '$' + finalAmt.toFixed(2);
+  }
+
+  async function applyCoupon() {
+    const code = document.getElementById('coupon-code').value.trim();
+    if (!code) return;
+    try {
+      const res = await fetch('/api/coupons.php?action=validate&code=' + code + '&shop_id=' + product.shop_id + '&amount=' + product.finalPrice);
+      const data = await res.json();
+      if (data.status !== 'success') throw new Error(data.message);
+      
+      appliedDiscount = parseFloat(data.data.discount_amount);
+      document.getElementById('discount-row').style.display = 'flex';
+      document.getElementById('discount-val').textContent = '-$' + appliedDiscount.toFixed(2);
+      updateTotal();
+    } catch(err) {
+      alert(err.message);
+    }
+  }
+
+  async function handleCheckout(e) {
+    e.preventDefault();
+    const btn = document.getElementById('pay-btn');
+    btn.disabled = true;
+
+    const payload = {
+      shop_id: product.shop_id,
+      product_id: product.product_id,
+      customer_name: document.getElementById('cust-name').value,
+      customer_email: document.getElementById('cust-email').value,
+      customer_phone: document.getElementById('cust-phone').value,
+      shipping_address: document.getElementById('shipping-address')?.value || '',
+            requirements_text: document.getElementById('requirements-text')?.value || '',
+      appointment_date: window.bookingDate || '',
+      appointment_time: window.bookingTime || '',
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      ab_test_id: sessionStorage.getItem('ab_test_id') || 0,
+      ab_variant: sessionStorage.getItem('ab_variant') || '',
+      service_tier: tier,
+      total_amount: Math.max(0, product.finalPrice - appliedDiscount),
+      discount_amount: appliedDiscount
+    };
+
+    if (selectedPay === 'whatsapp') {
+      const text = `Hi! I would like to order: ${product.title}\nTotal: $${payload.total_amount}\nName: ${payload.customer_name}\nEmail: ${payload.customer_email}`;
+      window.location.href = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      return;
+    }
+
+    try {
+      const res = await fetch('/api/create_order.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.status !== 'success') throw new Error(data.message);
+
+      window.location.href = `/order_success.html?order_id=${data.data.order_id}`;
+    } catch(err) {
+      document.getElementById('alert-box').textContent = err.message;
+      document.getElementById('alert-box').style.display = 'block';
+      btn.disabled = false;
+    }
+  }
+
+  loadCheckout();
+</script>
+<script src="/features.js"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script>
+  setTimeout(() => {
+    if (product && product.product_type === 'service') {
+      document.getElementById('booking-group').style.display = 'block';
+      flatpickr("#appointment-datetime", {
+        enableTime: true,
+        dateFormat: "Y-m-d H:i",
+        minDate: "today",
+        onChange: function(selectedDates, dateStr, instance) {
+          if (selectedDates.length > 0) {
+            window.bookingDate = instance.formatDate(selectedDates[0], "Y-m-d");
+            window.bookingTime = instance.formatDate(selectedDates[0], "H:i");
+          }
+        }
+      });
+      document.getElementById('timezone').value = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    }
+  }, 1000);
+</script>
+<script>
+  // Capture affiliate ?ref= code (30-day cookie/localStorage attribution)
+  (function(){
+    const qp = new URLSearchParams(location.search);
+    const ref = qp.get('ref');
+    if (ref) {
+      localStorage.setItem('gt_aff_ref', ref.toUpperCase());
+      localStorage.setItem('gt_aff_ref_ts', String(Date.now()));
+      fetch('/api/affiliates.php?action=track_click&ref=' + encodeURIComponent(ref) + '&shop_id=' + encodeURIComponent(qp.get('shop_id') || '') + '&product_id=' + encodeURIComponent(qp.get('product_id') || '')).catch(()=>{});
+    }
+    window.getActiveAffiliateRef = function(){
+      const code = localStorage.getItem('gt_aff_ref') || '';
+      const ts = Number(localStorage.getItem('gt_aff_ref_ts') || 0);
+      if (code && ts && (Date.now() - ts) < 30 * 86400 * 1000) return code;
+      return '';
+    };
+  })();
+
+  // Inject FeclesPay Crypto option strictly for eligible NG sellers/freelancers who opted in
+  setTimeout(async () => {
+    const qp = new URLSearchParams(location.search);
+    const sid = (typeof product !== 'undefined' && product && product.shop_id) ? product.shop_id : qp.get('shop_id');
+    if (!sid) return;
+    try {
+      const st = await (await fetch('/api/feclespay.php?action=shop_status&shop_id=' + encodeURIComponent(sid))).json();
+      if (st.status === 'success' && st.data && st.data.enabled) {
+        const container = document.createElement('div');
+        container.id = 'gt-feclespay-box';
+        container.style.cssText = 'margin:18px auto;max-width:520px;padding:16px 18px;border-radius:14px;border:1px solid rgba(0,122,255,.35);background:rgba(0,122,255,.08);font-family:Inter,sans-serif;text-align:left';
+        container.innerHTML = '<div style="font-weight:700;font-size:14px;margin-bottom:4px">Pay with Crypto (FeclesPay · 86+ Coins)</div>' +
+          '<div style="font-size:12.5px;opacity:.8;margin-bottom:12px">Available for this Nigerian creator. Pay in USDT, BTC, ETH, SOL with instant webhook confirmation.</div>' +
+          '<button type="button" id="gtFpPayBtn" style="padding:10px 18px;border-radius:10px;border:none;background:#007AFF;color:#fff;font-weight:600;cursor:pointer">Pay with FeclesPay Crypto →</button>';
+        document.body.appendChild(container);
+        document.getElementById('gtFpPayBtn').onclick = async function(){
+          const email = (document.querySelector('input[type="email"]')?.value || '').trim();
+          const name = (document.querySelector('input[name="name"], #customer-name, #name')?.value || 'Customer').trim();
+          if (!email) { alert('Please enter your email address first.'); return; }
+          const pid = qp.get('product_id') || (product && product.product_id) || 0;
+          const ord = await (await fetch('/api/create_order.php', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              shop_id: Number(sid), product_id: Number(pid),
+              customer_name: name, customer_email: email,
+              payment_gateway: 'feclespay',
+              affiliate_code: window.getActiveAffiliateRef()
+            })
+          })).json();
+          if (ord.status !== 'success') { alert(ord.message || 'Could not create order.'); return; }
+          const pay = await (await fetch('/api/feclespay.php?action=create_payment', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ order_id: ord.data.order_id })
+          })).json();
+          if (pay.status === 'success' && pay.data?.checkout_url) {
+            location.href = pay.data.checkout_url;
+          } else {
+            alert(pay.message || 'Could not initialize FeclesPay checkout.');
+          }
+        };
+      }
+    } catch(e){}
+  }, 1200);
+</script>
+</body>
+</html>

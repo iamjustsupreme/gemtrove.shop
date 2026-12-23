@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio — Gemtrove</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --cream: #FAFAF7; --cream-2: #F4F1EC; --cream-3: #EDE8DF;
+      --ink: #0D0D0D; --ink-2: #2A2A2A; --ink-3: #5A5A5A; --ink-4: #9A9A9A;
+      --accent: #FF5C35; --border: rgba(0,0,0,0.08); --white: #FFFFFF;
+      --gold: #D4A853; --green: #1A7A4A;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--ink); }
+
+    /* NAV */
+    .port-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+      background: rgba(250,250,247,0.88); backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border); padding: 14px 40px;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .port-nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .port-logo-mark { width: 34px; height: 34px; border-radius: 10px; overflow: hidden; background: var(--ink); display: flex; align-items: center; justify-content: center; }
+    .port-logo-mark img { width: 100%; height: 100%; object-fit: cover; }
+    .port-logo-name { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 17px; color: var(--ink); }
+    .port-nav-links { display: flex; gap: 28px; list-style: none; }
+    .port-nav-links a { color: var(--ink-3); text-decoration: none; font-size: 14px; font-weight: 500; transition: color 0.2s; }
+    .port-nav-links a:hover { color: var(--ink); }
+    .hire-nav-btn {
+      background: var(--ink); color: white;
+      padding: 10px 22px; border-radius: 8px;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; font-size: 14px;
+      text-decoration: none; transition: all 0.2s; border: none; cursor: pointer;
+    }
+    .hire-nav-btn:hover { background: var(--ink-2); transform: translateY(-1px); }
+
+    /* HERO */
+    .port-hero {
+      padding: 140px 40px 80px;
+      max-width: 1200px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: center;
+    }
+    .port-hero-label { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+    .port-hero-h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(40px, 5vw, 68px);
+      font-weight: 900; line-height: 1.05; letter-spacing: -0.02em;
+      margin-bottom: 16px; color: var(--ink);
+    }
+    .port-hero-h1 em { font-style: italic; color: var(--accent); }
+    .port-hero-sub { font-size: 16px; color: var(--ink-3); line-height: 1.7; margin-bottom: 32px; max-width: 420px; }
+    .port-hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 12px 22px; border-radius: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 14px; font-weight: 700; text-decoration: none; border: none; cursor: pointer; transition: all 0.2s;
+    }
+    .btn-dark { background: var(--ink); color: white; }
+    .btn-dark:hover { background: var(--ink-2); transform: translateY(-1px); }
+    .btn-outline { border: 1.5px solid var(--border); color: var(--ink-2); background: transparent; }
+    .btn-outline:hover { border-color: var(--ink-3); }
+    .btn-accent { background: var(--accent); color: white; box-shadow: 0 4px 16px rgba(255,92,53,0.3); }
+    .btn-accent:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-lg { padding: 14px 28px; font-size: 15px; border-radius: 12px; }
+
+    .port-profile-card {
+      background: white; border: 1px solid var(--border); border-radius: 24px;
+      padding: 32px; box-shadow: 0 16px 60px rgba(0,0,0,0.08);
+    }
+    .port-avatar { width: 80px; height: 80px; border-radius: 20px; object-fit: cover; background: var(--cream-3); display: flex; align-items: center; justify-content: center; font-size: 32px; font-weight: 800; overflow: hidden; margin-bottom: 16px; color: var(--ink-2); }
+    .port-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .port-card-name { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+    .port-card-title { font-size: 14px; color: var(--ink-3); margin-bottom: 12px; }
+    .port-card-skills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+    .skill-chip { background: var(--cream-2); border: 1px solid var(--border); border-radius: 99px; padding: 4px 12px; font-size: 12px; font-weight: 600; color: var(--ink-2); }
+    .port-card-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; border-top: 1px solid var(--border); padding-top: 16px; text-align: center; }
+    .port-stat { padding: 0 8px; border-right: 1px solid var(--border); }
+    .port-stat:last-child { border-right: none; }
+    .port-stat-num { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 20px; }
+    .port-stat-lbl { font-size: 11px; color: var(--ink-4); }
+
+    /* WORK MASONRY */
+    .work-section { max-width: 1200px; margin: 0 auto; padding: 0 40px 80px; }
+    .section-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; flex-wrap: wrap; gap: 14px; }
+    .section-title-sm { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 14px; font-weight: 800; color: var(--ink); }
+    .work-filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .work-filter-btn { padding: 6px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; border: 1.5px solid var(--border); cursor: pointer; background: transparent; color: var(--ink-2); transition: all 0.2s; }
+    .work-filter-btn:hover, .work-filter-btn.active { background: var(--ink); color: white; border-color: var(--ink); }
+
+    .masonry { columns: 3 320px; column-gap: 16px; }
+    .masonry-item {
+      break-inside: avoid; margin-bottom: 16px;
+      border-radius: 16px; overflow: hidden; position: relative; cursor: pointer;
+      background: var(--cream-3); transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .masonry-item:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.12); }
+    .masonry-item img, .masonry-item video { width: 100%; display: block; }
+    .masonry-item-overlay {
+      position: absolute; inset: 0; background: rgba(0,0,0,0);
+      transition: background 0.3s; display: flex; align-items: flex-end;
+    }
+    .masonry-item:hover .masonry-item-overlay { background: rgba(0,0,0,0.4); }
+    .masonry-item-info {
+      padding: 16px; color: white; transform: translateY(10px); opacity: 0; transition: all 0.3s; width: 100%;
+    }
+    .masonry-item:hover .masonry-item-info { transform: translateY(0); opacity: 1; }
+    .masonry-item-title { font-weight: 700; font-size: 14px; }
+    .masonry-item-cat { font-size: 12px; opacity: 0.75; }
+    .masonry-video-badge { position: absolute; top: 12px; right: 12px; background: rgba(0,0,0,0.6); color: white; border-radius: 6px; padding: 4px 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; }
+    .masonry-placeholder { height: 220px; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--ink-4); }
+
+    /* SERVICES */
+    .services-section { background: var(--ink); color: white; padding: 80px 40px; }
+    .services-inner { max-width: 1200px; margin: 0 auto; }
+    .services-head { margin-bottom: 48px; }
+    .services-label { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); margin-bottom: 12px; }
+    .services-title { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 900; line-height: 1.1; }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width:900px) { .services-grid { grid-template-columns: 1fr; } }
+    .service-card {
+      background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px; padding: 28px; cursor: pointer; transition: all 0.25s;
+    }
+    .service-card:hover { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.18); }
+    .service-tier-label { font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; }
+    .service-name { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+    .service-desc { font-size: 14px; color: rgba(255,255,255,0.6); line-height: 1.6; margin-bottom: 20px; }
+    .service-price { font-family: 'Plus Jakarta Sans', sans-serif; font-size: 28px; font-weight: 800; margin-bottom: 16px; }
+    .service-price span { font-size: 14px; font-weight: 400; opacity: 0.5; }
+    .service-feats { list-style: none; margin-bottom: 24px; }
+    .service-feats li { display: flex; align-items: center; gap: 8px; font-size: 13px; color: rgba(255,255,255,0.75); padding: 5px 0; }
+    .service-feats li::before { content: '✓'; color: #6EE7B7; font-weight: 700; }
+    .hire-service-btn { display: block; width: 100%; padding: 12px; text-align: center; border-radius: 10px; font-weight: 700; font-size: 14px; font-family: 'Plus Jakarta Sans', sans-serif; cursor: pointer; border: none; transition: all 0.2s; }
+    .hire-service-btn-accent { background: var(--accent); color: white; }
+    .hire-service-btn-outline { background: transparent; border: 1.5px solid rgba(255,255,255,0.25); color: white; }
+    .hire-service-btn-outline:hover, .hire-service-btn-accent:hover { filter: brightness(1.1); }
+
+    /* TESTIMONIALS */
+    .testimonials-section { max-width: 1200px; margin: 0 auto; padding: 80px 40px; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width:900px) { .testimonials-grid { grid-template-columns: 1fr; } }
+    .testimonial-card { background: white; border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+    .testimonial-stars { color: #F59E0B; font-size: 13px; margin-bottom: 12px; }
+    .testimonial-text { font-size: 14px; color: var(--ink-2); line-height: 1.7; font-style: italic; margin-bottom: 16px; }
+    .testimonial-author { display: flex; align-items: center; gap: 10px; }
+    .t-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--cream-3); display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; overflow: hidden; color: var(--ink); }
+    .t-avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .t-name { font-weight: 700; font-size: 13px; }
+    .t-role { font-size: 12px; color: var(--ink-4); }
+
+    /* HIRE MODAL */
+    .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 500; align-items: center; justify-content: center; padding: 20px; backdrop-filter: blur(6px); }
+    .modal-overlay.open { display: flex; }
+    .hire-modal { background: white; border-radius: 24px; padding: 40px; max-width: 580px; width: 100%; max-height: 90vh; overflow-y: auto; }
+    .hire-modal-title { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; margin-bottom: 6px; }
+    .hire-modal-sub { font-size: 14px; color: var(--ink-3); margin-bottom: 28px; }
+    .form-group { margin-bottom: 18px; }
+    .form-label { display: block; font-size: 13px; font-weight: 600; color: var(--ink-2); margin-bottom: 8px; }
+    .form-input, .form-textarea, .form-select { width: 100%; padding: 12px 15px; background: var(--cream-2); border: 1.5px solid var(--border); border-radius: 10px; font-size: 14px; font-family: 'Inter', sans-serif; color: var(--ink); outline: none; transition: border-color 0.2s; }
+    .form-input:focus, .form-textarea:focus, .form-select:focus { border-color: var(--ink); background: white; }
+    .form-textarea { resize: vertical; min-height: 100px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .file-upload-zone { border: 2px dashed var(--border); border-radius: 10px; padding: 20px; text-align: center; cursor: pointer; background: var(--cream-2); position: relative; }
+    .file-upload-zone input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .file-upload-zone-label { font-size: 13px; color: var(--ink-3); }
+    .file-upload-list { margin-top: 10px; font-size: 12px; color: var(--ink-3); }
+    .hire-modal-footer { display: flex; gap: 12px; justify-content: flex-end; margin-top: 24px; }
+    .hire-success { text-align: center; padding: 20px; }
+
+    .port-footer { background: var(--ink); color: white; padding: 40px; text-align: center; }
+    .port-footer-text { font-size: 13px; color: rgba(255,255,255,0.4); }
+    .port-footer-text a { color: rgba(255,255,255,0.6); text-decoration: none; }
+    .port-socials { display: flex; gap: 12px; justify-content: center; margin-top: 16px; }
+    .port-social-link { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+    .port-social-link:hover { color: white; }
+
+    .alert { padding: 12px 16px; border-radius: 10px; font-size: 13px; margin-bottom: 14px; display: none; }
+    .alert.error { background: rgba(220,38,38,0.08); border: 1px solid rgba(220,38,38,0.2); color: #DC2626; display: block; }
+    .alert.success { background: rgba(26,122,74,0.08); border: 1px solid rgba(26,122,74,0.2); color: #1A7A4A; display: block; }
+
+    @media (max-width: 1024px) {
+      .port-hero { grid-template-columns: 1fr; }
+      .masonry { columns: 2 240px; }
+    }
+    @media (max-width: 768px) {
+      .port-nav { padding: 12px 20px; }
+      .port-nav-links { display: none; }
+      .port-hero { padding: 100px 20px 60px; }
+      .work-section, .testimonials-section { padding: 40px 20px; }
+      .services-section { padding: 60px 20px; }
+      .masonry { columns: 1; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="port-nav">
+  <a href="#" class="port-nav-logo">
+    <div class="port-logo-mark" id="nav-logo-mark">
+      <svg width="16" height="16" viewBox="0 0 36 36" fill="white">
+        <path d="M18 4L30 12L18 20L6 12L18 4Z" opacity="0.6"/>
+        <path d="M6 12L18 20V32L6 24V12Z" opacity="0.8"/>
+        <path d="M30 12V24L18 32V20L30 12Z"/>
+      </svg>
+    </div>
+    <span class="port-logo-name" id="nav-shop-name">Portfolio</span>
+  </a>
+  <ul class="port-nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="hire-nav-btn" onclick="openHireModal()">Hire Me &rarr;</button>
+</nav>
+
+<section class="port-hero">
+  <div class="port-hero-left">
+    <div class="port-hero-label" id="hero-label">Freelancer Portfolio</div>
+    <h1 class="port-hero-h1">Hi, I'm <em id="creator-name">...</em></h1>
+    <p class="port-hero-sub" id="hero-sub">Loading portfolio...</p>
+    <div class="port-hero-ctas">
+      <button class="btn btn-accent btn-lg" onclick="openHireModal()">Hire Me &rarr;</button>
+      <a href="#work" class="btn btn-outline btn-lg">View Work</a>
+    </div>
+  </div>
+  <div>
+    <div class="port-profile-card">
+      <div class="port-avatar" id="profile-avatar">C</div>
+      <div class="port-card-name" id="profile-name">Loading...</div>
+      <div class="port-card-title" id="profile-title">Creative Professional</div>
+      <div class="port-card-skills" id="profile-skills"></div>
+      <div class="port-card-stats">
+        <div class="port-stat"><div class="port-stat-num" id="stat-projects">&mdash;</div><div class="port-stat-lbl">Projects</div></div>
+        <div class="port-stat"><div class="port-stat-num" id="stat-rating">&mdash;</div><div class="port-stat-lbl">Rating</div></div>
+        <div class="port-stat"><div class="port-stat-num" id="stat-response">&lt; 1hr</div><div class="port-stat-lbl">Response</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="work-section" id="work">
+  <div class="section-header">
+    <div class="section-title-sm">Selected Work</div>
+    <div class="work-filters" id="work-filters">
+      <button class="work-filter-btn active" onclick="filterWork(null, this)">All Work</button>
+    </div>
+  </div>
+  <div class="masonry" id="masonry-grid">
+    <div class="masonry-item"><div class="masonry-placeholder">Loading work...</div></div>
+  </div>
+</section>
+
+<section class="services-section" id="services">
+  <div class="services-inner">
+    <div class="services-head">
+      <div class="services-label">What I Offer</div>
+      <h2 class="services-title">Services & Packages</h2>
+    </div>
+    <div class="services-grid" id="services-grid"></div>
+  </div>
+</section>
+
+<section class="testimonials-section" id="testimonials">
+  <div class="section-header">
+    <div class="section-title-sm">Client Reviews</div>
+  </div>
+  <div class="testimonials-grid" id="testimonials-grid">
+    <div style="grid-column:1/-1; text-align:center; color:var(--ink-4); padding:40px;">Loading reviews...</div>
+  </div>
+</section>
+
+<div class="modal-overlay" id="hire-modal">
+  <div class="hire-modal" id="hire-modal-inner">
+    <div id="hire-form-wrap">
+      <h2 class="hire-modal-title" id="hire-modal-title">Work Inquiry</h2>
+      <p class="hire-modal-sub">Submit your project details for a prompt response within 24 hours.</p>
+
+      <div id="hire-alert" class="alert"></div>
+
+      <div class="form-group">
+        <label class="form-label">Your Name *</label>
+        <input type="text" id="h-name" class="form-input" placeholder="Full name" />
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Email *</label>
+          <input type="email" id="h-email" class="form-input" placeholder="you@email.com" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone (optional)</label>
+          <input type="tel" id="h-phone" class="form-input" placeholder="+1234567890" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Project Type</label>
+        <select id="h-type" class="form-select form-input">
+          <option value="">Select project type...</option>
+          <option>Brand Identity</option>
+          <option>Logo Design</option>
+          <option>Web Design</option>
+          <option>Motion Graphics</option>
+          <option>Photography</option>
+          <option>Videography</option>
+          <option>Illustration</option>
+          <option>UI/UX Design</option>
+          <option>Social Media Content</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Project Requirements *</label>
+        <textarea id="h-desc" class="form-textarea" placeholder="Describe project scope, goals, references, and timeline..."></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Budget Min</label>
+          <input type="number" id="h-budget-min" class="form-input" placeholder="500" />
+        </div>
+        <div class="form-group">
+          <label class="form-label">Budget Max</label>
+          <input type="number" id="h-budget-max" class="form-input" placeholder="1500" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Deadline</label>
+        <input type="date" id="h-deadline" class="form-input" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Attachments (optional)</label>
+        <div class="file-upload-zone" id="h-file-zone">
+          <input type="file" id="h-files" multiple accept="image/*,.pdf,.zip,.doc,.docx" onchange="handleHireFiles(this)" />
+          <div class="file-upload-zone-label">Click to attach project briefs or reference files</div>
+          <div class="file-upload-list" id="h-file-list"></div>
+        </div>
+      </div>
+      <div class="hire-modal-footer">
+        <button class="btn btn-outline" onclick="closeHireModal()">Cancel</button>
+        <button class="btn btn-accent" id="hire-submit-btn" onclick="submitHireInquiry()">Submit Inquiry &rarr;</button>
+      </div>
+    </div>
+
+    <div id="hire-success-wrap" class="hire-success" style="display:none;">
+      <h3 style="font-family:'Plus Jakarta Sans'; font-weight:800; font-size:22px; margin-bottom:8px;">Inquiry Submitted</h3>
+      <p style="color:var(--ink-3); font-size:14px; margin-bottom:24px;">Your project brief has been received. You will receive a response within 24 hours.</p>
+      <button class="btn btn-dark" onclick="closeHireModal()">Close Window</button>
+    </div>
+  </div>
+</div>
+
+<section id="contact"></section>
+<footer class="port-footer">
+  <div class="port-footer-text" id="footer-text">
+    Portfolio by <span id="footer-name">Creator</span> · Powered by <a href="/">Gemtrove</a>
+  </div>
+  <div class="port-socials" id="footer-socials"></div>
+</footer>
+
+<script>
+const params = new URLSearchParams(location.search);
+const shopId = params.get('shop') || params.get('shop_id') || 1;
+
+let shopData = null;
+let allPortfolioItems = [];
+let activeWorkCategory = null;
+let selectedServiceForHire = null;
+let hireFileUrls = [];
+
+async function loadPortfolio() {
+  try {
+    const res = await fetch('/api/get_shop.php?shop_id=' + shopId);
+    const data = await res.json();
+    if (data.status !== 'success') throw new Error(data.message);
+
+    shopData = data.data;
+    const shop = shopData.shop_details;
+    allPortfolioItems = shopData.portfolio_items || [];
+
+    if (shop.mode === 'store') {
+      window.location.href = '/shop.html?shop=' + shopId;
+      return;
+    }
+
+    document.title = (shop.name || 'Portfolio') + ' — Gemtrove';
+
+    document.getElementById('creator-name').textContent = shop.name || 'Creator';
+    document.getElementById('hero-sub').textContent = shop.description || shop.tagline || 'Creative professional available for hire.';
+    document.getElementById('profile-name').textContent = shop.name || '';
+    document.getElementById('profile-title').textContent = shop.tagline || 'Creative Professional';
+    document.getElementById('footer-name').textContent = shop.name || '';
+
+    if (shop.logo_url) {
+      document.getElementById('nav-logo-mark').innerHTML = `<img src="${shop.logo_url}" style="width:100%;height:100%;object-fit:cover;border-radius:10px;" />`;
+    }
+    document.getElementById('nav-shop-name').textContent = shop.name || '';
+
+    const avEl = document.getElementById('profile-avatar');
+    if (shop.logo_url) avEl.innerHTML = `<img src="${shop.logo_url}" />`;
+    else avEl.textContent = (shop.name || 'C').charAt(0).toUpperCase();
+
+    document.getElementById('stat-projects').textContent = allPortfolioItems.length || (shopData.products?.length || 0);
+
+    if (shop.social_links) {
+      const sl = typeof shop.social_links === 'string' ? JSON.parse(shop.social_links) : shop.social_links;
+      const socials = document.getElementById('footer-socials');
+      const links = [
+        ['twitter', 'Twitter', sl.twitter], ['instagram', 'Instagram', sl.instagram],
+        ['linkedin', 'LinkedIn', sl.linkedin], ['behance', 'Behance', sl.behance],
+        ['dribbble', 'Dribbble', sl.dribbble]
+      ];
+      socials.innerHTML = links.filter(l => l[2]).map(l => `<a href="${l[2]}" class="port-social-link" target="_blank">${l[1]}</a>`).join('');
+    }
+
+    renderWork(allPortfolioItems);
+    buildWorkFilters(allPortfolioItems);
+    renderServices(shopData.products || []);
+    renderTestimonials(shopData.testimonials || []);
+    document.getElementById('hire-modal-title').textContent = 'Hire ' + (shop.name || 'Me');
+
+  } catch(err) {
+    document.getElementById('masonry-grid').innerHTML = `<div style="text-align:center;color:#DC2626;padding:40px;">${err.message}</div>`;
+  }
+}
+
+function buildWorkFilters(items) {
+  const cats = [...new Set(items.map(i => i.category).filter(Boolean))];
+  const container = document.getElementById('work-filters');
+  cats.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'work-filter-btn';
+    btn.textContent = cat;
+    btn.onclick = () => filterWork(cat, btn);
+    container.appendChild(btn);
+  });
+}
+
+function filterWork(cat, btn) {
+  activeWorkCategory = cat;
+  document.querySelectorAll('.work-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const filtered = cat ? allPortfolioItems.filter(i => i.category === cat) : allPortfolioItems;
+  renderWork(filtered);
+}
+
+function renderWork(items) {
+  const grid = document.getElementById('masonry-grid');
+  if (!items.length) {
+    grid.innerHTML = '<div style="text-align:center;color:var(--ink-4);padding:60px;grid-column:1/-1;">No portfolio items uploaded yet.</div>';
+    return;
+  }
+
+  grid.innerHTML = items.map(item => `
+    <div class="masonry-item" onclick="openWorkItem(${item.item_id})">
+      ${item.media_type === 'video' ? `
+        <video src="${item.media_url}" preload="none" playsinline muted loop onmouseenter="this.play()" onmouseleave="this.pause();this.currentTime=0;"></video>
+        <span class="masonry-video-badge">VIDEO</span>
+      ` : `
+        <img src="${item.media_url}" alt="${item.title}" loading="lazy" />
+      `}
+      <div class="masonry-item-overlay">
+        <div class="masonry-item-info">
+          <div class="masonry-item-title">${item.title}</div>
+          ${item.category ? `<div class="masonry-item-cat">${item.category}</div>` : ''}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function openWorkItem(id) {
+  const item = allPortfolioItems.find(i => i.item_id === id);
+  if (!item) return;
+  if (item.external_url) { window.open(item.external_url, '_blank'); return; }
+  const overlay = document.createElement('div');
+  overlay.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.95);z-index:999;display:flex;align-items:center;justify-content:center;cursor:pointer;';
+  overlay.onclick = () => overlay.remove();
+  overlay.innerHTML = item.media_type === 'video'
+    ? `<video src="${item.media_url}" controls autoplay style="max-width:90vw;max-height:90vh;border-radius:12px;"></video>`
+    : `<img src="${item.media_url}" style="max-width:90vw;max-height:90vh;border-radius:12px;object-fit:contain;" />`;
+  document.body.appendChild(overlay);
+}
+
+function renderServices(products) {
+  const grid = document.getElementById('services-grid');
+  const services = products.filter(p => p.product_type === 'service');
+  if (!services.length) { document.getElementById('services').style.display = 'none'; return; }
+
+  grid.innerHTML = services.map((p, idx) => {
+    const tiers = typeof p.service_tiers === 'string' ? JSON.parse(p.service_tiers || '{}') : (p.service_tiers || {});
+    const tierKeys = Object.keys(tiers);
+    return `
+      <div class="service-card" onclick="openHireModal('${p.title}')">
+        <div class="service-tier-label">${idx === 0 ? 'Featured Package' : idx === 1 ? 'Premium Package' : 'Standard Package'}</div>
+        <div class="service-name">${p.title}</div>
+        <div class="service-desc">${p.description || ''}</div>
+        <div class="service-price">$${parseFloat(p.price).toLocaleString()} <span>/ project</span></div>
+        ${tierKeys.length ? `
+        <ul class="service-feats">
+          ${tierKeys.map(k => `<li>${k.charAt(0).toUpperCase()+k.slice(1)}: $${tiers[k].price || '—'}${tiers[k].description ? ' — ' + tiers[k].description : ''}</li>`).join('')}
+        </ul>` : ''}
+        <button class="hire-service-btn ${idx === 0 ? 'hire-service-btn-accent' : 'hire-service-btn-outline'}">
+          Inquire for This Package &rarr;
+        </button>
+      </div>`;
+  }).join('');
+}
+
+function renderTestimonials(testimonials) {
+  const grid = document.getElementById('testimonials-grid');
+  if (!testimonials.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;color:var(--ink-4);padding:40px;">No reviews yet.</div>';
+    return;
+  }
+  grid.innerHTML = testimonials.map(t => `
+    <div class="testimonial-card">
+      <div class="testimonial-stars">${'★'.repeat(t.rating||5)}</div>
+      <p class="testimonial-text">"${t.content}"</p>
+      <div class="testimonial-author">
+        <div class="t-avatar">
+          ${t.client_photo ? `<img src="${t.client_photo}" />` : t.client_name.charAt(0)}
+        </div>
+        <div>
+          <div class="t-name">${t.client_name}</div>
+          ${t.client_title ? `<div class="t-role">${t.client_title}</div>` : ''}
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function openHireModal(serviceTitle) {
+  selectedServiceForHire = serviceTitle || null;
+  if (serviceTitle) document.getElementById('h-type').value = serviceTitle;
+  document.getElementById('hire-form-wrap').style.display = '';
+  document.getElementById('hire-success-wrap').style.display = 'none';
+  document.getElementById('hire-alert').className = 'alert';
+  document.getElementById('hire-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeHireModal() {
+  document.getElementById('hire-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+async function handleHireFiles(input) {
+  const list = document.getElementById('h-file-list');
+  list.textContent = 'Uploading attachments...';
+  const fd = new FormData();
+  for (const f of input.files) fd.append('files[]', f);
+  fd.append('type', 'inquiry');
+  try {
+    const res = await fetch('/api/upload_media.php', { method: 'POST', body: fd });
+    const data = await res.json();
+    if (data.status === 'success') {
+      hireFileUrls = data.data.files.map(f => f.url);
+      list.textContent = data.data.files.map(f => f.name).join(', ');
+    }
+  } catch(e) { list.textContent = Array.from(input.files).map(f => f.name).join(', '); }
+}
+
+async function submitHireInquiry() {
+  const btn = document.getElementById('hire-submit-btn');
+  const alertEl = document.getElementById('hire-alert');
+  alertEl.className = 'alert';
+
+  const name = document.getElementById('h-name').value.trim();
+  const email = document.getElementById('h-email').value.trim();
+  const desc = document.getElementById('h-desc').value.trim();
+
+  if (!name || !email || !desc) {
+    alertEl.textContent = 'Please complete your name, email, and project description.';
+    alertEl.className = 'alert error';
+    return;
+  }
+
+  btn.disabled = true; btn.textContent = 'Sending...';
+
+  const payload = {
+    client_name: name, client_email: email,
+    client_phone: document.getElementById('h-phone').value,
+    project_type: document.getElementById('h-type').value || selectedServiceForHire || '',
+    description: desc,
+    budget_min: parseFloat(document.getElementById('h-budget-min').value) || null,
+    budget_max: parseFloat(document.getElementById('h-budget-max').value) || null,
+    deadline: document.getElementById('h-deadline').value || null,
+    attachments: hireFileUrls,
+  };
+
+  try {
+    const res = await fetch('/api/hire_inquiries.php?action=submit&shop_id=' + shopId, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    const data = await res.json();
+    if (data.status !== 'success') throw new Error(data.message);
+    document.getElementById('hire-form-wrap').style.display = 'none';
+    document.getElementById('hire-success-wrap').style.display = '';
+  } catch(err) {
+    alertEl.textContent = err.message || 'Failed to submit inquiry.';
+    alertEl.className = 'alert error';
+    btn.disabled = false; btn.textContent = 'Submit Inquiry \u2192';
+  }
+}
+
+document.getElementById('hire-modal').addEventListener('click', function(e) {
+  if (e.target === this) closeHireModal();
+});
+
+loadPortfolio();
+</script>
+</body>
+</html>

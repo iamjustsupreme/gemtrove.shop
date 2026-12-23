@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Privacy Policy — Gemtrove</title>
+  <meta name="description" content="Gemtrove Global Privacy Policy. Comprehensive data protection, compliance frameworks (GDPR, CCPA, NDPA), and cryptographic safeguards by SocialGem LLC." />
+
+  <!-- Editorial Typography matching Gemtrove Design Language -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind for Footer Compatibility -->
+  <script>
+    tailwind = { corePlugins: { preflight: false } }
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    /* =========================================================
+       EDITORIAL DESIGN LANGUAGE & PALETTE
+       ========================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg: #F7F5F0; 
+      --bg-alt: #EFECE6;
+      --card: #FFFFFF;
+      --ink: #1C1B1A;
+      --ink-light: #4A4846;
+      --ink-lighter: #8A8886;
+      --accent: #FF5335;
+      --accent-hover: #E33E20;
+
+      --bento-1: #F4E8D8;
+      --bento-2: #E8EDDF;
+      --bento-3: #1C1B1A;
+      --bento-4: #FAD4D4;
+
+      --separator: rgba(28, 27, 26, 0.08);
+      --border-dark: rgba(28, 27, 26, 0.12);
+
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --radius-pill: 999px;
+
+      --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-serif: 'Playfair Display', serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      width: 100%;
+      background: var(--bg);
+      font-family: var(--font-sans);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.75;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Tactile Paper Grain Overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; width: 100vw; height: 100vh;
+      background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="noiseFilter"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23noiseFilter)" opacity="0.04"/%3E%3C/svg%3E');
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* =========================================================
+       FLOATING ISLAND NAVIGATION
+       ========================================================= */
+    nav#navbar {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 40px);
+      max-width: 1120px;
+      height: 68px;
+      background: rgba(247, 245, 240, 0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(28, 27, 26, 0.1);
+      border-radius: var(--radius-pill);
+      box-shadow: 0 12px 36px -8px rgba(28, 27, 26, 0.08);
+      z-index: 500;
+      transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    nav#navbar.scrolled {
+      background: rgba(255, 255, 255, 0.95);
+      top: 14px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-inner {
+      height: 100%;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: var(--font-serif);
+      font-weight: 800;
+      font-size: 24px;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--accent); }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-links a {
+      color: var(--ink-light);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 24px;
+      border-radius: var(--radius-pill);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+    }
+    .btn-ghost {
+      color: var(--ink);
+      background: transparent;
+    }
+    .btn-ghost:hover { background: rgba(0,0,0,0.05); }
+    .btn-fill {
+      background: var(--accent);
+      color: #FFF;
+      box-shadow: 0 4px 14px rgba(255, 83, 53, 0.3);
+    }
+    .btn-fill:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 83, 53, 0.4);
+    }
+
+    /* Minimalist 2-bar hamburger */
+    .minimal-hamburger {
+      display: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 6px;
+      width: 36px;
+      height: 36px;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+    .minimal-hamburger span {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 999px;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .minimal-hamburger.open span:nth-child(1) {
+      transform: translateY(4px) rotate(45deg);
+    }
+    .minimal-hamburger.open span:nth-child(2) {
+      transform: translateY(-4px) rotate(-45deg);
+    }
+
+    /* Mobile drawer navigation */
+    .mobile-nav-drawer {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 490;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 24px;
+      padding: 40px;
+    }
+    .mobile-nav-drawer.open { display: flex; }
+    .mobile-nav-drawer a {
+      font-family: var(--font-serif);
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    /* =========================================================
+       HERO / INTRO SECTION
+       ========================================================= */
+    .legal-hero {
+      padding: 160px 0 60px;
+      border-bottom: 1px solid var(--separator);
+    }
+
+    .editorial-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .editorial-badge::before {
+      content: '';
+      width: 14px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    .legal-hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(42px, 5.5vw, 76px);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      margin-bottom: 24px;
+    }
+
+    .legal-hero p {
+      font-size: 19px;
+      color: var(--ink-light);
+      max-width: 820px;
+      line-height: 1.6;
+    }
+
+    .meta-ticker {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px dashed var(--separator);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-lighter);
+      font-family: var(--font-mono);
+    }
+    .meta-ticker strong {
+      color: var(--ink);
+    }
+
+    /* =========================================================
+       EDITORIAL TWO-COLUMN LEGAL LAYOUT
+       ========================================================= */
+    .legal-layout {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      gap: 80px;
+      padding: 60px 0 120px;
+      position: relative;
+    }
+
+    /* Sticky Table of Contents */
+    .legal-sidebar {
+      position: sticky;
+      top: 110px;
+      height: fit-content;
+      max-height: calc(100vh - 140px);
+      overflow-y: auto;
+      scrollbar-width: none;
+      padding-right: 12px;
+    }
+    .legal-sidebar::-webkit-scrollbar { display: none; }
+
+    .toc-title {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--ink);
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-left: 2px solid var(--separator);
+    }
+
+    .toc-list li a {
+      display: block;
+      padding: 6px 0 6px 18px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-lighter);
+      text-decoration: none;
+      transition: all 0.2s ease;
+      line-height: 1.4;
+      border-left: 2px solid transparent;
+      margin-left: -2px;
+    }
+    .toc-list li a:hover,
+    .toc-list li a.active {
+      color: var(--ink);
+      border-left-color: var(--accent);
+      font-weight: 700;
+      padding-left: 22px;
+    }
+
+    /* Main Legal Document Body */
+    .legal-body {
+      min-width: 0;
+    }
+
+    .clause-block {
+      margin-bottom: 64px;
+      scroll-margin-top: 120px;
+    }
+
+    .clause-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .clause-title {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3vw, 36px);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      margin-bottom: 20px;
+    }
+
+    .clause-text {
+      font-size: 16.5px;
+      color: var(--ink-light);
+      margin-bottom: 18px;
+      line-height: 1.75;
+    }
+
+    .clause-list {
+      margin: 20px 0 24px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      color: var(--ink-light);
+      font-size: 16px;
+    }
+    .clause-list li {
+      padding-left: 6px;
+    }
+
+    .clause-subhead {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--ink);
+      margin: 32px 0 14px;
+    }
+
+    /* Highlight Callouts */
+    .callout-box {
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+      margin: 28px 0;
+      border: 1px solid var(--border-dark);
+      background: var(--card);
+    }
+    .callout-box.accent {
+      background: var(--bento-1);
+      border-color: rgba(184, 134, 11, 0.2);
+    }
+    .callout-box.charcoal {
+      background: var(--ink);
+      color: #FFF;
+      border: none;
+    }
+    .callout-box.charcoal p { color: rgba(255, 255, 255, 0.85); }
+    .callout-box.charcoal strong { color: #FFF; }
+    .callout-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    /* Data Tables inside Legal */
+    .legal-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: 24px 0 32px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-dark);
+      background: var(--card);
+    }
+    .legal-table {
+      width: 100%;
+      min-width: 600px;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .legal-table th {
+      background: rgba(247, 245, 240, 0.7);
+      padding: 14px 18px;
+      text-align: left;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 11px;
+      color: var(--ink);
+      border-bottom: 1px solid var(--separator);
+    }
+    .legal-table td {
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--separator);
+      color: var(--ink-light);
+      vertical-align: top;
+      line-height: 1.6;
+    }
+    .legal-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    /* =========================================================
+       RESPONSIVE RULES
+       ========================================================= */
+    @media (max-width: 1024px) {
+      .legal-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+      }
+      .legal-sidebar {
+        display: none;
+      }
+      .nav-links { display: none; }
+      .minimal-hamburger { display: flex; }
+    }
+
+    @media (max-width: 640px) {
+      .legal-hero { padding: 130px 0 40px; }
+      .meta-ticker { gap: 16px; }
+      .clause-block { margin-bottom: 48px; }
+      .callout-box { padding: 20px 18px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- MOBILE NAVIGATION DRAWER -->
+  <div class="mobile-nav-drawer" id="mobile-drawer">
+    <a href="/" onclick="toggleMobileNav()">Home</a>
+    <a href="/#features" onclick="toggleMobileNav()">Features</a>
+    <a href="/#pricing" onclick="toggleMobileNav()">Pricing</a>
+    <a href="/terms.html" onclick="toggleMobileNav()">Terms</a>
+    <a href="/privacy.html" onclick="toggleMobileNav()" style="color:var(--accent);">Privacy</a>
+    <div style="margin-top: 30px; display: flex; flex-direction: column; gap: 14px; width: 100%; max-width: 280px;">
+      <a href="/login.html" class="btn btn-ghost" style="border: 1px solid var(--ink); padding: 14px;">Sign In</a>
+      <a href="/signup.html" class="btn btn-fill" style="padding: 14px;">Start Your Store</a>
+    </div>
+  </div>
+
+  <!-- FLOATING COMMAND PILL (EXACT HOMEPAGE DNA) -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="/" class="logo">Gemtrove<span>.</span></a>
+
+      <ul class="nav-links">
+        <li><a href="/#product">The Story</a></li>
+        <li><a href="/#features">Features</a></li>
+        <li><a href="/#pricing">Pricing</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+      </ul>
+
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <a href="/login.html" class="btn btn-ghost" style="display:none; @media(min-width:768px){display:inline-flex;}">Sign In</a>
+        <a href="/signup.html" class="btn btn-fill">Start Building</a>
+        <button class="minimal-hamburger" id="hamburger-btn" onclick="toggleMobileNav()" aria-label="Toggle Navigation">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- EDITORIAL HERO HEADER -->
+  <header class="legal-hero">
+    <div class="container">
+      <div class="editorial-badge">Data Privacy & Sovereignty Framework</div>
+      <h1>Privacy Policy</h1>
+      <p>
+        At Gemtrove, we engineer privacy into our foundation. This policy details how SocialGem LLC collects, protects, processes, and respects personal information across our storefront infrastructure, milestone escrow engines, and creator dashboards.
+      </p>
+
+      <div class="meta-ticker">
+        <div>DATA CONTROLLER: <strong>SOCIALGEM LLC (DELAWARE)</strong></div>
+        <div>EFFECTIVE DATE: <strong>NOVEMBER 04, 2026</strong></div>
+        <div>GLOBAL COMPLIANCE: <strong>GDPR &bull; CCPA/CPRA &bull; DPDPA &bull; NDPA</strong></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- TWO-COLUMN EDITORIAL CONTENT -->
+  <main class="container">
+    <div class="legal-layout">
+
+      <!-- STICKY TABLE OF CONTENTS -->
+      <aside class="legal-sidebar">
+        <span class="toc-title">Table of Clauses</span>
+        <ul class="toc-list" id="toc-list">
+          <li><a href="#sec-1" class="active">1. Scope & Governance</a></li>
+          <li><a href="#sec-2">2. Roles: Controller vs Processor</a></li>
+          <li><a href="#sec-3">3. Personal Data We Collect</a></li>
+          <li><a href="#sec-4">4. Legal Bases for Processing</a></li>
+          <li><a href="#sec-5">5. How We Use Information</a></li>
+          <li><a href="#sec-6">6. Payments & PCI-DSS</a></li>
+          <li><a href="#sec-7">7. Pixels, Analytics & WhatsApp</a></li>
+          <li><a href="#sec-8">8. Cookies & Telemetry</a></li>
+          <li><a href="#sec-9">9. Sub-Processors & Sharing</a></li>
+          <li><a href="#sec-10">10. Cross-Border Transfers</a></li>
+          <li><a href="#sec-11">11. Data Retention & Purging</a></li>
+          <li><a href="#sec-12">12. Cryptographic Security</a></li>
+          <li><a href="#sec-13">13. GDPR & Global Rights</a></li>
+          <li><a href="#sec-14">14. California Privacy (CCPA)</a></li>
+          <li><a href="#sec-15">15. Children's Protection</a></li>
+          <li><a href="#sec-16">16. Amendments & Notice</a></li>
+          <li><a href="#sec-17">17. DPO & Supervisory Inquiries</a></li>
+        </ul>
+      </aside>
+
+      <!-- DOCUMENT BODY -->
+      <article class="legal-body">
+
+        <!-- 1. SCOPE -->
+        <section class="clause-block" id="sec-1">
+          <span class="clause-num">Clause 01</span>
+          <h2 class="clause-title">Scope, Mission & Global Governance</h2>
+          <p class="clause-text">
+            SocialGem LLC ("Gemtrove", "we", "us", or "our") operates the software platforms located at <strong>gemtrove.shop</strong>, its merchant subdomains, localized interfaces, and associated application programming interfaces (APIs). We believe independence for creators demands total transparency in data governance.
+          </p>
+          <p class="clause-text">
+            This Global Privacy Policy applies to all individuals who interact with our ecosystem:
+          </p>
+          <ul class="clause-list">
+            <li><strong>Merchants & Creators:</strong> Individuals and business entities setting up storefronts, portfolios, digital products, and billing subscriptions.</li>
+            <li><strong>Buyers & End-Customers:</strong> Individuals browsing creator storefronts, purchasing digital downloads or physical goods, and reserving event tickets.</li>
+            <li><strong>Freelancers & Commissioning Clients:</strong> Counterparties utilizing our milestone escrow facility to agree upon deliverables and clear milestone funds.</li>
+            <li><strong>Studio Visitors:</strong> Casual explorers browsing our public landing pages and educational articles.</li>
+          </ul>
+        </section>
+
+        <!-- 2. CONTROLLER VS PROCESSOR -->
+        <section class="clause-block" id="sec-2">
+          <span class="clause-num">Clause 02</span>
+          <h2 class="clause-title">Dual Roles: Data Controller vs. Data Processor</h2>
+          <p class="clause-text">
+            Under international privacy regulations (such as Article 4 of the EU General Data Protection Regulation and comparable definitions in the Delaware Personal Data Privacy Act and the Nigeria Data Protection Act), Gemtrove operates in dual legal capacities depending on the context of the data interaction:
+          </p>
+
+          <div class="callout-box accent">
+            <div class="callout-title">1. Gemtrove as Data Controller</div>
+            <p class="clause-text" style="margin:0; font-size:14.5px;">
+              We act as a Data Controller with respect to the account information, identity records, subscription billing logs, and telemetry of our direct merchants, creators, and platform visitors. We directly determine the purposes and technical means of processing this data.
+            </p>
+          </div>
+
+          <div class="callout-box">
+            <div class="callout-title">2. Gemtrove as Data Processor / Service Provider</div>
+            <p class="clause-text" style="margin:0; font-size:14.5px;">
+              When end-buyers purchase goods, download files, or input customer information on an individual merchant’s hosted storefront (e.g., <code>atelier.gemtrove.shop</code>), <strong>the merchant is the primary Data Controller</strong>. Gemtrove processes customer names, delivery addresses, and cart values solely on the instructions of the merchant as a Data Processor / Service Provider.
+            </p>
+          </div>
+        </section>
+
+        <!-- 3. DATA COLLECTED -->
+        <section class="clause-block" id="sec-3">
+          <span class="clause-num">Clause 03</span>
+          <h2 class="clause-title">Categories of Personal Data Collected</h2>
+          <p class="clause-text">
+            We collect information that identifies, relates to, describes, or is reasonably capable of being associated with you. This data falls into distinct operational categories:
+          </p>
+
+          <div class="legal-table-wrap">
+            <table class="legal-table">
+              <thead>
+                <tr>
+                  <th>Category</th>
+                  <th>Data Points Collected</th>
+                  <th>Primary Source</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Identity & Contact</strong></td>
+                  <td>Legal names, trading aliases, verified email addresses, physical mailing coordinates, telephone contact numbers, and avatars.</td>
+                  <td>User direct registration forms and OAuth profile authentications.</td>
+                </tr>
+                <tr>
+                  <td><strong>Merchant KYC & Compliance</strong></td>
+                  <td>Government identification, business entity registration filings, tax identification numbers (EIN, VAT ID), and utility proofs of address.</td>
+                  <td>Merchants requesting payout clearances or milestone contract authorizations.</td>
+                </tr>
+                <tr>
+                  <td><strong>Commercial & Transactional</strong></td>
+                  <td>Order IDs, SKUs purchased, delivery physical addresses, download tokens, QR ticket codes, bundle preferences, and custom gig requirements.</td>
+                  <td>Checkout processing pipelines and digital dispatch logs.</td>
+                </tr>
+                <tr>
+                  <td><strong>Escrow & Messaging Data</strong></td>
+                  <td>Contract deliverables, milestone acceptance timestamps, inspection feedback, dispute logs, and internal direct messages.</td>
+                  <td>Atelier communication modules and milestone verification endpoints.</td>
+                </tr>
+                <tr>
+                  <td><strong>Device & Telemetry</strong></td>
+                  <td>IP addresses, browser signatures, operating system revisions, viewport resolutions, referring URLs, and automated crash traces.</td>
+                  <td>Automated web server access logs and telemetry diagnostics.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- 4. LEGAL BASES -->
+        <section class="clause-block" id="sec-4">
+          <span class="clause-num">Clause 04</span>
+          <h2 class="clause-title">Legal Bases for Processing (GDPR, DPDPA & NDPA)</h2>
+          <p class="clause-text">
+            We process personal data only when substantiated by valid statutory legal grounds recognized under global privacy laws:
+          </p>
+          <ul class="clause-list">
+            <li><strong>Performance of a Contract (Art. 6(1)(b) GDPR):</strong> To host your storefront, verify digital file authenticity, execute automated download dispatch, and hold escrow milestones until contractual requirements are fulfilled.</li>
+            <li><strong>Legal & Regulatory Obligation (Art. 6(1)(c) GDPR):</strong> To comply with federal and international anti-money laundering (AML) directives, tax filings, financial reporting mandates, and valid judicial subpoenas.</li>
+            <li><strong>Legitimate Interests (Art. 6(1)(f) GDPR):</strong> To detect unauthorized storefront themes, defend against denial-of-service incursions, prevent card fraud across checkouts, and maintain the aesthetic and technological integrity of the platform.</li>
+            <li><strong>Explicit Consent (Art. 6(1)(a) GDPR):</strong> For non-essential performance cookies, merchant marketing newsletters, and third-party advertising tracking integrations.</li>
+          </ul>
+        </section>
+
+        <!-- 5. HOW WE USE DATA -->
+        <section class="clause-block" id="sec-5">
+          <span class="clause-num">Clause 05</span>
+          <h2 class="clause-title">How Personal Information Is Utilized</h2>
+          <p class="clause-text">
+            We strictly limit the operational usage of your personal information to explicit, authorized purposes:
+          </p>
+          <ul class="clause-list">
+            <li><strong>Store Provisioning:</strong> Initializing database partitions, mapping custom CNAME root domains, compiling CSS themes, and delivering dynamic storefront interfaces.</li>
+            <li><strong>Order Fulfillment:</strong> Generating real-time download links for digital files, formatting customer dispatch manifests, and routing webhook alerts for inventory adjustments.</li>
+            <li><strong>Financial Settlement:</strong> Calculating merchant available balances, issuing renewal invoices, enforcing 30-day billing intervals, and clearing payouts to connected bank accounts.</li>
+            <li><strong>Arbitration & Support:</strong> Reviewing file attachments and correspondence during contested milestone escrow disputes to render unbiased contractual determinations.</li>
+            <li><strong>Security Diagnostics:</strong> Sandboxing custom HTML theme uploads to verify the absence of unauthorized cryptocurrency miners, malicious iframes, or session hijacking scripts.</li>
+          </ul>
+        </section>
+
+        <!-- 6. PAYMENTS & PCI-DSS -->
+        <section class="clause-block" id="sec-6">
+          <span class="clause-num">Clause 06</span>
+          <h2 class="clause-title">Payments, Banking Coordinates & PCI-DSS Architecture</h2>
+          <p class="clause-text">
+            Gemtrove takes financial privacy seriously. <strong>We never capture, log, or store raw credit card Primary Account Numbers (PAN), CVV/CVC security codes, or PIN credentials on our internal database infrastructure.</strong>
+          </p>
+          <p class="clause-text">
+            Payment transactions are executed through direct client-side cryptographic tokenization powered by certified PCI-DSS Level 1 service providers:
+          </p>
+          <ul class="clause-list">
+            <li><strong>Stripe, Inc.:</strong> Processes international card transactions, Apple Pay, Google Pay, and Stripe Express Connect disbursements in USD, EUR, GBP, and major world currencies.</li>
+            <li><strong>Paystack Payments Limited:</strong> Facilitates native Nigerian Naira (NGN), Ghanaian Cedi, and South African Rand card authorizations, bank transfers, USSD strings, and direct merchant payouts.</li>
+          </ul>
+          <p class="clause-text">
+            We retain only anonymized transaction metadata: gateway payment references, the last four digits of the payment card, card brand, expiration month/year, and settlement timestamps to populate your merchant accounting ledger.
+          </p>
+        </section>
+
+        <!-- 7. PIXELS & WHATSAPP -->
+        <section class="clause-block" id="sec-7">
+          <span class="clause-num">Clause 07</span>
+          <h2 class="clause-title">Merchant Tracking Pixels, Custom Scripts & WhatsApp Redirects</h2>
+          <p class="clause-text">
+            Gemtrove enables merchants to link third-party analytics instrumentation (such as Meta Facebook Pixels, Google Analytics 4 tags, and TikTok tracking beacons) and configure direct WhatsApp checkout numbers.
+          </p>
+          <div class="callout-box charcoal">
+            <div class="callout-title" style="color:#FFF;">Merchant Responsibility Notice</div>
+            <p style="margin:0; font-size:14.5px;">
+              When a merchant injects a tracking pixel into their storefront, that merchant acts as an independent Data Controller under GDPR, NDPA, and CCPA. The merchant is legally required to present a valid cookie consent banner to their store visitors and ensure tracking tags are suppressed until affirmative opt-in consent has been granted by the buyer.
+            </p>
+          </div>
+          <p class="clause-text">
+            For WhatsApp direct checkout features, telephone numbers and unencrypted pre-filled order payloads are transmitted directly to WhatsApp LLC / Meta Platforms. Gemtrove does not control Meta's internal telecommunication data handling once the customer departs our web domain.
+          </p>
+        </section>
+
+        <!-- 8. COOKIES -->
+        <section class="clause-block" id="sec-8">
+          <span class="clause-num">Clause 08</span>
+          <h2 class="clause-title">Cookies, Session Tokens & Telemetry Beacons</h2>
+          <p class="clause-text">
+            We deploy minimal, highly performant cookies and session tokens necessary to sustain an editorial studio experience. We categorize cookies into two strict tiers:
+          </p>
+          <ul class="clause-list">
+            <li><strong>Essential Session Cookies:</strong> Stateless JSON Web Tokens (JWT) and encrypted session cookies (e.g., <code>gemtrove_token</code>) required to keep you signed into the Atelier dashboard, retain cart contents across visits, and protect against Cross-Site Request Forgery (CSRF). These cannot be disabled without breaking system utility.</li>
+            <li><strong>Telemetry & Performance Cookies:</strong> Aggregated, privacy-preserving server logs used to chart visitor volume, geographic distribution, and page speed latencies. We do not sell your telemetry to third-party data brokers.</li>
+          </ul>
+        </section>
+
+        <!-- 9. SUB-PROCESSORS -->
+        <section class="clause-block" id="sec-9">
+          <span class="clause-num">Clause 09</span>
+          <h2 class="clause-title">Sub-Processors & Authorized Disclosures</h2>
+          <p class="clause-text">
+            We do not monetize your personal information. We disclose data solely to vetted third-party infrastructure sub-processors subject to strict Data Processing Agreements (DPAs) with confidentiality covenants:
+          </p>
+          <ul class="clause-list">
+            <li><strong>Cloud Hosting & Edge Routing:</strong> Amazon Web Services (AWS) and Cloudflare, Inc. (providing globally distributed CDN caching, DDoS mitigation, and encrypted asset storage).</li>
+            <li><strong>Payment Gateways:</strong> Stripe, Inc. and Paystack Payments Limited (processing customer transactions and processing automated escrow payouts).</li>
+            <li><strong>Transactional Email Dispatch:</strong> Scalable enterprise SMTP relays used solely to deliver one-time download links, digital tickets, billing notifications, and security alerts.</li>
+            <li><strong>Judicial & Regulatory Mandates:</strong> We disclose customer or merchant data only if compelled by a lawful court order, search warrant, or binding statutory directive issued by competent law enforcement bodies.</li>
+          </ul>
+        </section>
+
+        <!-- 10. CROSS-BORDER TRANSFERS -->
+        <section class="clause-block" id="sec-10">
+          <span class="clause-num">Clause 10</span>
+          <h2 class="clause-title">Cross-Border Data Transfers & International Safeguards</h2>
+          <p class="clause-text">
+            Gemtrove operates globally, with core database infrastructure maintained in certified data centers within the United States of America. If you access our platform from the European Economic Area (EEA), the United Kingdom, or jurisdictions governed by the Nigeria Data Protection Act, your data will be transferred across international borders.
+          </p>
+          <p class="clause-text">
+            We ensure all transfers outside the jurisdiction of origin are shielded by robust legal mechanisms, including:
+          </p>
+          <ul class="clause-list">
+            <li>Execution of the European Commission’s Standard Contractual Clauses (SCCs) for transfers to third-country processors.</li>
+            <li>Implementation of post-Schrems II supplementary security measures, including pervasive cryptographic encryption in transit and at rest.</li>
+            <li>Adherence to commercial data transfer frameworks recognized by UK and EU supervisory bodies.</li>
+          </ul>
+        </section>
+
+        <!-- 11. DATA RETENTION -->
+        <section class="clause-block" id="sec-11">
+          <span class="clause-num">Clause 11</span>
+          <h2 class="clause-title">Data Retention, Archival & Permanent Purging</h2>
+          <p class="clause-text">
+            We retain personal information only for as long as strictly necessary to fulfill the operational purposes articulated in this policy:
+          </p>
+          <ul class="clause-list">
+            <li><strong>Active Studio Accounts:</strong> Retained indefinitely while your subscription remains in good standing.</li>
+            <li><strong>Lapsed / Locked Accounts:</strong> Following subscription lapse, storefront catalogs and media assets enter a 90-day grace retention window. After ninety (90) days of non-renewal, storefront database entries are permanently decommissioned.</li>
+            <li><strong>Accounting & Tax Records:</strong> Purchase transaction ledgers, dispute filings, and invoice history are retained for seven (7) years to comply with United States Internal Revenue Service (IRS), Delaware corporate, and international financial audit rules.</li>
+            <li><strong>Ephemeral Telemetry:</strong> Raw HTTP access logs and load-balancer diagnostic traces are automatically cycled and purged within thirty (30) days.</li>
+          </ul>
+        </section>
+
+        <!-- 12. SECURITY ARCHITECTURE -->
+        <section class="clause-block" id="sec-12">
+          <span class="clause-num">Clause 12</span>
+          <h2 class="clause-title">Cryptographic Safeguards & Security Architecture</h2>
+          <p class="clause-text">
+            SocialGem LLC maintains strict administrative, technological, and physical controls to defend personal data against unlawful interception, exfiltration, or unauthorized alteration:
+          </p>
+          <ul class="clause-list">
+            <li><strong>Encryption in Transit:</strong> All web traffic is strictly forced over Transport Layer Security (TLS 1.3) with modern cryptographic cipher suites and automated HTTP Strict Transport Security (HSTS) headers.</li>
+            <li><strong>Encryption at Rest:</strong> Database volumes, file storage partitions, and automated backup snapshots are encrypted using Advanced Encryption Standard (AES-256).</li>
+            <li><strong>Isolation & Row-Level Security:</strong> Storefront databases employ strict merchant isolation layers preventing cross-tenant data bleed.</li>
+            <li><strong>End-to-End Encryption Ecosystem:</strong> Communications utilizing the broader SocialGem parent architecture leverage decentralized cryptographic keys preventing intermediary inspection.</li>
+          </ul>
+        </section>
+
+        <!-- 13. GLOBAL RIGHTS -->
+        <section class="clause-block" id="sec-13">
+          <span class="clause-num">Clause 13</span>
+          <h2 class="clause-title">Your Statutory Rights (GDPR, UK GDPR & NDPA)</h2>
+          <p class="clause-text">
+            Depending on your geographic residency, you are endowed with enforceable statutory rights regarding your personal information:
+          </p>
+          <ul class="clause-list">
+            <li><strong>Right of Access (Art. 15 GDPR):</strong> Request a structured, human-readable copy of the personal information we hold concerning your identity.</li>
+            <li><strong>Right to Rectification (Art. 16 GDPR):</strong> Correct inaccuracies, outdated contact details, or incomplete store profiles via your settings dashboard.</li>
+            <li><strong>Right to Erasure / Right to be Forgotten (Art. 17 GDPR):</strong> Request the permanent deletion of your account and personal records, subject to statutory tax holding rules.</li>
+            <li><strong>Right to Restriction of Processing (Art. 18 GDPR):</strong> Request that we freeze the active processing of your data while an investigation or identity challenge is resolved.</li>
+            <li><strong>Right to Data Portability (Art. 20 GDPR):</strong> Export your product editions catalog, subscriber list, and transaction history in machine-readable JSON/CSV formats.</li>
+            <li><strong>Right to Object (Art. 21 GDPR):</strong> Object to any processing justified under legitimate interests or direct informational updates.</li>
+          </ul>
+          <p class="clause-text">
+            To exercise these rights, transmit a verified request to our compliance council at <a href="mailto:privacy@socialgem.net" style="color:var(--accent); text-decoration:underline;">privacy@socialgem.net</a>. We process requests free of charge within thirty (30) calendar days.
+          </p>
+        </section>
+
+        <!-- 14. CALIFORNIA RIGHTS -->
+        <section class="clause-block" id="sec-14">
+          <span class="clause-num">Clause 14</span>
+          <h2 class="clause-title">California Consumer Privacy Disclosures (CCPA / CPRA)</h2>
+          <p class="clause-text">
+            Under the California Consumer Privacy Act, as amended by the California Privacy Rights Act (CPRA), California residents are entitled to specific disclosures:
+          </p>
+          <div class="callout-box accent">
+            <div class="callout-title">Notice of No Sale or Sharing</div>
+            <p style="margin:0; font-size:14.5px;">
+              Gemtrove has not "sold" or "shared" (for cross-context behavioral advertising) any personal information in the preceding twelve (12) months. We do not disclose sensitive personal information for purposes other than provision of the platform.
+            </p>
+          </div>
+          <p class="clause-text">
+            California consumers have the right to request access to categories and specific pieces of personal data collected, request deletion, correct inaccurate records, and enjoy <strong>freedom from discrimination</strong> for exercising their privacy rights.
+          </p>
+        </section>
+
+        <!-- 15. CHILDREN -->
+        <section class="clause-block" id="sec-15">
+          <span class="clause-num">Clause 15</span>
+          <h2 class="clause-title">Children’s Data Protection Protocol (COPPA)</h2>
+          <p class="clause-text">
+            Gemtrove is strictly designed and provisioned for adult creators, independent brands, and registered freelancers. We do not knowingly solicit, target, or collect personal information from children under the age of eighteen (18), nor under the age thresholds defined by COPPA (under 13) or Article 8 of the GDPR (under 16).
+          </p>
+          <p class="clause-text">
+            If we discover that personal data of a minor has been inadvertently recorded without certified parental consent, we will take immediate measures to purge the records from our active and backup partitions. Contact <a href="mailto:safety@socialgem.net" style="color:var(--accent);">safety@socialgem.net</a> if you suspect an account belongs to a minor.
+          </p>
+        </section>
+
+        <!-- 16. AMENDMENTS -->
+        <section class="clause-block" id="sec-16">
+          <span class="clause-num">Clause 16</span>
+          <h2 class="clause-title">Modifications to this Privacy Architecture</h2>
+          <p class="clause-text">
+            As we engineer novel commerce features, launch additional localized checkout currencies, and adapt to shifting international privacy jurisprudence, we may update this policy. Material alterations will be communicated via your Atelier dashboard ticker or directly to your verified account email address thirty (30) days before taking effect.
+          </p>
+          <p class="clause-text">
+            Continued interaction with our storefront network following the effective revision date constitutes confirmed acceptance of the updated privacy architecture.
+          </p>
+        </section>
+
+        <!-- 17. CONTACT & DPO -->
+        <section class="clause-block" id="sec-17">
+          <span class="clause-num">Clause 17</span>
+          <h2 class="clause-title">Data Protection Officer & Supervisory Inquiries</h2>
+          <p class="clause-text">
+            If you have questions regarding this Privacy Policy, wish to file a formal inquiry, or seek escalations with our appointed Data Protection Officer (DPO), please direct correspondence to:
+          </p>
+          <div class="callout-box">
+            <strong style="font-family:var(--font-serif); font-size:18px; display:block; margin-bottom:8px;">SocialGem LLC — Data Privacy & Governance Directorate</strong>
+            <p style="margin:0; font-size:14.5px; color:var(--ink-light); line-height:1.6;">
+              Attn: Office of the Data Protection Officer<br />
+              131 Continental Dr, Suite 305<br />
+              Newark, Delaware 19713, United States of America<br />
+              Direct Email: <a href="mailto:privacy@socialgem.net" style="color:var(--accent);">privacy@socialgem.net</a><br />
+              Global Inquiries: <a href="https://socialgem.net" style="color:var(--accent);">socialgem.net</a>
+            </p>
+          </div>
+          <p class="clause-text" style="font-size:14px; margin-top:20px;">
+            If you reside within the European Union, UK, or Nigeria and believe our processing infringes your statutory rights, you retain the legal prerogative to lodge an official complaint with your territorial supervisory authority (e.g., the Delaware Department of Justice, the UK Information Commissioner's Office, or the Nigeria Data Protection Commission).
+          </p>
+        </section>
+
+      </article>
+    </div>
+  </main>
+
+  <!-- THE CINEMATIC FINALE FOOTER (EXACT REPLICA) -->
+  <footer class="relative overflow-hidden pt-32 sm:pt-48 pb-8 z-20 border-t border-white/5 cf-font-sans" id="cinematic-footer" style="background-color: #000 !important;">
+    <!-- Ambient Cinematic Lighting -->
+    <div class="absolute inset-0 pointer-events-none z-0 flex justify-center">
+      <div class="absolute top-[-10%] w-[80%] max-w-[1000px] h-[400px] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/[0.04] via-transparent to-transparent blur-[80px]"></div>
+    </div>
+    <!-- Edge Highlight -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[70%] max-w-4xl h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent z-10"></div>
+
+    <div class="max-w-7xl mx-auto px-6 relative z-10">
+      <!-- THE CENTERPIECE -->
+      <div class="flex flex-col items-center text-center mb-32 w-full">
+        <span class="text-[11px] font-bold tracking-[0.3em] uppercase text-white/50 mb-8">
+          A product of
+        </span>
+
+        <a href="https://socialgem.net" class="relative group mb-4 flex flex-col items-center">
+          <div class="relative mb-6">
+            <div class="absolute inset-0 bg-white/20 blur-[40px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-1000"></div>
+            <img src="https://gemtrove.shop/logo.jpg" alt="SocialGem Logo"
+              class="relative z-10 w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover transform transition-all duration-700 group-hover:scale-110 shadow-2xl border border-white/10">
+          </div>
+          <h2 class="text-6xl md:text-[6rem] font-normal text-white/90 pb-4 tracking-wide drop-shadow-lg leading-none group-hover:text-white transition-colors duration-500" style="font-family: 'Pacifico', cursive;">
+            SocialGem
+          </h2>
+        </a>
+        <div class="mt-20 w-px h-24 bg-gradient-to-b from-white/20 to-transparent"></div>
+      </div>
+
+      <!-- MOVIE CREDITS LINK GRID -->
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-y-20 gap-x-12 max-w-5xl mx-auto mb-32">
+        <!-- Product -->
+        <div class="flex flex-col items-center md:items-start text-center md:text-left group">
+          <h5 class="text-white/30 text-[10px] font-bold uppercase tracking-[0.3em] mb-8 group-hover:text-white/50 transition-colors duration-500">SocialGem App</h5>
+          <ul class="space-y-5">
+            <li><a href="https://socialgem.net/product" class="text-[#86868b] hover:text-white transition-all duration-300 text-[13px] font-medium tracking-wide flex items-center gap-3 hover:translate-x-1">Download SocialGem</a></li>
+            <li><a href="https://socialgem.net/secrets" class="text-[#86868b] hover:text-white transition-all duration-300 text-[13px] font-medium tracking-wide flex items-center gap-3 hover:translate-x-1">End-to-End Encryption</a></li>
+          </ul>
+        </div>
+        <!-- Company -->
+        <div class="flex flex-col items-center md:items-start text-center md:text-left group">
+          <h5 class="text-white/30 text-[10px] font-bold uppercase tracking-[0.3em] mb-8 group-hover:text-white/50 transition-colors duration-500">Company</h5>
+          <ul class="space-y-5">
+            <li><a href="https://socialgem.net/about" class="text-[#86868b] hover:text-white transition-all duration-300 text-[13px] font-medium tracking-wide flex items-center gap-3 hover:translate-x-1">About Us</a></li>
+            <li><a href="https://socialgem.net/branding" class="text-[#86868b] hover:text-white transition-all duration-300 text-[13px] font-medium tracking-wide flex items-center gap-3 hover:translate-x-1">Brand Assets</a></li>
+            <li><a href="https://socialgem.net/contact-us" class="text-[#86868b] hover:text-white transition-all duration-300 text-[13px] font-medium tracking-wide flex items-center gap-3 hover:translate-x-1">Contact</a></li>
+          </ul>
+        </div>
+        <!-- Legal & Support -->
+        <div class="flex flex-col items-center md:items-start text-center md:text-left group md:col-span-1 col-span-2">
+          <h5 class="text-white/30 text-[10px] font-bold uppercase tracking-[0.3em] mb-8 group-hover:text-white/50 transition-colors duration-500">Legal & Support</h5>
+          <ul class="space-y-5 flex flex-col items-center md:items-start">
+            <li><a href="https://socialgem.app" class="text-[#86868b] hover:text-white transition-all duration-300 text-[13px] font-medium tracking-wide flex items-center gap-3 hover:translate-x-1">Help Center</a></li>
+            <li><a href="/privacy.html" class="text-white transition-all duration-300 text-[13px] font-medium tracking-wide flex items-center gap-3 hover:translate-x-1">Privacy Policy</a></li>
+            <li><a href="/terms.html" class="text-[#86868b] hover:text-white transition-all duration-300 text-[13px] font-medium tracking-wide flex items-center gap-3 hover:translate-x-1">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- THE FINALE -->
+      <div class="pt-10 border-t border-white/10 flex flex-col items-center gap-10 relative z-20">
+        <div class="flex flex-col md:flex-row items-center justify-between w-full max-w-5xl gap-8">
+          <!-- Status Badge -->
+          <a href="https://socialgem.net/status" class="group flex items-center gap-3 px-4 py-2 rounded-full bg-white/[0.03] border border-white/5 hover:bg-white/[0.08] hover:border-white/20 transition-all duration-500 cursor-pointer backdrop-blur-md">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#34C759] opacity-60"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-[#34C759]"></span>
+            </span>
+            <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#86868b] group-hover:text-white transition-colors">All Systems Operational</span>
+          </a>
+          <!-- Socials -->
+          <div class="flex items-center gap-8">
+            <a href="https://instagram.com/SocialGem.app" target="_blank" rel="noopener noreferrer" class="text-[#86868b] hover:text-white hover:scale-110 transition-all duration-300 text-xl"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://www.linkedin.com/company/socialgem" target="_blank" rel="noopener noreferrer" class="text-[#86868b] hover:text-white hover:scale-110 transition-all duration-300 text-xl"><i class="fa-brands fa-linkedin"></i></a>
+          </div>
+        </div>
+        <!-- Grounding Legal -->
+        <div class="text-[11px] font-medium text-[#86868b]/70 tracking-wider flex flex-col md:flex-row items-center gap-3 mt-4">
+          <span>&copy; 2026 SocialGem LLC.</span>
+          <span class="hidden md:inline-block w-1 h-1 rounded-full bg-white/20"></span>
+          <span>Designed in Delaware</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- COLOSSAL WATERMARK -->
+    <div class="mt-16 flex justify-center overflow-hidden w-full select-none pointer-events-none relative z-0 transform translate-y-12">
+      <span class="text-[18vw] leading-[0.7] font-[900] tracking-tighter whitespace-nowrap text-white/[0.05]">
+        SOCIALGEM
+      </span>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT FOR TABLE OF CONTENTS & MOBILE NAV -->
+  <script>
+    // 1. Mobile Navigation Toggle
+    function toggleMobileNav() {
+      const drawer = document.getElementById('mobile-drawer');
+      const hamburger = document.getElementById('hamburger-btn');
+      drawer.classList.toggle('open');
+      hamburger.classList.toggle('open');
+      document.body.style.overflow = drawer.classList.contains('open') ? 'hidden' : 'auto';
+    }
+
+    // 2. Navbar Scroll Dynamic Pill Effect
+    window.addEventListener('scroll', () => {
+      const nav = document.getElementById('navbar');
+      if (window.scrollY > 40) {
+        nav.classList.add('scrolled');
+      } else {
+        nav.classList.remove('scrolled');
+      }
+    });
+
+    // 3. Table of Contents Scroll-Spy
+    document.addEventListener('DOMContentLoaded', () => {
+      const sections = document.querySelectorAll('.clause-block');
+      const tocLinks = document.querySelectorAll('.toc-list li a');
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.getAttribute('id');
+            tocLinks.forEach(link => {
+              if (link.getAttribute('href') === `#${id}`) {
+                link.classList.add('active');
+              } else {
+                link.classList.remove('active');
+              }
+            });
+          }
+        });
+      }, {
+        rootMargin: '-20% 0px -70% 0px',
+        threshold: 0
+      });
+
+      sections.forEach(sec => observer.observe(sec));
+    });
+  </script>
+</body>
+</html>

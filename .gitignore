@@ -1,0 +1,38 @@
+# Secrets & server-specific config (preserved during GitHub updates)
+api/db.php
+db.php
+.env
+.env.*
+api/error_log
+error_log
+*.sqlite
+
+# User uploads & updater backups
+uploads/*
+!uploads/.gitkeep
+update_backups/
+
+# Backups, archives & nested clones
+*.zip
+*.tar.gz
+gemtrove.shop/
+trovea.shop/
+cgi-bin/
+
+# Temporary patch / debug scripts
+append_*.ps1
+fix*.ps1
+fix.php
+fix_themes.*
+get_shops_schema.js
+inject_*.js
+strip_fk.js
+temp_*
+dump_schema.php
+reset_admin.php
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+node_modules/
+vendor/

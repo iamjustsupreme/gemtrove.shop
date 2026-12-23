@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Portal — Gemtrove</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F5F5F7;
+      --bg-card: #FFFFFF;
+      --border: #D2D2D7;
+      --text: #1D1D1F;
+      --text-muted: #86868B;
+      --brand: #0071E3;
+      --brand-hover: #0077ED;
+      --red: #FF3B30;
+      --green: #34C759;
+      --radius: 18px;
+      --font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-ui); background: var(--bg); color: var(--text); min-height: 100vh; -webkit-font-smoothing: antialiased; }
+
+    /* Auth Screen */
+    #auth-screen {
+      display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 20px;
+    }
+    .auth-card {
+      background: var(--bg-card); width: 100%; max-width: 400px; padding: 40px; border-radius: var(--radius);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.04); text-align: center;
+    }
+    .auth-logo { margin-bottom: 24px; font-weight: 700; font-size: 24px; }
+    .auth-card h1 { font-size: 24px; margin-bottom: 8px; font-weight: 600; }
+    .auth-card p { color: var(--text-muted); font-size: 15px; margin-bottom: 24px; }
+    
+    .input-group { margin-bottom: 16px; text-align: left; }
+    .input-group label { display: block; font-size: 13px; font-weight: 500; color: var(--text-muted); margin-bottom: 8px; }
+    .input-group input { 
+      width: 100%; padding: 14px 16px; border: 1px solid var(--border); border-radius: 12px; font-size: 15px;
+      outline: none; transition: border-color 0.2s;
+    }
+    .input-group input:focus { border-color: var(--brand); }
+    
+    .btn { 
+      width: 100%; padding: 14px; background: var(--brand); color: white; border: none; border-radius: 12px;
+      font-size: 15px; font-weight: 500; cursor: pointer; transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Dashboard */
+    #dashboard-screen { display: none; }
+    .navbar {
+      background: rgba(255, 255, 255, 0.7); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 24px; height: 64px;
+    }
+    .nav-logo { font-weight: 700; font-size: 18px; }
+    .nav-links { display: flex; gap: 24px; }
+    .nav-links a { color: var(--text); text-decoration: none; font-size: 14px; font-weight: 500; }
+    .nav-links a.active { color: var(--brand); }
+    .logout-btn { background: none; border: none; color: var(--text-muted); font-size: 14px; cursor: pointer; }
+
+    .main-container { max-width: 1000px; margin: 40px auto; padding: 0 24px; }
+    .page-title { font-size: 32px; font-weight: 700; margin-bottom: 32px; }
+
+    /* Cards */
+    .card { background: var(--bg-card); border-radius: var(--radius); padding: 24px; box-shadow: 0 2px 12px rgba(0,0,0,0.03); margin-bottom: 24px; }
+    .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; padding-bottom: 16px; border-bottom: 1px solid var(--border); }
+    .card-title { font-size: 18px; font-weight: 600; }
+    
+    /* Lists */
+    .item-list { display: flex; flex-direction: column; gap: 16px; }
+    .list-item { display: flex; justify-content: space-between; align-items: center; padding: 16px; border: 1px solid var(--border); border-radius: 12px; }
+    .item-info h4 { font-size: 16px; margin-bottom: 4px; font-weight: 600; }
+    .item-info p { font-size: 13px; color: var(--text-muted); }
+    .status-badge { padding: 4px 10px; border-radius: 12px; font-size: 12px; font-weight: 500; }
+    .status-completed { background: rgba(52, 199, 89, 0.1); color: var(--green); }
+    .status-pending { background: rgba(255, 149, 0, 0.1); color: #FF9500; }
+
+    /* Actions */
+    .btn-sm { padding: 8px 16px; border-radius: 8px; font-size: 13px; width: auto; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { background: var(--bg); }
+
+    .alert { padding: 12px; border-radius: 12px; background: #FF3B301A; color: var(--red); font-size: 14px; margin-bottom: 16px; display: none; }
+    .success { background: #34C7591A; color: var(--green); }
+  </style>
+</head>
+<body>
+
+  <!-- Auth Screen -->
+  <div id="auth-screen">
+    <div class="auth-card">
+      <div class="auth-logo"><img src="/logo.png" width="32" height="32" style="border-radius:8px; vertical-align:middle; margin-right:8px;">Gemtrove</div>
+      
+      <!-- Step 1: Email -->
+      <div id="step-email">
+        <h1>Sign in</h1>
+        <p>Enter your email to access your orders and projects.</p>
+        <div id="auth-alert" class="alert"></div>
+        <div class="input-group">
+          <label>Email Address</label>
+          <input type="email" id="email-input" placeholder="name@example.com">
+        </div>
+        <button class="btn" id="send-code-btn" onclick="sendOTP()">Send Code</button>
+      </div>
+
+      <!-- Step 2: OTP -->
+      <div id="step-otp" style="display:none;">
+        <h1>Verify Code</h1>
+        <p>Enter the 6-digit code sent to <span id="display-email" style="font-weight:600;"></span></p>
+        <div id="otp-alert" class="alert"></div>
+        <div class="input-group">
+          <label>Verification Code</label>
+          <input type="text" id="otp-input" placeholder="000000" maxlength="6" style="text-align:center; font-size:24px; letter-spacing:4px;">
+        </div>
+        <button class="btn" id="verify-btn" onclick="verifyOTP()">Verify & Sign In</button>
+        <button class="btn btn-outline" style="margin-top:12px;" onclick="backToEmail()">Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dashboard Screen -->
+  <div id="dashboard-screen">
+    <div class="navbar">
+      <div class="nav-logo"><img src="/logo.png" width="24" height="24" style="border-radius:6px; vertical-align:middle; margin-right:8px;">Gemtrove Portal</div>
+      <div class="nav-links">
+        <a href="#" class="active" onclick="showTab('orders')">Orders & Downloads</a>
+        <a href="#" onclick="showTab('projects')">Active Projects</a>
+        <a href="#" onclick="showTab('support')">Support Tickets</a>
+      </div>
+      <button class="logout-btn" onclick="logout()">Sign Out</button>
+    </div>
+
+    <div class="main-container">
+      <h1 class="page-title">Welcome back, <span id="user-name">User</span></h1>
+
+      <!-- Tab: Orders -->
+      <div id="tab-orders" class="tab-content">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Recent Orders</h2>
+          </div>
+          <div class="item-list" id="orders-list">
+            <p style="color:var(--text-muted); font-size:14px;">Loading orders...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Projects (Freelancing) -->
+      <div id="tab-projects" class="tab-content" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Active Projects & Gigs</h2>
+            <button class="btn btn-sm btn-outline" onclick="loadDashboard()">Refresh</button>
+          </div>
+          <div class="item-list" id="projects-list">
+            <p style="color:var(--text-muted); font-size:14px;">Loading projects...</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Support Tickets -->
+      <div id="tab-support" class="tab-content" style="display:none;">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Support Tickets</h2>
+            <button class="btn btn-sm" onclick="openTicketModal()">Open New Ticket</button>
+          </div>
+          <div class="item-list" id="tickets-list">
+            <p style="color:var(--text-muted); font-size:14px;">Loading tickets...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ticket Modal -->
+  <div id="ticket-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:999; align-items:center; justify-content:center; padding:20px;">
+    <div class="card" style="width:100%; max-width:500px;">
+      <h2 style="margin-bottom:16px;">Open Support Ticket</h2>
+      <div class="input-group">
+        <label>Shop ID</label>
+        <input type="number" id="ticket-shop-id" placeholder="Shop ID">
+      </div>
+      <div class="input-group">
+        <label>Subject</label>
+        <input type="text" id="ticket-subject" placeholder="Subject">
+      </div>
+      <div class="input-group">
+        <label>Message</label>
+        <textarea id="ticket-message" style="width:100%; padding:14px; border:1px solid var(--border); border-radius:12px; min-height:100px; resize:vertical; font-family:inherit;"></textarea>
+      </div>
+      <div style="display:flex; gap:12px; margin-top:20px;">
+        <button class="btn btn-outline" onclick="document.getElementById('ticket-modal').style.display='none'">Cancel</button>
+        <button class="btn" onclick="submitTicket()">Submit Ticket</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Details / Requirements / Milestones / Disputes Modal -->
+  <div id="order-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:999; align-items:flex-start; justify-content:center; padding:40px 20px; overflow-y:auto;">
+    <div class="card" style="width:100%; max-width:700px;" id="order-modal-content">
+      <!-- Loaded dynamically via get_order -->
+    </div>
+  </div>
+
+  <script>
+    let currentEmail = '';
+
+    // Auth Logic
+    function checkAuth() {
+      const token = localStorage.getItem('buyer_token');
+      if (token) {
+        document.getElementById('auth-screen').style.display = 'none';
+        document.getElementById('dashboard-screen').style.display = 'block';
+        
+        const name = localStorage.getItem('buyer_name');
+        if (name) document.getElementById('user-name').textContent = name;
+        
+        loadDashboard();
+      } else {
+        document.getElementById('auth-screen').style.display = 'flex';
+        document.getElementById('dashboard-screen').style.display = 'none';
+      }
+    }
+
+    function showAlert(id, msg, isSuccess=false) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.style.display = 'block';
+      el.className = isSuccess ? 'alert success' : 'alert';
+    }
+
+    async function sendOTP() {
+      const email = document.getElementById('email-input').value.trim();
+      if (!email) return showAlert('auth-alert', 'Please enter your email.');
+      
+      const btn = document.getElementById('send-code-btn');
+      btn.disabled = true;
+      btn.textContent = 'Sending...';
+
+      try {
+        const res = await fetch('/api/buyer_auth.php?action=send_otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email })
+        });
+        const data = await res.json();
+        
+        if (data.status === 'success') {
+          currentEmail = email;
+          document.getElementById('step-email').style.display = 'none';
+          document.getElementById('step-otp').style.display = 'block';
+          document.getElementById('display-email').textContent = email;
+          if (data.dev_otp) showAlert('otp-alert', `DEV MODE OTP: ${data.dev_otp}`, true);
+        } else {
+          showAlert('auth-alert', data.message);
+        }
+      } catch(e) {
+        showAlert('auth-alert', 'Network error.');
+      }
+      btn.disabled = false;
+      btn.textContent = 'Send Code';
+    }
+
+    async function verifyOTP() {
+      const otp = document.getElementById('otp-input').value.trim();
+      if (!otp) return showAlert('otp-alert', 'Enter verification code.');
+
+      const btn = document.getElementById('verify-btn');
+      btn.disabled = true;
+
+      try {
+        const res = await fetch('/api/buyer_auth.php?action=verify_otp', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: currentEmail, otp })
+        });
+        const data = await res.json();
+        
+        if (data.status === 'success') {
+          localStorage.setItem('buyer_token', data.data.token);
+          localStorage.setItem('buyer_name', data.data.name);
+          checkAuth();
+        } else {
+          showAlert('otp-alert', data.message);
+        }
+      } catch(e) {
+        showAlert('otp-alert', 'Network error.');
+      }
+      btn.disabled = false;
+    }
+
+    function backToEmail() {
+      document.getElementById('step-otp').style.display = 'none';
+      document.getElementById('step-email').style.display = 'block';
+      document.getElementById('otp-alert').style.display = 'none';
+      document.getElementById('otp-input').value = '';
+    }
+
+    function logout() {
+      localStorage.removeItem('buyer_token');
+      localStorage.removeItem('buyer_name');
+      checkAuth();
+    }
+
+    // Dashboard UI
+    function showTab(tabName) {
+      document.querySelectorAll('.tab-content').forEach(el => el.style.display = 'none');
+      document.querySelectorAll('.nav-links a').forEach(el => el.classList.remove('active'));
+      
+      document.getElementById('tab-' + tabName).style.display = 'block';
+      event.target.classList.add('active');
+
+      if (tabName === 'orders' || tabName === 'projects' || tabName === 'support') loadDashboard();
+    }
+
+    // Fetch data
+    async function loadDashboard() {
+      const token = localStorage.getItem('buyer_token');
+      try {
+        const res = await fetch('/api/buyer_portal.php?action=get_dashboard', {
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+        const data = await res.json();
+        
+        if (data.status === 'success') {
+          // Render Orders
+          const list = document.getElementById('orders-list');
+          const pl = document.getElementById('projects-list');
+          const orders = data.data.orders.filter(o => o.status !== 'pending_requirements' && o.status !== 'in_progress');
+          const projects = data.data.orders.filter(o => o.status === 'pending_requirements' || o.status === 'in_progress' || o.status === 'disputed');
+          
+          list.innerHTML = orders.length ? orders.map(o => `
+            <div class="list-item">
+              <div class="item-info">
+                <h4>Order #\${o.order_id} - \${o.shop_name}</h4>
+                <p>Placed on \${new Date(o.created_at).toLocaleDateString()} • $\${Number(o.total_amount).toFixed(2)}</p>
+              </div>
+              <div style="text-align:right;">
+                <div class="status-badge \${o.status === 'completed' ? 'status-completed' : 'status-pending'}" style="margin-bottom:8px; display:inline-block;">\${o.status.toUpperCase()}</div>
+                <div>
+                  <button class="btn btn-sm btn-outline" onclick="viewOrder(\${o.order_id})">View Details</button>
+                </div>
+              </div>
+            </div>
+          `).join('') : '<p style="color:var(--text-muted); font-size:14px;">No regular orders found.</p>';
+
+          pl.innerHTML = projects.length ? projects.map(o => `
+            <div class="list-item">
+              <div class="item-info">
+                <h4>Project #\${o.order_id} - \${o.shop_name}</h4>
+                <p>Status: \${o.status.toUpperCase()}</p>
+              </div>
+              <div style="text-align:right;">
+                <button class="btn btn-sm btn-outline" onclick="viewOrder(\${o.order_id})">Manage Project</button>
+              </div>
+            </div>
+          `).join('') : '<p style="color:var(--text-muted); font-size:14px;">No active projects found.</p>';
+
+          // Render Tickets
+          const tl = document.getElementById('tickets-list');
+          tl.innerHTML = data.data.tickets.length ? data.data.tickets.map(t => `
+            <div class="list-item">
+              <div class="item-info">
+                <h4>[\${t.status.toUpperCase()}] \${t.subject}</h4>
+                <p>Shop: \${t.shop_name} • \${new Date(t.created_at).toLocaleDateString()}</p>
+              </div>
+              <button class="btn btn-sm btn-outline">View Ticket</button>
+            </div>
+          `).join('') : '<p style="color:var(--text-muted); font-size:14px;">No support tickets.</p>';
+        }
+      } catch(e) {
+        console.error(e);
+      }
+    }
+
+    let currentOrder = null;
+    async function viewOrder(id) {
+      const token = localStorage.getItem('buyer_token');
+      const res = await fetch('/api/buyer_portal.php?action=get_order&order_id=' + id, { headers: { 'Authorization': 'Bearer ' + token } });
+      const data = await res.json();
+      if(data.status !== 'success') return alert('Failed to load order');
+      currentOrder = data.data;
+
+      let reqHtml = '';
+      if (currentOrder.status === 'pending_requirements' && currentOrder.requirements_schema) {
+        reqHtml = `
+          <h3 style="margin-top:20px;margin-bottom:12px;">Requirements Intake</h3>
+          <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Please answer these questions so the merchant can start.</p>
+          <div id="req-form">
+            \${currentOrder.requirements_schema.map(r => `
+              <div class="input-group">
+                <label>\${r.question} \${r.is_required?'*':''}</label>
+                <textarea id="req_\${r.requirement_id}" style="width:100%; padding:14px; border:1px solid var(--border); border-radius:12px;" \${r.is_required?'required':''}></textarea>
+              </div>
+            `).join('')}
+            <button class="btn btn-sm" onclick="submitReqs()">Submit Requirements</button>
+          </div>
+        `;
+      }
+
+      let milestoneHtml = '';
+      if (currentOrder.milestones && currentOrder.milestones.length) {
+        milestoneHtml = `
+          <h3 style="margin-top:24px;margin-bottom:12px;">Project Milestones</h3>
+          <div class="item-list">
+            \${currentOrder.milestones.map(m => `
+              <div style="padding:12px; border:1px solid var(--border); border-radius:12px; display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                  <div style="font-weight:600;font-size:14px;">\${m.title} (\$\${Number(m.amount).toFixed(2)})</div>
+                  <div style="font-size:12px; color:var(--text-muted);">\${m.description||''}</div>
+                </div>
+                <div>
+                  \${m.status === 'pending' ? `<span class="status-badge status-pending">In Progress</span><button class="btn btn-sm" style="margin-left:8px;" onclick="releaseMilestone(\${m.milestone_id})">Release Funds</button>` : `<span class="status-badge status-completed">Released</span>`}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      let disputeHtml = '';
+      if (currentOrder.status !== 'completed' && currentOrder.status !== 'refunded' && currentOrder.status !== 'disputed') {
+        disputeHtml = `
+          <div style="margin-top:32px; padding-top:24px; border-top:1px solid var(--border);">
+            <h3 style="margin-bottom:12px; color:var(--red);">Having an issue?</h3>
+            <button class="btn btn-sm btn-outline" style="color:var(--red); border-color:var(--red);" onclick="openDisputeModal(\${id})">Open Dispute</button>
+          </div>
+        `;
+      } else if (currentOrder.dispute) {
+        disputeHtml = `
+          <div style="margin-top:32px; padding:16px; border:1px solid var(--red); border-radius:12px; background:#FF3B301A;">
+            <h4 style="color:var(--red); margin-bottom:4px;">Dispute Open</h4>
+            <p style="font-size:13px;">Reason: \${currentOrder.dispute.reason}</p>
+          </div>
+        `;
+      }
+
+      document.getElementById('order-modal-content').innerHTML = `
+        <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
+          <h2>Order #\${id}</h2>
+          <button class="btn-outline btn-sm" onclick="document.getElementById('order-modal').style.display='none'">Close</button>
+        </div>
+        <div>
+          <p style="font-size:14px;">Status: <strong>\${currentOrder.status.toUpperCase()}</strong></p>
+          <p style="font-size:14px;">Total: <strong>$\${Number(currentOrder.total_amount).toFixed(2)}</strong></p>
+        </div>
+        \${reqHtml}
+        \${milestoneHtml}
+        \${disputeHtml}
+      `;
+      document.getElementById('order-modal').style.display = 'flex';
+    }
+
+    async function submitReqs() {
+      const token = localStorage.getItem('buyer_token');
+      const answers = currentOrder.requirements_schema.map(r => ({
+        requirement_id: r.requirement_id,
+        answer_text: document.getElementById('req_' + r.requirement_id).value
+      }));
+      
+      const res = await fetch('/api/buyer_portal.php?action=submit_requirements', {
+        method: 'POST', headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ order_id: currentOrder.order_id, answers })
+      });
+      const data = await res.json();
+      if(data.status==='success') { alert('Submitted!'); viewOrder(currentOrder.order_id); loadDashboard(); }
+    }
+
+    async function releaseMilestone(mid) {
+      if(!confirm('Release funds to the merchant? This cannot be undone.')) return;
+      const token = localStorage.getItem('buyer_token');
+      const res = await fetch('/api/buyer_portal.php?action=release_milestone', {
+        method: 'POST', headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ milestone_id: mid })
+      });
+      const data = await res.json();
+      if(data.status==='success') { alert('Funds released'); viewOrder(currentOrder.order_id); }
+    }
+
+    function openTicketModal() {
+      document.getElementById('ticket-modal').style.display = 'flex';
+    }
+    
+    async function submitTicket() {
+      const shop_id = document.getElementById('ticket-shop-id').value;
+      const subject = document.getElementById('ticket-subject').value;
+      const message = document.getElementById('ticket-message').value;
+      const token = localStorage.getItem('buyer_token');
+      
+      const res = await fetch('/api/buyer_portal.php?action=open_ticket', {
+        method: 'POST', headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ shop_id, subject, message })
+      });
+      const data = await res.json();
+      if(data.status==='success') {
+        document.getElementById('ticket-modal').style.display = 'none';
+        loadDashboard();
+      } else alert(data.message);
+    }
+
+    async function openDisputeModal(id) {
+      const reason = prompt("Please provide a reason for the dispute:");
+      if(!reason) return;
+      
+      const token = localStorage.getItem('buyer_token');
+      const res = await fetch('/api/buyer_portal.php?action=open_dispute', {
+        method: 'POST', headers: { 'Authorization': 'Bearer ' + token, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ order_id: id, reason })
+      });
+      const data = await res.json();
+      if(data.status==='success') { alert(data.message); viewOrder(id); loadDashboard(); } else alert(data.message);
+    }
+
+
+    // Init
+    checkAuth();
+  </script>
+<script src="/features.js"></script>
+</body>
+</html>

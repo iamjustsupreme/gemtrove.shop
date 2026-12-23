@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gemtrove Affiliate Network — Earn Commissions Net 30</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#000;color:#fff;font-family:'Inter',system-ui,sans-serif;background-image:radial-gradient(rgba(255,255,255,.11) 1px,transparent 1px);background-size:22px 22px;line-height:1.6}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:20px 6%;border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;background:rgba(0,0,0,.85);backdrop-filter:blur(12px);z-index:20}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+    .brand img{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+    .nav-links{display:flex;align-items:center;gap:16px}
+    .nav-links a{color:#a1a1aa;text-decoration:none;font-size:13.5px;font-weight:500}
+    .nav-links a:hover{color:#fff}
+    .btn{padding:10px 20px;border-radius:999px;font-size:13px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;gap:8px;cursor:pointer;border:1px solid rgba(255,255,255,.2);color:#fff;background:transparent}
+    .btn-white{background:#fff;color:#000;border-color:#fff}
+    .hero{padding:96px 6% 72px;max-width:1180px;margin:0 auto;text-align:center}
+    .eyebrow{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid rgba(0,122,255,.4);background:rgba(0,122,255,.1);color:#60a5fa;font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin-bottom:24px}
+    h1{font-size:clamp(38px,6vw,70px);font-weight:200;letter-spacing:-.02em;line-height:1.05;max-width:920px;margin:0 auto 22px}
+    h1 b{font-weight:600;color:#007AFF}
+    .sub{font-size:18px;color:#a1a1aa;max-width:650px;margin:0 auto 38px;font-weight:300}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;max-width:1040px;margin:0 auto 80px;padding:0 6%}
+    .stat{background:#0b0b10;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:24px;text-align:center}
+    .stat strong{display:block;font-size:34px;font-weight:600}
+    .stat span{font-size:12px;color:#a1a1aa;text-transform:uppercase;letter-spacing:.12em}
+    section{max-width:1140px;margin:0 auto 90px;padding:0 6%}
+    .sec-title{font-size:32px;font-weight:200;text-align:center;margin-bottom:14px}
+    .sec-sub{text-align:center;color:#a1a1aa;max-width:580px;margin:0 auto 44px}
+    .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .step{background:#0b0b10;border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:26px}
+    .step-num{font-size:11px;font-weight:700;color:#007AFF;letter-spacing:.18em;margin-bottom:12px}
+    .step h3{font-size:18px;margin-bottom:8px}
+    .step p{font-size:14px;color:#a1a1aa}
+    .rules{background:linear-gradient(135deg,#0d1322,#0b0b10);border:1px solid rgba(0,122,255,.28);border-radius:24px;padding:42px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
+    .rule strong{display:block;font-size:26px;color:#fff;margin-bottom:4px}
+    .rule span{color:#a1a1aa;font-size:13.5px}
+    footer{border-top:1px solid rgba(255,255,255,.08);padding:32px 6%;text-align:center;color:#71717a;font-size:13px}
+    footer a{color:#a1a1aa;text-decoration:none;margin:0 10px}
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="brand" href="/"><img src="https://socialgem.org/logo.jpg" alt="Gemtrove" /> Gemtrove Affiliates</a>
+    <div class="nav-links">
+      <a href="/notes.html">Notes</a>
+      <a href="/login.html?next=/affiliate_dashboard.html">Sign In</a>
+      <a class="btn btn-white" href="/affiliate_dashboard.html">Join Network →</a>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <span class="eyebrow">Gemtrove Affiliate Network</span>
+    <h1>Promote creators.<br/>Earn <b>real commission</b>.</h1>
+    <p class="sub">Share unique tracking links for digital products, physical goods, and freelancer services across Gemtrove. Transparent tracking, $50 minimum payout, reliable Net 30 settlement.</p>
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <a class="btn btn-white" href="/affiliate_dashboard.html" style="padding:14px 28px;font-size:14.5px">Start Earning Free →</a>
+      <a class="btn" href="#how" style="padding:14px 28px;font-size:14.5px">How Net 30 Works</a>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><strong id="sRate">10%</strong><span>Default Commission</span></div>
+    <div class="stat"><strong id="sMin">$50</strong><span>Minimum Payout</span></div>
+    <div class="stat"><strong id="sNet">Net 30</strong><span>Settlement Terms</span></div>
+    <div class="stat"><strong id="sProducts">0+</strong><span>Promotable Products</span></div>
+  </div>
+
+  <section id="how">
+    <h2 class="sec-title">Built like a real partner network</h2>
+    <p class="sec-sub">Sign in with your existing SocialGem account and start sharing trackable links in under 60 seconds.</p>
+    <div class="grid-3">
+      <div class="step"><div class="step-num">01 / ENROLL</div><h3>One SocialGem Sign-In</h3><p>Activate your affiliate handle instantly using your SocialGem credentials. Get your personal referral code and dashboard.</p></div>
+      <div class="step"><div class="step-num">02 / PROMOTE</div><h3>Pick High-Converting Offers</h3><p>Browse every active shop, digital download, and freelancer gig on Gemtrove. Copy your <code>?ref=CODE</code> link in one click.</p></div>
+      <div class="step"><div class="step-num">03 / GET PAID</div><h3>Reliable Net 30 Payouts</h3><p>Every confirmed sale matures after 30 days. Once your matured balance hits $50 USD, withdraw via bank transfer, Paystack, or USDT crypto.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="rules">
+      <div class="rule"><strong>$50.00 USD</strong><span>Minimum withdrawal threshold across all payout methods.</span></div>
+      <div class="rule"><strong>Net 30 Clearing</strong><span>Commissions clear 30 days after confirmed order payment to prevent fraud/refunds.</span></div>
+      <div class="rule"><strong>30-Day Attribution</strong><span>If a buyer clicks your link and checks out within 30 days, you earn the commission.</span></div>
+      <div class="rule"><strong>Bank · Crypto · Paystack</strong><span>Withdraw your cleared earnings however works best for you.</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <a href="/">Home</a><a href="/notes.html">Notes</a><a href="/affiliate_dashboard.html">Affiliate Dashboard</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a>
+    <p style="margin-top:14px">© 2026 Gemtrove · A SocialGem Product</p>
+  </footer>
+
+  <script>
+    fetch('/api/affiliates.php?action=public_info').then(r=>r.json()).then(j=>{
+      if(j.status!=='success') return;
+      const d = j.data;
+      document.getElementById('sRate').textContent = d.default_commission_rate + '%';
+      document.getElementById('sMin').textContent = '$' + d.min_payout_usd;
+      document.getElementById('sNet').textContent = 'Net ' + d.net_terms_days;
+      document.getElementById('sProducts').textContent = d.promotable_products + '+';
+    }).catch(()=>{});
+  </script>
+</body>
+</html>

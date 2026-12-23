@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In — Gemtrove × SocialGem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; background: #000; color: #fff; font-family: 'Inter', -apple-system, sans-serif; overflow-x: hidden; }
+    body {
+      background-image: radial-gradient(rgba(255,255,255,0.14) 1px, transparent 1px);
+      background-size: 20px 20px;
+      display: flex; flex-direction: column; min-height: 100vh;
+    }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 28px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #fff; }
+    .brand img { width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28); object-fit: cover; }
+    .brand span { font-size: 13px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+    .step-tag { font-size: 10.5px; font-weight: 600; color: #71717a; letter-spacing: 2.2px; }
+    .main {
+      flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 20px 24px 60px;
+    }
+    .card { width: 100%; max-width: 396px; }
+    .hero { margin-bottom: 48px; }
+    .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .hero-word { font-size: clamp(44px, 12vw, 58px); line-height: 1.05; font-weight: 200; letter-spacing: 3px; }
+    .hero-micro { font-size: 11.5px; line-height: 16px; color: #a1a1aa; text-align: right; }
+    .hero-mid { display: flex; align-items: center; gap: 6px; margin-top: -2px; }
+    .hero-logo { width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.28); object-fit: cover; }
+    .sig-row { display: flex; align-items: center; gap: 12px; margin-top: 14px; }
+    .sig-line { flex: 1; height: 1px; background: rgba(255,255,255,0.18); }
+    .sig-txt { font-size: 11.5px; font-weight: 300; letter-spacing: 2.2px; color: #a1a1aa; }
+    .sig-txt b { color: #007AFF; font-weight: 400; }
+
+    .chip {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 16px; border-radius: 32px; border: 1px solid rgba(255,255,255,0.2);
+      background: #0E0E12; color: #fff; font-size: 13px; cursor: pointer; margin-bottom: 24px;
+    }
+    .chip small { font-size: 10px; font-weight: 700; letter-spacing: 1.6px; color: #a1a1aa; }
+    .step-title { font-size: 32px; font-weight: 200; letter-spacing: 0.5px; margin-bottom: 8px; }
+    .step-sub { font-size: 13.5px; color: #a1a1aa; margin-bottom: 26px; line-height: 1.5; }
+
+    .field { margin-bottom: 16px; }
+    .label-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; padding: 0 6px; }
+    .label { font-size: 10.5px; font-weight: 700; letter-spacing: 2px; color: #a1a1aa; text-transform: uppercase; }
+    .label.primary { color: #fff; }
+    .forgot { font-size: 10.5px; font-weight: 700; letter-spacing: 1.5px; color: #007AFF; text-decoration: none; }
+    .input-wrap {
+      height: 58px; border-radius: 32px; border: 1.5px solid rgba(255,255,255,0.24);
+      background: #0B0B0E; display: flex; align-items: center; padding: 0 18px;
+      transition: border-color .18s, background .18s;
+    }
+    .input-wrap.primary {
+      height: 60px; border-color: rgba(255,255,255,0.52); background: #16161A;
+      padding-left: 10px; box-shadow: 0 0 22px rgba(255,255,255,0.10);
+    }
+    .input-wrap:focus-within { border-color: #fff; background: #16161D; }
+    .badge-icon {
+      width: 40px; height: 40px; border-radius: 50%; background: #fff; color: #000;
+      display: grid; place-items: center; margin-right: 12px; font-weight: 700; flex-shrink: 0;
+    }
+    input {
+      flex: 1; height: 100%; background: transparent; border: none; outline: none;
+      color: #fff; font-size: 15.5px; font-family: inherit;
+    }
+    input::placeholder { color: rgba(255,255,255,0.42); }
+    .eye-btn { background: none; border: none; color: #71717a; cursor: pointer; font-size: 12px; font-weight: 600; padding: 4px 6px; }
+    .status-msg { font-size: 11px; font-weight: 600; }
+    .ok { color: #34d399; } .bad { color: #ff453a; }
+    .error { color: #ff453a; font-size: 12.5px; font-weight: 600; padding: 0 8px; margin-bottom: 12px; min-height: 18px; }
+    .cta {
+      width: 100%; height: 58px; border-radius: 32px; border: none; cursor: pointer;
+      background: #fff; color: #000; display: flex; align-items: center; justify-content: space-between;
+      padding: 0 9px 0 26px; font-size: 13.5px; font-weight: 700; letter-spacing: 1.8px; text-transform: uppercase;
+      transition: transform .15s, opacity .15s;
+    }
+    .cta:hover { transform: scale(0.99); }
+    .cta:disabled { opacity: 0.6; cursor: wait; }
+    .cta-arrow { width: 40px; height: 40px; border-radius: 50%; background: #000; color: #fff; display: grid; place-items: center; font-size: 18px; }
+    .legal { font-size: 11.5px; color: #71717a; text-align: center; margin-top: 18px; line-height: 1.6; }
+    .legal a { color: #fff; text-decoration: none; font-weight: 600; }
+    .hidden { display: none !important; }
+    .shake { animation: shake .28s ease; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(7px)} 75%{transform:translateX(-7px)} }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/">
+      <img src="https://socialgem.org/logo.jpg" alt="SocialGem" />
+      <span>Gemtrove</span>
+    </a>
+    <span class="step-tag" id="stepTag">01 / START</span>
+  </header>
+
+  <main class="main">
+    <div class="card" id="card">
+      <!-- STEP 1: IDENTIFY -->
+      <section id="stepIdentify">
+        <div class="hero">
+          <div class="hero-top">
+            <div class="hero-word">SELL</div>
+            <div class="hero-micro">One SocialGem login.<br/>Stores, gigs &amp; affiliates.</div>
+          </div>
+          <div class="hero-mid">
+            <div class="hero-word">ST</div>
+            <img class="hero-logo" src="https://socialgem.org/logo.jpg" alt="" />
+            <div class="hero-word">RY</div>
+            <svg width="34" height="34" viewBox="0 0 24 24" style="margin-left:6px"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5" fill="#007AFF"/></svg>
+          </div>
+          <div class="sig-row">
+            <div class="sig-line"></div>
+            <div class="sig-txt">POWERED BY <b>SOCIALGEM</b></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><span class="label primary">Email or Username</span></div>
+          <div class="input-wrap primary">
+            <div class="badge-icon">@</div>
+            <input id="identifierInput" type="text" autocomplete="username" placeholder="you@email.com or username" />
+          </div>
+        </div>
+        <div class="error" id="err1"></div>
+        <button class="cta" id="continueBtn" onclick="continueStep()">
+          <span>Continue</span><span class="cta-arrow">→</span>
+        </button>
+        <p class="legal">By continuing, you agree to our <a href="/privacy.html">Privacy</a> &amp; <a href="/terms.html">Terms</a>.</p>
+      </section>
+
+      <!-- STEP 2A: LOGIN -->
+      <section id="stepLogin" class="hidden">
+        <button class="chip" onclick="resetFlow()">← <span id="chipLoginText"></span> <small>CHANGE</small></button>
+        <h1 class="step-title">Welcome back</h1>
+        <p class="step-sub">Account found — enter your SocialGem password to sign in.</p>
+        <div class="field">
+          <div class="label-row">
+            <span class="label">Password</span>
+            <a class="forgot" href="https://socialgem.net/appconnect/forgotpassword.php" target="_blank" rel="noopener">FORGOT?</a>
+          </div>
+          <div class="input-wrap">
+            <input id="loginPassword" type="password" autocomplete="current-password" placeholder="Enter your password" />
+            <button class="eye-btn" type="button" onclick="togglePwd('loginPassword', this)">SHOW</button>
+          </div>
+        </div>
+        <div class="error" id="err2"></div>
+        <button class="cta" id="loginBtn" onclick="submitLogin()">
+          <span>Sign In</span><span class="cta-arrow">→</span>
+        </button>
+      </section>
+
+      <!-- STEP 2B: SIGNUP -->
+      <section id="stepSignup" class="hidden">
+        <button class="chip" onclick="resetFlow()">← <span id="chipSignupText"></span> <small>CHANGE</small></button>
+        <h1 class="step-title">Create account</h1>
+        <p class="step-sub" id="signupSub">Almost done — finish setting up your SocialGem account.</p>
+
+        <div class="field hidden" id="signupUsernameField">
+          <div class="label-row">
+            <span class="label">01 / Username</span>
+            <span class="status-msg" id="uStatus"></span>
+          </div>
+          <div class="input-wrap">
+            <span style="color:#71717a;font-weight:600;margin-right:4px">@</span>
+            <input id="signupUsername" type="text" placeholder="username" oninput="checkUsernameDebounced(this.value)" />
+          </div>
+        </div>
+
+        <div class="field hidden" id="signupEmailField">
+          <div class="label-row"><span class="label">01 / Email</span></div>
+          <div class="input-wrap">
+            <input id="signupEmail" type="email" placeholder="you@email.com" />
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="label-row"><span class="label">02 / Password</span><span style="font-size:10px;color:#52525b;font-weight:600;letter-spacing:1.2px">MIN. 6 CHARS</span></div>
+          <div class="input-wrap">
+            <input id="signupPassword" type="password" autocomplete="new-password" placeholder="Create a password" />
+            <button class="eye-btn" type="button" onclick="togglePwd('signupPassword', this)">SHOW</button>
+          </div>
+        </div>
+        <div class="error" id="err3"></div>
+        <button class="cta" id="signupBtn" onclick="submitSignup()">
+          <span>Create Account</span><span class="cta-arrow">→</span>
+        </button>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    let currentIdentifier = '';
+    let startedWithEmail = false;
+    let uTimer = null;
+    const params = new URLSearchParams(location.search);
+    const nextUrl = params.get('next') || '';
+
+    function normalizeId(raw) {
+      const t = raw.trim();
+      if (t.startsWith('@') && t.indexOf('@', 1) === -1 && !t.includes('.')) return t.slice(1);
+      return t;
+    }
+    function shake() {
+      const c = document.getElementById('card');
+      c.classList.remove('shake'); void c.offsetWidth; c.classList.add('shake');
+    }
+    function togglePwd(id, btn) {
+      const el = document.getElementById(id);
+      el.type = el.type === 'password' ? 'text' : 'password';
+      btn.textContent = el.type === 'password' ? 'SHOW' : 'HIDE';
+    }
+    function showStep(step) {
+      document.getElementById('stepIdentify').classList.toggle('hidden', step !== 'identify');
+      document.getElementById('stepLogin').classList.toggle('hidden', step !== 'login');
+      document.getElementById('stepSignup').classList.toggle('hidden', step !== 'signup');
+      document.getElementById('stepTag').textContent = step === 'identify' ? '01 / START' : (step === 'login' ? '02 / SIGN IN' : '02 / CREATE');
+    }
+    function resetFlow() {
+      document.getElementById('err1').textContent = '';
+      document.getElementById('err2').textContent = '';
+      document.getElementById('err3').textContent = '';
+      showStep('identify');
+    }
+
+    async function continueStep() {
+      const err = document.getElementById('err1');
+      err.textContent = '';
+      const clean = normalizeId(document.getElementById('identifierInput').value);
+      if (!clean) { shake(); err.textContent = 'Enter your email or username to continue.'; return; }
+      currentIdentifier = clean;
+      startedWithEmail = clean.includes('@');
+      if (startedWithEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) {
+        shake(); err.textContent = 'Enter a valid email address.'; return;
+      }
+      if (!startedWithEmail && !/^[a-zA-Z0-9_]{3,30}$/.test(clean)) {
+        shake(); err.textContent = 'Username must be 3–30 letters, numbers, or _.'; return;
+      }
+      const btn = document.getElementById('continueBtn');
+      btn.disabled = true;
+      try {
+        const res = await fetch('/api/auth.php?action=check_identifier&identifier=' + encodeURIComponent(clean));
+        const j = await res.json();
+        const exists = j?.data?.exists;
+        if (exists === true) {
+          document.getElementById('chipLoginText').textContent = startedWithEmail ? clean : '@' + clean;
+          showStep('login');
+          setTimeout(() => document.getElementById('loginPassword').focus(), 100);
+        } else {
+          document.getElementById('chipSignupText').textContent = startedWithEmail ? clean : '@' + clean;
+          document.getElementById('signupUsernameField').classList.toggle('hidden', !startedWithEmail);
+          document.getElementById('signupEmailField').classList.toggle('hidden', startedWithEmail);
+          if (startedWithEmail) {
+            const guess = clean.split('@')[0].toLowerCase().replace(/[^a-z0-9_]/g, '_').slice(0, 22);
+            document.getElementById('signupUsername').value = guess.length >= 3 ? guess : guess + '_01';
+            checkUsernameDebounced(document.getElementById('signupUsername').value);
+          }
+          showStep('signup');
+        }
+      } catch (e) {
+        shake(); err.textContent = 'Unable to connect. Please try again.';
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function checkUsernameDebounced(val) {
+      clearTimeout(uTimer);
+      const st = document.getElementById('uStatus');
+      const v = val.trim();
+      if (!v) { st.textContent = ''; return; }
+      if (!/^[a-zA-Z0-9_]{3,30}$/.test(v)) { st.className = 'status-msg bad'; st.textContent = 'Letters, numbers, _ only'; return; }
+      st.className = 'status-msg'; st.textContent = 'Checking...';
+      uTimer = setTimeout(async () => {
+        try {
+          const r = await fetch('/api/auth.php?action=check_username&username=' + encodeURIComponent(v));
+          const j = await r.json();
+          if (j?.data?.available) { st.className = 'status-msg ok'; st.textContent = '@' + v + ' is available'; }
+          else { st.className = 'status-msg bad'; st.textContent = 'Already taken'; }
+        } catch {}
+      }, 300);
+    }
+
+    function finishAuth(data) {
+      localStorage.setItem('gt_token', data.token);
+      localStorage.setItem('gt_user', JSON.stringify(data.user));
+      if (data.socialgem_access_token) localStorage.setItem('sg_access_token', data.socialgem_access_token);
+      if (data.shops && data.shops.length > 0) {
+        const shop = data.shops[0];
+        localStorage.setItem('gt_shop_id', shop.shop_id);
+        if (nextUrl) { location.href = nextUrl; return; }
+        location.href = shop.mode === 'portfolio' ? '/freelancer_dashboard.html' : '/dashboard.html';
+      } else {
+        location.href = nextUrl || '/setup.html';
+      }
+    }
+
+    async function submitLogin() {
+      const err = document.getElementById('err2'); err.textContent = '';
+      const pwd = document.getElementById('loginPassword').value;
+      if (!pwd) { shake(); err.textContent = 'Enter your password.'; return; }
+      const btn = document.getElementById('loginBtn'); btn.disabled = true;
+      try {
+        const r = await fetch('/api/auth.php?action=login', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ identifier: currentIdentifier, password: pwd })
+        });
+        const j = await r.json();
+        if (j.status === 'success' && j.data?.token) { finishAuth(j.data); }
+        else { shake(); err.textContent = j.message || 'Incorrect password.'; }
+      } catch { shake(); err.textContent = 'Network error.'; }
+      finally { btn.disabled = false; }
+    }
+
+    async function submitSignup() {
+      const err = document.getElementById('err3'); err.textContent = '';
+      const email = (startedWithEmail ? currentIdentifier : document.getElementById('signupEmail').value).trim();
+      const username = (startedWithEmail ? document.getElementById('signupUsername').value : currentIdentifier).trim();
+      const pwd = document.getElementById('signupPassword').value;
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { shake(); err.textContent = 'Valid email required.'; return; }
+      if (!/^[a-zA-Z0-9_]{3,30}$/.test(username)) { shake(); err.textContent = 'Valid username required.'; return; }
+      if (pwd.length < 6) { shake(); err.textContent = 'Password must be at least 6 characters.'; return; }
+      const btn = document.getElementById('signupBtn'); btn.disabled = true;
+      try {
+        const r = await fetch('/api/auth.php?action=register', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, username, password: pwd, name: username })
+        });
+        const j = await r.json();
+        if (j.status === 'success' && j.data?.token) { finishAuth(j.data); }
+        else { shake(); err.textContent = j.message || 'Could not create account.'; }
+      } catch { shake(); err.textContent = 'Network error.'; }
+      finally { btn.disabled = false; }
+    }
+
+    document.getElementById('identifierInput').addEventListener('keydown', e => { if (e.key === 'Enter') continueStep(); });
+    document.getElementById('loginPassword').addEventListener('keydown', e => { if (e.key === 'Enter') submitLogin(); });
+    document.getElementById('signupPassword').addEventListener('keydown', e => { if (e.key === 'Enter') submitSignup(); });
+  </script>
+</body>
+</html>

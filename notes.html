@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Notes — Gemtrove &amp; SocialGem Updates</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{background:#000;color:#fff;font-family:'Inter',system-ui,sans-serif;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:22px 22px;line-height:1.7}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:20px 6%;border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;background:rgba(0,0,0,.85);backdrop-filter:blur(12px)}
+    .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
+    .brand img{width:28px;height:28px;border-radius:50%;border:1px solid rgba(255,255,255,.25)}
+    .nav-links a{color:#a1a1aa;text-decoration:none;font-size:13.5px;margin-left:18px}
+    .nav-links a:hover{color:#fff}
+    main{max-width:960px;margin:0 auto;padding:60px 24px 100px}
+    .eyebrow{font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#007AFF;margin-bottom:12px}
+    h1.page-title{font-size:clamp(36px,6vw,56px);font-weight:200;letter-spacing:-.02em;margin-bottom:12px}
+    .page-sub{color:#a1a1aa;font-size:16px;margin-bottom:44px}
+    .grid{display:grid;gap:20px}
+    .note-card{background:#0b0b10;border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:28px;text-decoration:none;color:#fff;transition:border-color .2s,transform .2s;display:block}
+    .note-card:hover{border-color:rgba(0,122,255,.6);transform:translateY(-2px)}
+    .meta{display:flex;align-items:center;gap:12px;font-size:12px;color:#a1a1aa;margin-bottom:12px;flex-wrap:wrap}
+    .cat{background:rgba(0,122,255,.14);color:#60a5fa;padding:3px 10px;border-radius:999px;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+    .note-card h2{font-size:24px;font-weight:500;margin-bottom:10px;line-height:1.25}
+    .note-card p{color:#a1a1aa;font-size:15px}
+    article h1{font-size:clamp(30px,5vw,44px);font-weight:500;line-height:1.15;margin:16px 0}
+    article .prose{color:#d4d4d8;font-size:16.5px;line-height:1.8;margin-top:28px}
+    article .prose h2{color:#fff;font-size:24px;margin:34px 0 12px;font-weight:500}
+    article .prose p,article .prose ul,article .prose ol{margin-bottom:18px}
+    article .prose ul,article .prose ol{padding-left:22px}
+    article .prose li{margin-bottom:8px}
+    article .prose code{background:#15151c;padding:2px 7px;border-radius:6px;font-size:14px;color:#60a5fa}
+    article .prose blockquote{border-left:3px solid #007AFF;padding:12px 20px;margin:26px 0;background:#0b0b10;border-radius:0 12px 12px 0;color:#fff;font-style:italic}
+    article .prose a{color:#60a5fa}
+    .back{display:inline-block;color:#a1a1aa;text-decoration:none;font-size:13.5px;margin-bottom:24px}
+    .back:hover{color:#fff}
+  </style>
+</head>
+<body>
+  <nav>
+    <a class="brand" href="/"><img src="https://socialgem.org/logo.jpg" alt="Gemtrove" /> Gemtrove Notes</a>
+    <div class="nav-links">
+      <a href="/">Home</a>
+      <a href="/affiliates.html">Affiliates</a>
+      <a href="/login.html">Sign In</a>
+    </div>
+  </nav>
+  <main id="app"><p style="color:#a1a1aa">Loading notes…</p></main>
+
+  <script>
+    const slug = new URLSearchParams(location.search).get('slug');
+    const app = document.getElementById('app');
+
+    if (slug) {
+      fetch('/api/notes.php?action=get&slug=' + encodeURIComponent(slug)).then(r=>r.json()).then(j=>{
+        if (j.status !== 'success') { app.innerHTML = '<h1>Note not found</h1><a class="back" href="/notes.html">← All Notes</a>'; return; }
+        const p = j.data.post;
+        document.title = p.title + ' — Gemtrove Notes';
+        app.innerHTML = `<article>
+          <a class="back" href="/notes.html">← Back to all Notes</a>
+          <div class="meta"><span class="cat">${p.category}</span><span>${p.author_name}</span><span>${(p.published_at||'').slice(0,10)}</span><span>${p.read_time_mins} min read</span><span>${p.view_count} views</span></div>
+          <h1>${p.title}</h1>
+          ${p.cover_image ? `<img src="${p.cover_image}" style="width:100%;border-radius:18px;margin:20px 0;max-height:420px;object-fit:cover" />` : ''}
+          <div class="prose">${p.body_html}</div>
+        </article>`;
+      });
+    } else {
+      fetch('/api/notes.php?action=list&limit=30').then(r=>r.json()).then(j=>{
+        const posts = j.data?.posts || [];
+        app.innerHTML = `
+          <div class="eyebrow">Journal &amp; Announcements</div>
+          <h1 class="page-title">Notes</h1>
+          <p class="page-sub">Product releases, partnerships, engineering updates, and stories from the SocialGem &amp; Gemtrove ecosystem.</p>
+          <div class="grid">
+            ${posts.length ? posts.map(p => `
+              <a class="note-card" href="/notes.html?slug=${encodeURIComponent(p.slug)}">
+                <div class="meta"><span class="cat">${p.category}</span>${p.is_featured ? '<span style="color:#34d399;font-weight:700">★ FEATURED</span>' : ''}<span>${(p.published_at||'').slice(0,10)}</span><span>${p.read_time_mins} min read</span></div>
+                <h2>${p.title}</h2>
+                <p>${p.excerpt || ''}</p>
+              </a>
+            `).join('') : '<p style="color:#a1a1aa">No notes published yet.</p>'}
+          </div>`;
+      });
+    }
+  </script>
+</body>
+</html>

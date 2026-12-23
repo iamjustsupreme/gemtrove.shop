@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    <title>Gemtrove &mdash; Stop Losing Sales. Sell Online for Free.</title>
+    <meta name="description" content="Stop losing buyers to 'DM for price', broken checkouts, and monthly platform rent. Launch a global online store or freelance portfolio with multi-currency checkout and built-in Escrow—completely free." />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;900&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Pacifico&display=swap" rel="stylesheet" />
+
+    <!-- Tailwind & Icons -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        cursive: ['Pacifico', 'cursive'],
+                    },
+                    colors: {
+                        paper: '#F7F5F0',
+                        ink: '#141312',
+                        vermilion: '#FF5335',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            max-width: 100%;
+            overflow-x: hidden;
+            background-color: #F7F5F0;
+            color: #141312;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Signature 20px Architectural Dot Matrix (Light Editorial Canvas) */
+        .dot-canvas-light {
+            background-image: radial-gradient(circle, rgba(20, 19, 18, 0.85) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        /* Subtle Tactile Paper Grain */
+        .paper-grain::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="n"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23n)" opacity="0.03"/%3E%3C/svg%3E');
+            pointer-events: none;
+            z-index: 60;
+        }
+
+        /* Crisp Horizontal Ticker */
+        @keyframes marquee-x {
+            from { transform: translateX(0); }
+            to { transform: translateX(-50%); }
+        }
+        .gt-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee-x 34s linear infinite;
+        }
+        .gt-marquee:hover {
+            animation-play-state: paused;
+        }
+        .gt-outline {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.45);
+            color: transparent;
+        }
+
+        /* Ledger Row Hover */
+        .ledger-row {
+            transition: background-color 0.28s ease;
+        }
+        .ledger-row:hover {
+            background-color: rgba(20, 19, 18, 0.035);
+        }
+
+        /* Minimalist FAQ Accordion */
+        details summary {
+            list-style: none;
+        }
+        details summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] .faq-plus {
+            transform: rotate(45deg);
+            color: #FF5335;
+        }
+
+        /* Bot-Safe Page Reveals */
+        .gt-js .gt-reveal {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
+        }
+        .gt-js .gt-reveal.gt-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Cinematic Footer Font & Reveal Classes */
+        .cf-font-sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; }
+        .cf-font-serif { font-family: 'Playfair Display', Georgia, serif; }
+        .cf-font-cursive { font-family: 'Pacifico', cursive; }
+        .cf-js .cf-reveal-up {
+            opacity: 0;
+            transform: translateY(32px);
+            transition: transform 1s cubic-bezier(0.16, 1, 0.3, 1), opacity 1s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform, opacity;
+        }
+        .cf-js .cf-reveal-up.cf-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .gt-marquee { animation: none !important; }
+            .gt-js .gt-reveal, .cf-js .cf-reveal-up { opacity: 1 !important; transform: none !important; transition: none !important; }
+        }
+    </style>
+</head>
+
+<body class="paper-grain bg-paper text-ink selection:bg-ink selection:text-paper">
+
+    <!-- =========================================================================
+         SWISS EDITORIAL CANVAS (Dot-Matrix + Monumental Display System)
+         ========================================================================= -->
+    <div class="relative bg-paper">
+        <!-- Fixed 20px Architectural Dot Grid -->
+        <div class="pointer-events-none fixed inset-0 z-0 dot-canvas-light opacity-[0.11]" aria-hidden="true"></div>
+
+        <!-- Fixed Vertical Right-Edge Side Stamp -->
+        <a href="/signup.html"
+           class="hidden lg:flex fixed right-0 top-1/2 -translate-y-1/2 z-40 items-center group"
+           aria-label="Launch your store for $0 per month">
+            <div class="bg-ink text-paper py-6 px-3 text-[11px] font-bold tracking-[0.22em] uppercase transition-colors duration-300 group-hover:bg-vermilion group-hover:text-white">
+                <span class="block rotate-180 [writing-mode:vertical-rl]">
+                    $0 / MONTH &bull; FREE
+                </span>
+            </div>
+        </a>
+
+        <!-- =====================================================================
+             1. MINIMAL OPEN EDITORIAL HEADER
+             ===================================================================== -->
+        <header class="relative z-30 flex justify-between items-center px-6 sm:px-10 pt-6 pb-4 max-w-[1440px] mx-auto" role="banner">
+            <a href="/" class="text-2xl font-bold italic tracking-tight text-ink hover:opacity-75 transition-opacity">
+                gemtrove<span class="text-vermilion">.</span>shop
+            </a>
+
+            <!-- Desktop Open Nav -->
+            <nav class="hidden md:flex items-center gap-7 text-sm" aria-label="Primary navigation">
+                <a href="#index" class="font-semibold text-ink hover:opacity-60 transition-opacity">Index</a>
+                <a href="#pain" class="text-stone-500 hover:text-ink transition-colors">The Problem</a>
+                <a href="#features" class="text-stone-500 hover:text-ink transition-colors">Features</a>
+                <a href="#free" class="text-stone-500 hover:text-ink transition-colors">Why It's Free</a>
+                <a href="#faq" class="text-stone-500 hover:text-ink transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Desktop Actions -->
+            <div class="hidden md:flex items-center gap-5 text-sm">
+                <a href="/login.html" class="text-stone-600 hover:text-ink font-medium transition-colors">Sign In</a>
+                <a href="/signup.html" class="inline-flex items-center gap-1.5 bg-ink text-paper hover:bg-vermilion hover:text-white px-5 py-2.5 rounded-full text-xs font-semibold uppercase tracking-[0.14em] transition-colors">
+                    <span>Start Free</span>
+                    <ion-icon name="arrow-up-outline" class="rotate-45 text-sm"></ion-icon>
+                </a>
+            </div>
+
+            <!-- Mobile Minimal Toggle -->
+            <button id="mobile-nav-btn" type="button" aria-label="Toggle menu" aria-expanded="false"
+                    class="md:hidden text-xs font-semibold uppercase tracking-[0.2em] text-ink border border-ink/25 rounded-full px-4 py-2 hover:bg-ink hover:text-paper transition-colors">
+                Menu
+            </button>
+        </header>
+
+        <!-- Mobile Drawer -->
+        <div id="mobile-nav-drawer" class="hidden md:hidden relative z-30 border-y border-ink/15 bg-paper/95 backdrop-blur-xl px-6 py-7">
+            <nav class="flex flex-col space-y-4 text-lg font-light tracking-wide" aria-label="Mobile navigation">
+                <a href="#index" class="mobile-link font-semibold text-ink">Index</a>
+                <a href="#pain" class="mobile-link text-stone-600 hover:text-ink">The Problem</a>
+                <a href="#features" class="mobile-link text-stone-600 hover:text-ink">Features</a>
+                <a href="#free" class="mobile-link text-stone-600 hover:text-ink">Why It's Free</a>
+                <a href="#faq" class="mobile-link text-stone-600 hover:text-ink">FAQ</a>
+            </nav>
+            <div class="mt-7 pt-5 border-t border-ink/10 flex gap-3">
+                <a href="/login.html" class="flex-1 text-center border border-ink/25 text-ink py-3 rounded-full text-xs font-semibold uppercase tracking-[0.16em]">Sign In</a>
+                <a href="/signup.html" class="flex-1 text-center bg-vermilion text-white py-3 rounded-full text-xs font-semibold uppercase tracking-[0.16em]">Start Free</a>
+            </div>
+        </div>
+
+        <!-- =====================================================================
+             2. MONUMENTAL SWISS TYPOGRAPHIC HERO (NO FAKE UIs, NO STOCK IMAGES)
+             ===================================================================== -->
+        <main class="relative z-10">
+            <section id="index" class="relative pt-14 sm:pt-20 pb-20 sm:pb-28">
+                <div class="flex relative gap-3 sm:gap-2 px-6 sm:px-10 md:items-center w-full flex-col justify-center">
+
+                    <!-- ROW 1: Left Micro-Copy + Giant Light Display -->
+                    <div class="md:flex gap-6 items-center gt-reveal">
+                        <p class="text-xs text-stone-500 md:text-sm text-start md:text-right leading-5 max-w-[240px] md:max-w-[205px] mb-3 md:mb-0">
+                            Your work deserves more than &ldquo;DM for price&rdquo; and $39/month platform subscriptions.
+                        </p>
+                        <h1 class="text-6xl sm:text-7xl md:text-8xl xl:text-[10rem] font-light leading-none tracking-wider select-none">
+                            SELL
+                        </h1>
+                    </div>
+
+                    <!-- ROW 2: Giant GL[FULL-CIRCLE EMBLEM]BAL + Right Micro-Copy -->
+                    <div class="md:flex gap-6 items-center gt-reveal" style="transition-delay: 0.08s;">
+                        <div class="text-6xl sm:text-7xl md:text-8xl xl:text-[10rem] flex items-center font-light leading-none tracking-wider select-none">
+                            <span>GL</span>
+                            <span class="inline-flex items-center justify-center w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 xl:w-36 xl:h-36 rounded-full bg-ink text-paper mx-1 sm:mx-2 flex-shrink-0" aria-hidden="true">
+                                <svg class="w-6 h-6 sm:w-8 sm:h-8 xl:w-16 xl:h-16" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="32" cy="32" r="24" stroke="#F7F5F0" stroke-width="2" stroke-opacity="0.35"/>
+                                    <ellipse cx="32" cy="32" rx="12" ry="24" stroke="#F7F5F0" stroke-width="2"/>
+                                    <line x1="8" y1="32" x2="56" y2="32" stroke="#FF5335" stroke-width="2.5"/>
+                                </svg>
+                            </span>
+                            <span>BAL</span>
+                        </div>
+                        <p class="text-xs text-stone-500 md:text-sm pt-4 md:pt-8 leading-5 max-w-[260px] md:max-w-[215px]">
+                            Accept international &amp; local currencies natively via Stripe and Paystack. Storefronts, digital delivery, and Escrow included.
+                        </p>
+                    </div>
+
+                    <!-- ROW 3: Giant ZERO [INLINE VERMILION SPARK] RENT -->
+                    <div class="md:flex gap-6 items-center gt-reveal" style="transition-delay: 0.16s;">
+                        <div class="text-6xl sm:text-7xl md:text-8xl xl:text-[10rem] flex flex-wrap items-center font-light leading-none tracking-wider select-none">
+                            <span>ZERO</span>
+                            <span class="inline-flex items-center mx-1.5 sm:mx-3" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     class="w-12 h-12 sm:w-16 sm:h-16 md:w-20 md:h-20 xl:w-36 xl:h-36"
+                                     viewBox="0 0 24 24"
+                                     fill="#FF5335">
+                                    <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" />
+                                </svg>
+                            </span>
+                            <span>RENT</span>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Signature Separator + Worldwide/Currency + Accent Wordmark Bar -->
+                <div class="mx-auto max-w-7xl w-full px-6 sm:px-10 mt-10 sm:mt-14 gt-reveal" style="transition-delay: 0.22s;">
+                    <div class="md:flex md:mx-6 grid md:justify-end items-center gap-4 md:gap-5">
+                        <div class="h-px w-full my-4 md:my-6 mx-auto max-w-3xl bg-ink/15" aria-hidden="true"></div>
+                        <div class="text-xs whitespace-nowrap md:text-sm tracking-[0.14em] text-stone-600 uppercase">
+                            WORLDWIDE &bull; MULTI-CURRENCY
+                        </div>
+                        <div class="flex w-full md:w-auto items-baseline gap-3">
+                            <span class="text-2xl md:text-4xl font-thin tracking-wider text-ink">COMMERCE</span>
+                            <span class="text-3xl md:text-5xl font-bold italic text-vermilion tracking-tight">
+                                gemtrove
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bottom Action & Proof Strip (Pure Typographic, Zero Fake UIs) -->
+                <div class="mx-auto max-w-7xl w-full px-6 sm:px-10 md:px-16 pt-12 sm:pt-16 flex flex-col md:flex-row md:items-end justify-between gap-10 gt-reveal" style="transition-delay: 0.28s;">
+                    <div class="max-w-lg space-y-6">
+                        <p class="text-sm sm:text-[15.5px] text-stone-600 leading-relaxed">
+                            Tired of chasing manual transfer screenshots, fragmented tools, and steep monthly storefront rent? Launch a real Business Store or Freelancer Portfolio on your own domain&mdash;at <span class="text-ink font-semibold">$0 monthly cost</span>.
+                        </p>
+                        <div class="flex flex-wrap items-center gap-4">
+                            <a href="/signup.html"
+                               class="inline-flex items-center gap-2.5 bg-vermilion hover:bg-ink text-white px-7 py-4 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] transition-colors">
+                                <span>Launch Free Store</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </a>
+                            <a href="#pain"
+                               class="inline-flex items-center gap-2 border border-ink/25 hover:border-ink text-ink px-6 py-4 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] transition-colors">
+                                <span>See What We Fixed</span>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Minimal Factual Spec Strip -->
+                    <div class="flex flex-wrap items-center gap-x-8 gap-y-3 text-xs font-semibold uppercase tracking-[0.16em] text-stone-600">
+                        <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-vermilion"></span>$0 Monthly Fee</span>
+                        <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-vermilion"></span>Global Payments</span>
+                        <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-vermilion"></span>Escrow Included</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================================
+                 3. ARCHITECTURAL TICKER BAND
+                 ===================================================================== -->
+            <div class="relative z-10 bg-ink text-paper py-8 sm:py-10 overflow-hidden border-y border-ink">
+                <div class="gt-marquee">
+                    <div class="flex items-center gap-14 sm:gap-20 pr-14 sm:pr-20">
+                        <span class="font-serif italic text-2xl sm:text-4xl">No More &ldquo;DM for Price&rdquo;</span>
+                        <span class="font-serif italic text-2xl sm:text-4xl gt-outline">Multi-Currency Checkout</span>
+                        <span class="font-serif italic text-2xl sm:text-4xl">Zero Monthly Fees</span>
+                        <span class="font-serif italic text-2xl sm:text-4xl gt-outline">Escrow Protected</span>
+                        <span class="font-serif italic text-2xl sm:text-4xl">Instant Digital Delivery</span>
+                        <span class="font-serif italic text-2xl sm:text-4xl gt-outline">Built for Independent Creators</span>
+                    </div>
+                    <div class="flex items-center gap-14 sm:gap-20 pr-14 sm:pr-20" aria-hidden="true">
+                        <span class="font-serif italic text-2xl sm:text-4xl">No More &ldquo;DM for Price&rdquo;</span>
+                        <span class="font-serif italic text-2xl sm:text-4xl gt-outline">Multi-Currency Checkout</span>
+                        <span class="font-serif italic text-2xl sm:text-4xl">Zero Monthly Fees</span>
+                        <span class="font-serif italic text-2xl sm:text-4xl gt-outline">Escrow Protected</span>
+                        <span class="font-serif italic text-2xl sm:text-4xl">Instant Digital Delivery</span>
+                        <span class="font-serif italic text-2xl sm:text-4xl gt-outline">Built for Independent Creators</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- =====================================================================
+                 4. THE PROBLEM & COMPARISON LEDGER (#pain)
+                 ===================================================================== -->
+            <section id="pain" class="relative bg-paper/90 backdrop-blur-[2px] py-24 sm:py-32 border-b border-ink/15">
+                <div class="max-w-7xl mx-auto px-6 sm:px-10">
+
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+
+                        <!-- Left: Editorial Narrative -->
+                        <div class="lg:col-span-5 space-y-6 gt-reveal">
+                            <div class="text-xs font-semibold uppercase tracking-[0.26em] text-vermilion">01 / The Real Problem</div>
+                            <h2 class="text-4xl sm:text-6xl font-light leading-[1.04] tracking-wide text-ink">
+                                TALENT ISN&rsquo;T MISSING.<br>
+                                <span class="font-serif italic font-normal text-stone-500">Infrastructure is.</span>
+                            </h2>
+                            <p class="text-sm sm:text-base text-stone-600 leading-relaxed pt-2">
+                                Independent designers, brands, developers, writers, and educators create world-class work everywhere. Yet the moment you try to sell online, the tools fight against you.
+                            </p>
+                            <p class="text-sm sm:text-base text-stone-600 leading-relaxed">
+                                You are forced to duct-tape a link-in-bio, forms, chat threads, manual transfers, and expensive SaaS subscriptions just to get paid.
+                            </p>
+                            <p class="text-sm sm:text-base text-stone-700 leading-relaxed">
+                                We built <strong class="text-ink font-semibold">Gemtrove</strong> to end that friction&mdash;whether you are shipping physical goods worldwide, delivering digital files automatically, or locking in freelance milestones with built-in Escrow on your own domain, without monthly rent.
+                            </p>
+                        </div>
+
+                        <!-- Right: Stark Hairline Comparison Ledger -->
+                        <div class="lg:col-span-7 gt-reveal" style="transition-delay: 0.08s;">
+                            <div class="border-t border-ink/20">
+                                <!-- Header Row -->
+                                <div class="hidden sm:grid grid-cols-12 gap-4 py-4 text-[11px] font-bold uppercase tracking-[0.2em] border-b border-ink/15">
+                                    <div class="col-span-1 text-stone-400">#</div>
+                                    <div class="col-span-5 text-stone-500">The Old Way</div>
+                                    <div class="col-span-6 text-vermilion">With Gemtrove</div>
+                                </div>
+
+                                <!-- Row 01 -->
+                                <div class="ledger-row grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 py-7 border-b border-ink/15 items-baseline px-1">
+                                    <div class="sm:col-span-1 font-serif italic text-stone-400 text-base">01</div>
+                                    <div class="sm:col-span-5 text-sm text-stone-500 line-through decoration-ink/30">
+                                        &ldquo;Send proof of payment in DMs&rdquo;
+                                    </div>
+                                    <div class="sm:col-span-6 text-base font-semibold text-ink">
+                                        Instant global card &amp; local checkout
+                                    </div>
+                                </div>
+
+                                <!-- Row 02 -->
+                                <div class="ledger-row grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 py-7 border-b border-ink/15 items-baseline px-1">
+                                    <div class="sm:col-span-1 font-serif italic text-stone-400 text-base">02</div>
+                                    <div class="sm:col-span-5 text-sm text-stone-500 line-through decoration-ink/30">
+                                        Restricted to one region or currency
+                                    </div>
+                                    <div class="sm:col-span-6 text-base font-semibold text-ink">
+                                        Accept global &amp; local currencies on one store
+                                    </div>
+                                </div>
+
+                                <!-- Row 03 -->
+                                <div class="ledger-row grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 py-7 border-b border-ink/15 items-baseline px-1">
+                                    <div class="sm:col-span-1 font-serif italic text-stone-400 text-base">03</div>
+                                    <div class="sm:col-span-5 text-sm text-stone-500 line-through decoration-ink/30">
+                                        $39/mo platform rent before your first sale
+                                    </div>
+                                    <div class="sm:col-span-6 text-base font-semibold text-ink">
+                                        $0 monthly fee &mdash; free to launch
+                                    </div>
+                                </div>
+
+                                <!-- Row 04 -->
+                                <div class="ledger-row grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-4 py-7 border-b border-ink/15 items-baseline px-1">
+                                    <div class="sm:col-span-1 font-serif italic text-stone-400 text-base">04</div>
+                                    <div class="sm:col-span-5 text-sm text-stone-500 line-through decoration-ink/30">
+                                        Delivering client work on blind trust
+                                    </div>
+                                    <div class="sm:col-span-6 text-base font-semibold text-ink">
+                                        Escrow-protected project milestones
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================================
+                 5. CAPABILITIES INDEX (#features — PURE TYPOGRAPHIC LEDGER)
+                 ===================================================================== -->
+            <section id="features" class="relative bg-paper py-24 sm:py-32 border-b border-ink/15">
+                <div class="max-w-7xl mx-auto px-6 sm:px-10">
+
+                    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16 sm:mb-20 gt-reveal">
+                        <div>
+                            <div class="text-xs font-semibold uppercase tracking-[0.26em] text-stone-500 mb-3">02 / Capabilities</div>
+                            <h2 class="text-5xl sm:text-7xl xl:text-8xl font-light leading-none tracking-wider text-ink">
+                                BUILT IN
+                            </h2>
+                        </div>
+                        <p class="text-xs sm:text-sm text-stone-600 max-w-sm leading-relaxed">
+                            Everything fixed in one place. No plugins, no coding, and no recurring monthly fees draining your revenue.
+                        </p>
+                    </div>
+
+                    <div class="border-t border-ink/20 divide-y divide-ink/15">
+
+                        <!-- 01 -->
+                        <div class="ledger-row grid grid-cols-1 md:grid-cols-12 gap-6 py-10 sm:py-12 px-2 items-baseline gt-reveal">
+                            <div class="md:col-span-1 text-xs font-mono text-stone-400">01</div>
+                            <div class="md:col-span-4">
+                                <h3 class="text-2xl sm:text-3xl font-light tracking-wide text-ink">Store &amp; Portfolio</h3>
+                                <div class="text-xs font-serif italic text-vermilion mt-1">One home on your own domain</div>
+                            </div>
+                            <div class="md:col-span-5 text-sm text-stone-600 leading-relaxed">
+                                Run a full Business Store for physical merch, digital goods, and event tickets&mdash;or a sleek Freelancer Portfolio for case studies, hire-me inquiries, and client bookings. Launch both in minutes on <span class="text-ink font-medium">yourbrand.gemtrove.shop</span> or your custom domain.
+                            </div>
+                            <div class="md:col-span-2 md:text-right text-[11px] uppercase tracking-[0.2em] text-stone-500">
+                                Custom Domain
+                            </div>
+                        </div>
+
+                        <!-- 02 -->
+                        <div class="ledger-row grid grid-cols-1 md:grid-cols-12 gap-6 py-10 sm:py-12 px-2 items-baseline gt-reveal">
+                            <div class="md:col-span-1 text-xs font-mono text-stone-400">02</div>
+                            <div class="md:col-span-4">
+                                <h3 class="text-2xl sm:text-3xl font-light tracking-wide text-ink">Multi-Currency Native</h3>
+                                <div class="text-xs font-serif italic text-vermilion mt-1">Stripe &amp; Paystack built in</div>
+                            </div>
+                            <div class="md:col-span-5 text-sm text-stone-600 leading-relaxed">
+                                Accept international cards and local payment methods seamlessly across borders&mdash;giving buyers everywhere a fast, high-trust checkout without broken links or awkward payment workarounds.
+                            </div>
+                            <div class="md:col-span-2 md:text-right text-[11px] uppercase tracking-[0.2em] text-stone-500">
+                                Global Checkout
+                            </div>
+                        </div>
+
+                        <!-- 03 -->
+                        <div class="ledger-row grid grid-cols-1 md:grid-cols-12 gap-6 py-10 sm:py-12 px-2 items-baseline gt-reveal">
+                            <div class="md:col-span-1 text-xs font-mono text-stone-400">03</div>
+                            <div class="md:col-span-4">
+                                <h3 class="text-2xl sm:text-3xl font-light tracking-wide text-ink">Escrow &amp; Booking</h3>
+                                <div class="text-xs font-serif italic text-vermilion mt-1">Protected milestones &amp; scheduling</div>
+                            </div>
+                            <div class="md:col-span-5 text-sm text-stone-600 leading-relaxed">
+                                Stop chasing unpaid invoices. Clients deposit project funds into Escrow upfront before you begin work, with direct payout release upon approval. Includes synced calendar bookings and scannable QR event ticketing.
+                            </div>
+                            <div class="md:col-span-2 md:text-right text-[11px] uppercase tracking-[0.2em] text-stone-500">
+                                Escrow Shield
+                            </div>
+                        </div>
+
+                        <!-- 04 -->
+                        <div class="ledger-row grid grid-cols-1 md:grid-cols-12 gap-6 py-10 sm:py-12 px-2 items-baseline gt-reveal">
+                            <div class="md:col-span-1 text-xs font-mono text-stone-400">04</div>
+                            <div class="md:col-span-4">
+                                <h3 class="text-2xl sm:text-3xl font-light tracking-wide text-ink">Automated Catalog</h3>
+                                <div class="text-xs font-serif italic text-vermilion mt-1">Physical, digital &amp; courses</div>
+                            </div>
+                            <div class="md:col-span-5 text-sm text-stone-600 leading-relaxed">
+                                Physical products with inventory and shipping workflows, instant automated digital downloads, software license keys, video courses (LMS), and creator subscriptions&mdash;so you never manually DM a file link again.
+                            </div>
+                            <div class="md:col-span-2 md:text-right text-[11px] uppercase tracking-[0.2em] text-stone-500">
+                                Zero Manual DMs
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================================
+                 6. ZERO MONTHLY BARRIER (#free — STARK INVERTED SWISS POSTER BLOCK)
+                 ===================================================================== -->
+            <section id="free" class="relative bg-ink text-paper py-24 sm:py-36 overflow-hidden">
+                <!-- Subtle Light Dot Matrix Inside Dark Band -->
+                <div class="pointer-events-none absolute inset-0 opacity-[0.09]"
+                     style="background-image: radial-gradient(circle, #ffffff 1px, transparent 1px); background-size: 20px 20px;"
+                     aria-hidden="true"></div>
+
+                <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-10">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-end gt-reveal">
+
+                        <!-- Left: Monumental $0 Typography -->
+                        <div class="lg:col-span-6">
+                            <div class="text-xs font-semibold uppercase tracking-[0.26em] text-vermilion mb-6">03 / Zero Monthly Barrier</div>
+                            <div class="text-[6.5rem] sm:text-[9rem] xl:text-[11rem] font-thin leading-[0.88] tracking-tight text-white select-none">
+                                $0<span class="text-3xl sm:text-5xl text-vermilion font-light italic ml-2">/mo</span>
+                            </div>
+                            <p class="mt-8 text-base sm:text-lg text-neutral-400 font-light leading-relaxed max-w-lg">
+                                You shouldn&rsquo;t have to pay monthly subscriptions just to have a clean place to sell your work. Create your store or portfolio on Gemtrove for $0&mdash;keep your capital for your craft.
+                            </p>
+                        </div>
+
+                        <!-- Right: Included Ledger + Primary Action -->
+                        <div class="lg:col-span-6 space-y-8">
+                            <div class="border-t border-white/15 divide-y divide-white/15 text-sm">
+                                <div class="py-4 flex items-center justify-between">
+                                    <span class="text-white font-medium">$0/month Forever</span>
+                                    <span class="text-xs font-mono text-neutral-500">INCLUDED</span>
+                                </div>
+                                <div class="py-4 flex items-center justify-between">
+                                    <span class="text-white font-medium">Unlimited Products &amp; Variants</span>
+                                    <span class="text-xs font-mono text-neutral-500">INCLUDED</span>
+                                </div>
+                                <div class="py-4 flex items-center justify-between">
+                                    <span class="text-white font-medium">Custom Domain Support</span>
+                                    <span class="text-xs font-mono text-neutral-500">INCLUDED</span>
+                                </div>
+                                <div class="py-4 flex items-center justify-between">
+                                    <span class="text-white font-medium">Freelancer Escrow &amp; QR Event Ticketing</span>
+                                    <span class="text-xs font-mono text-neutral-500">INCLUDED</span>
+                                </div>
+                            </div>
+
+                            <div class="pt-2">
+                                <a href="/signup.html"
+                                   class="inline-flex items-center gap-3 bg-vermilion hover:bg-white hover:text-ink text-white px-8 py-4 rounded-full text-xs sm:text-sm font-semibold uppercase tracking-[0.16em] transition-colors">
+                                    <span>Claim Your Free Store Now</span>
+                                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- =====================================================================
+                 7. STRAIGHT ANSWERS (#faq — HAIRLINE EDITORIAL ACCORDION)
+                 ===================================================================== -->
+            <section id="faq" class="relative bg-paper py-24 sm:py-32">
+                <div class="max-w-5xl mx-auto px-6 sm:px-10">
+
+                    <div class="mb-14 sm:mb-18 gt-reveal">
+                        <div class="text-xs font-semibold uppercase tracking-[0.26em] text-stone-500 mb-3">04 / Straight Answers</div>
+                        <h2 class="text-5xl sm:text-7xl font-light leading-none tracking-wider text-ink">
+                            FAQ
+                        </h2>
+                    </div>
+
+                    <div class="border-t border-ink/20 divide-y divide-ink/15 gt-reveal">
+
+                        <details class="group py-7">
+                            <summary class="cursor-pointer flex items-center justify-between gap-6">
+                                <div class="flex items-baseline gap-5">
+                                    <span class="text-xs font-mono text-stone-400">01</span>
+                                    <span class="font-serif text-xl sm:text-2xl font-semibold text-ink group-hover:text-vermilion transition-colors">
+                                        Is Gemtrove really free?
+                                    </span>
+                                </div>
+                                <span class="faq-plus text-2xl font-light text-stone-500 transition-transform duration-300 flex-shrink-0">+</span>
+                            </summary>
+                            <p class="pt-5 pl-0 sm:pl-9 text-sm sm:text-base text-stone-600 leading-relaxed max-w-3xl">
+                                Yes. Launching your Business Store or Freelancer Portfolio, listing your products, and accessing our core selling tools is completely free&mdash;no monthly platform subscriptions and no credit card required to start. Standard payment gateway fees (such as Stripe or Paystack processing fees) apply only when a buyer pays you.
+                            </p>
+                        </details>
+
+                        <details class="group py-7">
+                            <summary class="cursor-pointer flex items-center justify-between gap-6">
+                                <div class="flex items-baseline gap-5">
+                                    <span class="text-xs font-mono text-stone-400">02</span>
+                                    <span class="font-serif text-xl sm:text-2xl font-semibold text-ink group-hover:text-vermilion transition-colors">
+                                        Can I sell to international buyers anywhere in the world?
+                                    </span>
+                                </div>
+                                <span class="faq-plus text-2xl font-light text-stone-500 transition-transform duration-300 flex-shrink-0">+</span>
+                            </summary>
+                            <p class="pt-5 pl-0 sm:pl-9 text-sm sm:text-base text-stone-600 leading-relaxed max-w-3xl">
+                                Yes. Gemtrove is built for borderless commerce from day one. With Stripe and Paystack built right in, automated digital delivery, order tracking, and Escrow, you can sell smoothly to customers across North America, Europe, Africa, Asia, and beyond&mdash;all from one storefront.
+                            </p>
+                        </details>
+
+                        <details class="group py-7">
+                            <summary class="cursor-pointer flex items-center justify-between gap-6">
+                                <div class="flex items-baseline gap-5">
+                                    <span class="text-xs font-mono text-stone-400">03</span>
+                                    <span class="font-serif text-xl sm:text-2xl font-semibold text-ink group-hover:text-vermilion transition-colors">
+                                        How does the Freelance Escrow protect my money?
+                                    </span>
+                                </div>
+                                <span class="faq-plus text-2xl font-light text-stone-500 transition-transform duration-300 flex-shrink-0">+</span>
+                            </summary>
+                            <p class="pt-5 pl-0 sm:pl-9 text-sm sm:text-base text-stone-600 leading-relaxed max-w-3xl">
+                                When a client books you for a project, they deposit the agreed milestone amount into a secure holding account (Escrow) before you begin. Once you deliver the work and it is approved, the payout is released directly to your linked payout account. No more &ldquo;I&rsquo;ll send it next week.&rdquo;
+                            </p>
+                        </details>
+
+                        <details class="group py-7">
+                            <summary class="cursor-pointer flex items-center justify-between gap-6">
+                                <div class="flex items-baseline gap-5">
+                                    <span class="text-xs font-mono text-stone-400">04</span>
+                                    <span class="font-serif text-xl sm:text-2xl font-semibold text-ink group-hover:text-vermilion transition-colors">
+                                        Can I use my own custom domain name?
+                                    </span>
+                                </div>
+                                <span class="faq-plus text-2xl font-light text-stone-500 transition-transform duration-300 flex-shrink-0">+</span>
+                            </summary>
+                            <p class="pt-5 pl-0 sm:pl-9 text-sm sm:text-base text-stone-600 leading-relaxed max-w-3xl">
+                                Yes. You get a free Gemtrove link immediately upon signup (like <em>yourbrand.gemtrove.shop</em>), and you can connect your own custom domain (like <em>yourbrand.com</em>) directly from your dashboard in under 2 minutes.
+                            </p>
+                        </details>
+
+                        <details class="group py-7">
+                            <summary class="cursor-pointer flex items-center justify-between gap-6">
+                                <div class="flex items-baseline gap-5">
+                                    <span class="text-xs font-mono text-stone-400">05</span>
+                                    <span class="font-serif text-xl sm:text-2xl font-semibold text-ink group-hover:text-vermilion transition-colors">
+                                        Can I sell both physical items and digital products?
+                                    </span>
+                                </div>
+                                <span class="faq-plus text-2xl font-light text-stone-500 transition-transform duration-300 flex-shrink-0">+</span>
+                            </summary>
+                            <p class="pt-5 pl-0 sm:pl-9 text-sm sm:text-base text-stone-600 leading-relaxed max-w-3xl">
+                                Absolutely. You can sell physical goods (with inventory and shipping workflows), digital downloads (automatically emailed to buyers right after payment), courses, event tickets with scannable QR codes, and freelance services all from one place.
+                            </p>
+                        </details>
+
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- =========================================================================
+         8. THE CINEMATIC FINALE (SOCIALGEM FOOTER — FULL-CIRCLE LOGO)
+         ========================================================================= -->
+    <footer class="bg-black text-white relative overflow-hidden pt-28 sm:pt-40 pb-8 z-20 border-t border-white/10 cf-font-sans" id="cinematic-footer" role="contentinfo">
+        <!-- Ambient Cinematic Lighting -->
+        <div class="absolute inset-0 pointer-events-none z-0 flex justify-center" aria-hidden="true">
+            <div class="absolute top-[-10%] w-[80%] max-w-[1000px] h-[400px] bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-white/[0.04] via-transparent to-transparent blur-[80px]"></div>
+        </div>
+        <!-- Edge Highlight -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[70%] max-w-4xl h-[1px] bg-gradient-to-r from-transparent via-white/25 to-transparent z-10" aria-hidden="true"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <!-- THE CENTERPIECE -->
+            <div class="flex flex-col items-center text-center mb-24 sm:mb-28 w-full cf-reveal-up">
+                <span class="text-[11px] font-bold tracking-[0.3em] uppercase text-white/50 mb-8 cf-font-sans">
+                    A product of
+                </span>
+
+                <a href="https://socialgem.org" class="relative group mb-4 flex flex-col items-center" aria-label="SocialGem Corporate">
+                    <div class="relative mb-6">
+                        <div class="absolute inset-0 bg-white/20 blur-[40px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-1000" aria-hidden="true"></div>
+                        <img src="https://socialgem.org/logo.jpg"
+                             alt="SocialGem Logo"
+                             width="96"
+                             height="96"
+                             loading="lazy"
+                             class="relative z-10 w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover transform transition-all duration-700 group-hover:scale-110 shadow-2xl border border-white/15">
+                    </div>
+                    <h2 class="text-6xl md:text-[5.5rem] cf-font-cursive font-normal text-white/95 pb-4 tracking-wide drop-shadow-lg leading-none group-hover:text-white transition-colors duration-500">
+                        SocialGem
+                    </h2>
+                </a>
+                <div class="mt-14 w-px h-20 bg-gradient-to-b from-white/20 to-transparent" aria-hidden="true"></div>
+            </div>
+
+            <!-- MOVIE CREDITS LINK GRID -->
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-y-16 gap-x-12 max-w-5xl mx-auto mb-24 cf-reveal-up" style="transition-delay: 0.1s;">
+                <!-- Product -->
+                <div class="flex flex-col items-center md:items-start text-center md:text-left group">
+                    <h5 class="text-white/35 text-[10px] font-bold uppercase tracking-[0.3em] mb-7 group-hover:text-white/55 transition-colors duration-500">SocialGem App</h5>
+                    <ul class="space-y-4">
+                        <li><a href="https://socialgem.net/product" target="_blank" rel="noopener noreferrer" class="text-[#86868b] hover:text-white transition-all duration-300 text-[13px] font-medium tracking-wide inline-block hover:translate-x-1">Download SocialGem</a></li>
+                        <li><a href="https://socialgem.net/secrets" target="_blank" rel="noopener noreferrer" class="text-[#86868b] hover:text-white transition-all duration-300 text-[13px] font-medium tracking-wide inline-block hover:translate-x-1">End-to-End Encryption</a></li>
+                    </ul>
+                </div>
+
+                <!-- Company -->
+                <div class="flex flex-col items-center md:items-start text-center md:text-left group">
+                    <h5 class="text-white/35 text-[10px] font-bold uppercase tracking-[0.3em] mb-7 group-hover:text-white/55 transition-colors duration-500">Company</h5>
+                    <ul class="space-y-4">
+                        <li><a href="https://socialgem.net/about" target="_blank" rel="noopener noreferrer" class="text-[#86868b] hover:text-white transition-all duration-300 text-[13px] font-medium tracking-wide inline-block hover:translate-x-1">About Us</a></li>
+                        <li><a href="https://socialgem.net/branding" target="_blank" rel="noopener noreferrer" class="text-[#86868b] hover:text-white transition-all duration-300 text-[13px] font-medium tracking-wide inline-block hover:translate-x-1">Brand Assets</a></li>
+                        <li><a href="https://socialgem.net/contact-us" target="_blank" rel="noopener noreferrer" class="text-[#86868b] hover:text-white transition-all duration-300 text-[13px] font-medium tracking-wide inline-block hover:translate-x-1">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal & Support -->
+                <div class="flex flex-col items-center md:items-start text-center md:text-left group md:col-span-1 col-span-2">
+                    <h5 class="text-white/35 text-[10px] font-bold uppercase tracking-[0.3em] mb-7 group-hover:text-white/55 transition-colors duration-500">Legal &amp; Support</h5>
+                    <ul class="space-y-4 flex flex-col items-center md:items-start">
+                        <li><a href="https://socialgem.app" target="_blank" rel="noopener noreferrer" class="text-[#86868b] hover:text-white transition-all duration-300 text-[13px] font-medium tracking-wide inline-block hover:translate-x-1">Help Center</a></li>
+                        <li><a href="https://socialgem.net/privacy" target="_blank" rel="noopener noreferrer" class="text-[#86868b] hover:text-white transition-all duration-300 text-[13px] font-medium tracking-wide inline-block hover:translate-x-1">Privacy Policy</a></li>
+                        <li><a href="https://socialgem.net/terms" target="_blank" rel="noopener noreferrer" class="text-[#86868b] hover:text-white transition-all duration-300 text-[13px] font-medium tracking-wide inline-block hover:translate-x-1">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- THE FINALE -->
+            <div class="pt-10 border-t border-white/10 flex flex-col items-center gap-10 cf-reveal-up relative z-20" style="transition-delay: 0.16s;">
+                <div class="flex flex-col md:flex-row items-center justify-between w-full max-w-5xl gap-8">
+                    <!-- Status Badge -->
+                    <a href="https://socialgem.net/status" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-3 px-4 py-2 rounded-full bg-white/[0.03] border border-white/10 hover:bg-white/[0.08] hover:border-white/25 transition-all duration-500 backdrop-blur-md">
+                        <span class="relative flex h-2 w-2">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#34C759] opacity-60"></span>
+                            <span class="relative inline-flex rounded-full h-2 w-2 bg-[#34C759]"></span>
+                        </span>
+                        <span class="text-[10px] font-bold tracking-[0.2em] uppercase text-[#86868b] group-hover:text-white transition-colors">All Systems Operational</span>
+                    </a>
+
+                    <!-- Socials -->
+                    <div class="flex items-center gap-8">
+                        <a href="https://instagram.com/SocialGem.app" target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="text-[#86868b] hover:text-white hover:scale-110 transition-all duration-300 text-xl"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="https://www.linkedin.com/company/socialgem" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" class="text-[#86868b] hover:text-white hover:scale-110 transition-all duration-300 text-xl"><i class="fa-brands fa-linkedin"></i></a>
+                    </div>
+                </div>
+
+                <!-- Grounding Legal -->
+                <div class="text-[11px] font-medium text-[#86868b]/75 tracking-wider flex flex-col md:flex-row items-center gap-3 mt-2">
+                    <span>&copy; <span id="gt-year">2026</span> SocialGem LLC &amp; SocialGem Ltd.</span>
+                    <span class="hidden md:inline-block w-1 h-1 rounded-full bg-white/20"></span>
+                    <span>Designed in Delaware</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATIC COLOSSAL WATERMARK -->
+        <div class="mt-14 flex justify-center overflow-hidden w-full select-none pointer-events-none relative z-0 transform translate-y-8 sm:translate-y-12" aria-hidden="true">
+            <span class="text-[18vw] leading-[0.7] cf-font-sans font-[900] tracking-tighter whitespace-nowrap text-white/[0.05]">
+                SOCIALGEM
+            </span>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS -->
+    <script>
+        (function () {
+            document.documentElement.classList.add('gt-js', 'cf-js');
+
+            // Keep copyright year current
+            var yearEl = document.getElementById('gt-year');
+            if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+            // Mobile Menu Drawer
+            var navBtn = document.getElementById('mobile-nav-btn');
+            var navDrawer = document.getElementById('mobile-nav-drawer');
+            if (navBtn && navDrawer) {
+                navBtn.addEventListener('click', function () {
+                    var isHidden = navDrawer.classList.toggle('hidden');
+                    navBtn.setAttribute('aria-expanded', String(!isHidden));
+                    navBtn.textContent = isHidden ? 'Menu' : 'Close';
+                });
+                navDrawer.querySelectorAll('.mobile-link').forEach(function (link) {
+                    link.addEventListener('click', function () {
+                        navDrawer.classList.add('hidden');
+                        navBtn.setAttribute('aria-expanded', 'false');
+                        navBtn.textContent = 'Menu';
+                    });
+                });
+            }
+
+            // Bot-Safe Reveal Observer (Page + Footer)
+            function revealAll() {
+                document.querySelectorAll('.gt-reveal').forEach(function (el) {
+                    el.classList.add('gt-visible');
+                });
+                document.querySelectorAll('#cinematic-footer .cf-reveal-up').forEach(function (el) {
+                    el.classList.add('cf-visible');
+                });
+            }
+
+            document.addEventListener('DOMContentLoaded', function () {
+                var pageTargets = document.querySelectorAll('.gt-reveal');
+                var footerTargets = document.querySelectorAll('#cinematic-footer .cf-reveal-up');
+
+                if (!('IntersectionObserver' in window)) {
+                    revealAll();
+                    return;
+                }
+
+                var pageObs = new IntersectionObserver(function (entries, observer) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('gt-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { rootMargin: '60px', threshold: 0.05 });
+
+                pageTargets.forEach(function (el) { pageObs.observe(el); });
+
+                var footerObs = new IntersectionObserver(function (entries, observer) {
+                    entries.forEach(function (entry) {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('cf-visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { rootMargin: '80px', threshold: 0.05 });
+
+                footerTargets.forEach(function (el) { footerObs.observe(el); });
+
+                // Immediate reveal for above-the-fold hero elements
+                setTimeout(function () {
+                    pageTargets.forEach(function (el) {
+                        if (el.getBoundingClientRect().top < window.innerHeight) {
+                            el.classList.add('gt-visible');
+                        }
+                    });
+                }, 60);
+
+                // Safety fallback
+                setTimeout(revealAll, 1200);
+            });
+        })();
+    </script>
+
+    <!-- Live Notes (Blog CMS) Section -->
+    <section id="gt-notes-section" style="max-width:1160px;margin:80px auto;padding:0 24px;font-family:Inter,system-ui,sans-serif">
+        <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:28px">
+            <div>
+                <div style="font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#007AFF;margin-bottom:8px">Journal &amp; Releases</div>
+                <h2 style="font-size:clamp(28px,4vw,42px);font-weight:300;letter-spacing:-.02em;margin:0">Notes</h2>
+            </div>
+            <div style="display:flex;gap:12px;align-items:center">
+                <a href="/affiliates.html" style="font-size:13.5px;font-weight:600;color:#10b981;text-decoration:none">Affiliate Network →</a>
+                <a href="/notes.html" style="font-size:13.5px;font-weight:600;color:inherit;text-decoration:none;opacity:.8">All Notes →</a>
+            </div>
+        </div>
+        <div id="gt-notes-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px"></div>
+    </section>
+    <script>
+        (function(){
+            fetch('/api/notes.php?action=list&limit=3').then(function(r){return r.json();}).then(function(j){
+                var posts = (j && j.data && j.data.posts) ? j.data.posts : [];
+                var grid = document.getElementById('gt-notes-grid');
+                if (!grid || !posts.length) return;
+                grid.innerHTML = posts.map(function(p){
+                    return '<a href="/notes.html?slug=' + encodeURIComponent(p.slug) + '" style="display:block;padding:24px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);text-decoration:none;color:inherit">' +
+                        '<div style="font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#007AFF;margin-bottom:10px">' + (p.category || 'Notes') + '</div>' +
+                        '<h3 style="font-size:18px;font-weight:600;line-height:1.35;margin:0 0 10px">' + p.title + '</h3>' +
+                        '<p style="font-size:13.5px;opacity:.72;line-height:1.55;margin:0">' + (p.excerpt || '') + '</p>' +
+                    '</a>';
+                }).join('');
+            }).catch(function(){});
+        })();
+    </script>
+
+</body>
+</html>
