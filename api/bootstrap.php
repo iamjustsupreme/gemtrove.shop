@@ -7,6 +7,38 @@
 
 require_once __DIR__ . '/db.php';
 
+if (!function_exists('get_pdo')) {
+    function get_pdo(): PDO
+    {
+        static $cachedPdo = null;
+        if ($cachedPdo instanceof PDO) {
+            return $cachedPdo;
+        }
+        // 1. Reuse global $pdo / $conn / $db if server's api/db.php created one
+        foreach (['pdo', 'conn', 'db'] as $varName) {
+            if (isset($GLOBALS[$varName]) && $GLOBALS[$varName] instanceof PDO) {
+                $cachedPdo = $GLOBALS[$varName];
+                return $cachedPdo;
+            }
+        }
+        // 2. Otherwise build PDO from DB_* constants defined in api/db.php
+        if (defined('DB_HOST') && defined('DB_NAME') && defined('DB_USER') && defined('DB_PASS')) {
+            $charset = defined('DB_CHARSET') ? DB_CHARSET : 'utf8mb4';
+            $dsn = sprintf('mysql:host=%s;dbname=%s;charset=%s', DB_HOST, DB_NAME, $charset);
+            $cachedPdo = new PDO($dsn, DB_USER, DB_PASS, [
+                PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+                PDO::ATTR_EMULATE_PREPARES   => false,
+            ]);
+            return $cachedPdo;
+        }
+        http_response_code(500);
+        header('Content-Type: application/json; charset=UTF-8');
+        echo json_encode(['status' => 'error', 'message' => 'Database connection not configured in api/db.php.']);
+        exit();
+    }
+}
+
 if (!function_exists('set_cors_headers')) {
     function set_cors_headers(array $methods = ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS']): void
     {
