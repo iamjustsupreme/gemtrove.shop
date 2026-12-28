@@ -841,26 +841,46 @@ function buildStoreUrl(slug, shopId) {
   return slug ? `/@${encodeURIComponent(slug)}` : `/shop.html?shop=${shopId}`;
 }
 
+let localizedPricing = null;
+const preTrialSessionId = new URLSearchParams(location.search).get('trial_session_id') || localStorage.getItem('gt_trial_session_id') || '';
+if (new URLSearchParams(location.search).get('trial_session_id')) {
+  localStorage.setItem('gt_trial_session_id', new URLSearchParams(location.search).get('trial_session_id'));
+}
+
 async function fetchCountry() {
   try {
-    const res = await fetch('https://ipapi.co/json/');
-    const data = await res.json();
-    if (data.country_code) {
-      userCountry = data.country_code;
-      activationCurrency = data.country_code === 'NG' ? 'NGN' : 'USD';
+    const qpC = new URLSearchParams(location.search).get('country');
+    if (qpC) {
+      userCountry = qpC.toUpperCase();
+    } else {
+      const res = await fetch('https://ipapi.co/json/');
+      const data = await res.json();
+      if (data.country_code) userCountry = data.country_code.toUpperCase();
+    }
+    const pRes = await fetch('/api/subscription.php?action=pricing&country=' + encodeURIComponent(userCountry));
+    const pJson = await pRes.json();
+    if (pJson.status === 'success' && pJson.data) {
+      localizedPricing = pJson.data;
+      activationCurrency = localizedPricing.currency;
     }
   } catch (e) {}
   updatePriceTags();
 }
 
 function updatePriceTags() {
-  const isNg = userCountry === 'NG';
-  const freeLabel = isNg ? 'Free to Launch · ₦0/mo' : 'Free to Launch · $0/mo';
+  const isNg = userCountry === 'NG' || (localizedPricing && localizedPricing.is_free_region);
+  const label = isNg
+    ? 'Free Forever · ₦0/mo'
+    : (localizedPricing
+        ? `7-Day Free Trial · ${localizedPricing.monthly_display}/mo`
+        : '7-Day Free Trial · $9.99/mo');
   const storePriceEl = document.getElementById('store-price-tag');
   const portfolioPriceEl = document.getElementById('portfolio-price-tag');
-  if (storePriceEl) storePriceEl.textContent = freeLabel;
-  if (portfolioPriceEl) portfolioPriceEl.textContent = freeLabel;
-  activationPrice = isNg ? '₦0/month' : '$0/month';
+  if (storePriceEl) storePriceEl.textContent = label;
+  if (portfolioPriceEl) portfolioPriceEl.textContent = label;
+  activationPrice = isNg
+    ? '₦0/month (Free Forever)'
+    : (localizedPricing ? `${localizedPricing.due_today} today · ${localizedPricing.monthly_display}/mo after 7 days` : '$0 today · $9.99/mo after 7 days');
 }
 fetchCountry();
 
@@ -1163,6 +1183,23 @@ async function launchShop() {
 
     state.shopId = data.shop_id || data.data?.shop_id;
     state.slug = data.slug || data.data?.slug || '';
+
+    // Non-Nigeria: launch 7-day Stripe free trial (card upfront, $0 today) unless already started pre-signup
+    const isNgFree = userCountry === 'NG' || (localizedPricing && localizedPricing.is_free_region);
+    if (!isNgFree && !preTrialSessionId && !checkoutUrl) {
+      try {
+        const tRes = await fetch('/api/subscription.php?action=start_trial', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + state.accessToken },
+          body: JSON.stringify({ country: userCountry, interval: 'month', shop_id: state.shopId, mode: state.type })
+        });
+        const tData = await tRes.json();
+        if (tData.status === 'success' && tData.data?.checkout_url) {
+          window.location.href = tData.data.checkout_url;
+          return;
+        }
+      } catch (e) {}
+    }
 
     if (checkoutUrl) {
       window.location.href = checkoutUrl;

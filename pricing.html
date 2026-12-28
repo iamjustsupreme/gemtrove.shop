@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — Gemtrove</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #F7F5F0; --bg-alt: #EFECE6; --card: #FFFFFF;
+      --ink: #1C1B1A; --ink-2: #57534E; --ink-3: #8A847D;
+      --accent: #FF5335; --accent-hover: #E33E20;
+      --sand: #F4E8D8; --sage: #E8EDDF; --blush: #FAD4D4;
+      --border: rgba(28, 27, 26, 0.1); --border-strong: rgba(28, 27, 26, 0.18);
+      --green: #16794F; --green-bg: #E8F5EE;
+      --sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+      --serif: 'Playfair Display', Georgia, serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+    html, body { min-height: 100%; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; line-height: 1.6; overflow-x: hidden; }
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+      background: url('data:image/svg+xml;utf8,%3Csvg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"%3E%3Cfilter id="n"%3E%3CfeTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" stitchTiles="stitch"/%3E%3C/filter%3E%3Crect width="100%25" height="100%25" filter="url(%23n)" opacity="0.035"/%3E%3C/svg%3E');
+    }
+
+    nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 6%; border-bottom: 1px solid var(--border); position: sticky; top: 0; background: rgba(247,245,240,.92); backdrop-filter: blur(12px); z-index: 50; }
+    .brand { text-decoration: none; color: var(--ink); font-family: var(--serif); font-size: 24px; font-weight: 700; }
+    .brand em { color: var(--accent); font-style: italic; }
+    .nav-r { display: flex; align-items: center; gap: 18px; }
+    .nav-r a { color: var(--ink-2); text-decoration: none; font-size: 14px; font-weight: 600; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 22px; border-radius: 999px; font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer; text-decoration: none; border: 1px solid var(--border-strong); background: var(--card); color: var(--ink); transition: .15s; }
+    .btn-ink { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .btn-accent { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 10px 28px rgba(255,83,53,.28); }
+    .btn-accent:hover { background: var(--accent-hover); transform: translateY(-1px); }
+
+    /* ── GEO BAR ── */
+    .geo-strip {
+      background: var(--ink); color: #fff; padding: 10px 6%; font-size: 12.5px;
+      display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; text-align: center;
+    }
+    .geo-strip select {
+      background: rgba(255,255,255,.12); color: #fff; border: 1px solid rgba(255,255,255,.22);
+      border-radius: 999px; padding: 4px 12px; font-family: inherit; font-size: 12px; font-weight: 600; outline: none; cursor: pointer;
+    }
+    .geo-strip select option { color: #111; }
+
+    .hero { max-width: 980px; margin: 0 auto; padding: 62px 24px 36px; text-align: center; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 7px; padding: 6px 14px; border-radius: 999px; background: var(--green-bg); color: var(--green); font-size: 11.5px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 18px; }
+    h1 { font-family: var(--serif); font-size: clamp(36px, 5.5vw, 62px); font-weight: 600; letter-spacing: -.025em; line-height: 1.06; margin-bottom: 16px; }
+    h1 em { color: var(--accent); font-style: italic; font-weight: 500; }
+    .hero-sub { font-size: 17px; color: var(--ink-2); max-width: 600px; margin: 0 auto 28px; }
+
+    /* ── BILLING TOGGLE ── */
+    .billing-toggle {
+      display: inline-flex; background: var(--card); border: 1px solid var(--border-strong);
+      border-radius: 999px; padding: 4px; gap: 4px; margin-bottom: 12px;
+    }
+    .bt-btn { border: none; background: transparent; padding: 8px 18px; border-radius: 999px; font-family: inherit; font-size: 13px; font-weight: 700; color: var(--ink-2); cursor: pointer; }
+    .bt-btn.active { background: var(--ink); color: #fff; }
+    .save-pill { background: rgba(255,83,53,.14); color: var(--accent); font-size: 10.5px; padding: 2px 7px; border-radius: 999px; margin-left: 4px; }
+
+    /* ── PRICING GRID ── */
+    .pricing-wrap { max-width: 1060px; margin: 0 auto 72px; padding: 0 24px; display: grid; grid-template-columns: 1.25fr 0.85fr; gap: 22px; align-items: stretch; }
+    .plan-card { background: var(--card); border: 1px solid var(--border); border-radius: 26px; padding: 36px; display: flex; flex-direction: column; position: relative; }
+    .plan-card.hero-plan { border: 2px solid var(--ink); box-shadow: 0 22px 60px rgba(28,27,26,.09); }
+    .plan-card.ent-plan { background: var(--sand); border-color: rgba(28,27,26,.14); }
+    .due-badge {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      background: var(--green-bg); color: var(--green); font-size: 11.5px; font-weight: 800; margin-bottom: 14px; width: fit-content;
+    }
+    .price-row { display: flex; align-items: baseline; gap: 8px; margin: 6px 0 6px; flex-wrap: wrap; }
+    .price-big { font-family: var(--serif); font-size: clamp(44px, 5vw, 58px); font-weight: 700; line-height: 1; letter-spacing: -.03em; }
+    .price-per { font-size: 15px; color: var(--ink-2); font-weight: 600; }
+    .price-note { font-size: 13.5px; color: var(--ink-2); margin-bottom: 22px; }
+
+    /* ── 7-DAY TIMELINE (HIGH-TRUST TRIAL CONVERSION) ── */
+    .timeline { background: var(--bg); border: 1px solid var(--border); border-radius: 18px; padding: 18px 20px; margin-bottom: 22px; display: grid; gap: 12px; }
+    .tl-row { display: flex; align-items: flex-start; gap: 12px; }
+    .tl-dot { width: 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 11px; font-weight: 800; display: grid; place-items: center; flex-shrink: 0; margin-top: 2px; }
+    .tl-dot.accent { background: var(--accent); }
+    .tl-dot.green { background: var(--green); }
+    .tl-row strong { display: block; font-size: 13.5px; }
+    .tl-row span { font-size: 12.5px; color: var(--ink-2); }
+
+    .quick-email { display: flex; gap: 8px; margin-bottom: 10px; }
+    .quick-email input { flex: 1; height: 50px; border-radius: 999px; border: 1.5px solid var(--border-strong); background: var(--bg); padding: 0 18px; font-family: inherit; font-size: 14px; outline: none; }
+    .quick-email input:focus { border-color: var(--ink); background: #fff; }
+    .trial-cta { width: 100%; height: 56px; font-size: 15.5px; }
+
+    .trust-row { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-top: 14px; font-size: 12px; color: var(--ink-3); font-weight: 600; }
+    .trust-row i { color: var(--green); }
+
+    .feat-list { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px 14px; margin-top: 24px; padding-top: 22px; border-top: 1px solid var(--border); font-size: 13.5px; }
+    .feat-list li { display: flex; align-items: center; gap: 8px; color: var(--ink); font-weight: 500; }
+    .feat-list i { color: var(--accent); font-size: 12px; }
+
+    .ent-list { list-style: none; display: flex; flex-direction: column; gap: 11px; margin: 20px 0 28px; font-size: 14px; }
+    .ent-list li { display: flex; align-items: center; gap: 9px; font-weight: 500; }
+    .ent-list i { color: var(--ink); }
+
+    /* ── MODAL ── */
+    .modal-bg { position: fixed; inset: 0; background: rgba(28,27,26,.55); backdrop-filter: blur(4px); z-index: 9000; display: grid; place-items: center; padding: 20px; }
+    .modal { background: var(--card); border-radius: 24px; padding: 32px; width: 100%; max-width: 480px; }
+    .modal label { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-2); margin: 12px 0 5px; }
+    .modal input, .modal textarea { width: 100%; background: var(--bg); border: 1px solid var(--border-strong); border-radius: 10px; padding: 10px 13px; font-family: inherit; font-size: 14px; outline: none; }
+    .hidden { display: none !important; }
+
+    @media (max-width: 860px) {
+      .pricing-wrap { grid-template-columns: 1fr; }
+      .feat-list { grid-template-columns: 1fr; }
+      .plan-card { padding: 26px 20px; }
+      .nav-r a:not(.btn) { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="geo-strip">
+    <span id="geoMsg">Detecting your region &amp; local currency…</span>
+    <select id="regionSelect" onchange="loadPricing(this.value)">
+      <option value="US">🇺🇸 United States (USD)</option>
+      <option value="ZA">🇿🇦 South Africa (ZAR)</option>
+      <option value="IN">🇮🇳 India (INR)</option>
+      <option value="NG">🇳🇬 Nigeria (NGN · Free)</option>
+      <option value="GB">🇬🇧 United Kingdom (GBP)</option>
+      <option value="DE">🇪🇺 Europe (EUR)</option>
+      <option value="CA">🇨🇦 Canada (CAD)</option>
+      <option value="AU">🇦🇺 Australia (AUD)</option>
+    </select>
+  </div>
+
+  <nav>
+    <a class="brand" href="/">Gem<em>trove</em></a>
+    <div class="nav-r">
+      <a href="/affiliates">Affiliates</a>
+      <a href="/notes">Notes</a>
+      <a href="/login">Sign In</a>
+      <a class="btn btn-ink" href="/login" style="padding:9px 18px;font-size:13px">Get Started</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="eyebrow" id="heroEyebrow"><i class="fa-solid fa-bolt"></i> 7-Day Free Trial · $0 Due Today</div>
+    <h1 id="heroTitle">Launch today.<br/>Pay <em>nothing</em> for 7 days.</h1>
+    <p class="hero-sub" id="heroSub">Everything you need to run your storefront, freelancer portfolio, custom domain, and global payouts — cancel in 1 click anytime.</p>
+
+    <div class="billing-toggle" id="billingToggle">
+      <button class="bt-btn active" id="btMonth" onclick="setIntervalMode('month')">Monthly</button>
+      <button class="bt-btn" id="btYear" onclick="setIntervalMode('year')">Annual <span class="save-pill">Save 20%</span></button>
+    </div>
+  </section>
+
+  <div class="pricing-wrap">
+    <!-- MAIN PLAN CARD (ADAPTS AUTOMATICALLY FOR NG FREE vs ROW 7-DAY TRIAL) -->
+    <div class="plan-card hero-plan">
+      <div class="due-badge" id="dueBadge"><i class="fa-solid fa-shield-check"></i> $0.00 due today · Full Pro access</div>
+      <h2 style="font-family:var(--serif);font-size:26px" id="planName">Gemtrove Pro</h2>
+      <div class="price-row">
+        <span class="price-big" id="priceBig">$9.99</span>
+        <span class="price-per" id="pricePer">/ month</span>
+      </div>
+      <p class="price-note" id="priceNote">Start free for 7 days. First charge on <strong id="chargeDate">—</strong> unless you cancel.</p>
+
+      <!-- 7-Day Trial Timeline (Hidden for NG Free) -->
+      <div class="timeline" id="trialTimeline">
+        <div class="tl-row"><div class="tl-dot green">1</div><div><strong>Today — <span id="tlZero">$0</span> charged</strong><span>Instant access to your gemtrove.shop/@handle, themes, products &amp; analytics.</span></div></div>
+        <div class="tl-row"><div class="tl-dot">5</div><div><strong>Day 5 — Friendly Reminder</strong><span>We email you 48 hours before your trial ends. Zero surprises.</span></div></div>
+        <div class="tl-row"><div class="tl-dot accent">7</div><div><strong>Day 7 (<span id="tlDate">—</span>) — Trial Ends</strong><span>Continue seamlessly at <span id="tlRate">$9.99/mo</span>, or cancel in 1 click anytime.</span></div></div>
+      </div>
+
+      <!-- Zero-friction pre-signup email + 1-click Stripe Trial CTA -->
+      <div class="quick-email" id="preEmailWrap">
+        <input id="trialEmail" type="email" placeholder="Enter your email to lock in your 7-day trial…" />
+      </div>
+      <button class="btn btn-accent trial-cta" id="primaryCta" onclick="handlePrimaryCta()">
+        Start 7-Day Free Trial — $0 Today <i class="fa-solid fa-arrow-right"></i>
+      </button>
+
+      <div class="trust-row" id="trustRow">
+        <span><i class="fa-solid fa-lock"></i> Stripe Secured</span>
+        <span><i class="fa-brands fa-apple-pay"></i> Apple / Google Pay</span>
+        <span><i class="fa-solid fa-rotate-left"></i> 1-Click Cancel</span>
+      </div>
+
+      <ul class="feat-list">
+        <li><i class="fa-solid fa-check"></i> Storefront or Freelancer Studio</li>
+        <li><i class="fa-solid fa-check"></i> Clean gemtrove.shop/@handle</li>
+        <li><i class="fa-solid fa-check"></i> Gemtrove Domains &amp; Auto-SSL</li>
+        <li><i class="fa-solid fa-check"></i> WordPress-style Themes &amp; Drag Editor</li>
+        <li><i class="fa-solid fa-check"></i> Real-time Revenue &amp; Funnel Analytics</li>
+        <li><i class="fa-solid fa-check"></i> Coupons, Bundles &amp; Affiliate Links</li>
+      </ul>
+    </div>
+
+    <!-- ENTERPRISE CARD -->
+    <div class="plan-card ent-plan">
+      <div class="due-badge" style="background:var(--ink);color:#fff">Custom · High Volume</div>
+      <h2 style="font-family:var(--serif);font-size:28px;margin-bottom:6px">Enterprise</h2>
+      <div class="price-row"><span class="price-big" style="font-size:44px">Custom</span></div>
+      <p class="price-note">Built for high-volume Nigerian &amp; global brands, agencies, and multi-store teams.</p>
+      <ul class="ent-list">
+        <li><i class="fa-solid fa-check"></i> Custom transaction rates &amp; volume discounts</li>
+        <li><i class="fa-solid fa-check"></i> Dedicated account manager &amp; priority SLA</li>
+        <li><i class="fa-solid fa-check"></i> Unlimited staff seats &amp; role permissions</li>
+        <li><i class="fa-solid fa-check"></i> White-label domains &amp; bespoke themes</li>
+        <li><i class="fa-solid fa-check"></i> Priority crypto &amp; bank settlement rails</li>
+      </ul>
+      <button class="btn btn-ink" style="margin-top:auto;height:52px" onclick="document.getElementById('entModal').classList.remove('hidden')">
+        Talk to Us <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- ENTERPRISE MODAL -->
+  <div id="entModal" class="modal-bg hidden" onclick="if(event.target===this)this.classList.add('hidden')">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+        <h3 style="font-family:var(--serif);font-size:24px">Talk to Enterprise Sales</h3>
+        <button class="btn" style="padding:6px 12px" onclick="document.getElementById('entModal').classList.add('hidden')">✕</button>
+      </div>
+      <p style="font-size:13.5px;color:var(--ink-2)">Tell us about your team and volume — we'll reply within 24 hours.</p>
+      <label>Your Name *</label><input id="eName" placeholder="Full name" />
+      <label>Work Email *</label><input id="eEmail" type="email" placeholder="you@company.com" />
+      <label>Company / Brand</label><input id="eComp" placeholder="Brand or agency name" />
+      <label>Phone / WhatsApp</label><input id="ePhone" placeholder="+234…" />
+      <label>What are you building?</label><textarea id="eNotes" placeholder="Monthly volume, number of stores, custom integrations…"></textarea>
+      <button class="btn btn-accent" style="width:100%;margin-top:16px;height:48px" onclick="submitEnterprise()">Send Request →</button>
+    </div>
+  </div>
+
+  <script>
+    let currentPricing = null;
+    let billingInterval = 'month';
+    const token = localStorage.getItem('gt_token') || localStorage.getItem('gemtrove_token') || '';
+    const shopId = Number(localStorage.getItem('gt_shop_id') || localStorage.getItem('gemtrove_shop_id') || 0);
+
+    function setIntervalMode(m) {
+      billingInterval = m;
+      document.getElementById('btMonth').classList.toggle('active', m === 'month');
+      document.getElementById('btYear').classList.toggle('active', m === 'year');
+      renderPricing();
+    }
+
+    async function loadPricing(cc) {
+      const r = await (await fetch('/api/subscription.php?action=pricing&country=' + encodeURIComponent(cc))).json();
+      if (r.status !== 'success') return;
+      currentPricing = r.data;
+      const sel = document.getElementById('regionSelect');
+      if ([...sel.options].some(o => o.value === cc)) sel.value = cc;
+      renderPricing();
+    }
+
+    function renderPricing() {
+      if (!currentPricing) return;
+      const p = currentPricing;
+      if (p.is_free_region) {
+        document.getElementById('geoMsg').textContent = '🇳🇬 Nigeria detected — Gemtrove Starter is 100% Free Forever for Nigerian creators!';
+        document.getElementById('heroEyebrow').innerHTML = '<i class="fa-solid fa-sparkles"></i> Free Forever in Nigeria · No Card Needed';
+        document.getElementById('heroTitle').innerHTML = 'Build free in <em>Nigeria.</em><br/>Scale to Enterprise.';
+        document.getElementById('heroSub').textContent = 'Launch your storefront, freelancer portfolio, and FeclesPay crypto checkout at ₦0/month. Need custom scale? Talk to our Enterprise team.';
+        document.getElementById('billingToggle').classList.add('hidden');
+        document.getElementById('trialTimeline').classList.add('hidden');
+        document.getElementById('preEmailWrap').classList.add('hidden');
+        document.getElementById('dueBadge').innerHTML = '<i class="fa-solid fa-check-circle"></i> Free Forever · Zero Monthly Fee';
+        document.getElementById('planName').textContent = 'Nigeria Free Plan';
+        document.getElementById('priceBig').textContent = '₦0';
+        document.getElementById('pricePer').textContent = '/ forever';
+        document.getElementById('priceNote').textContent = 'Includes FeclesPay crypto checkout, /@handle, portfolio builder & full analytics.';
+        document.getElementById('primaryCta').innerHTML = 'Launch Free Now <i class="fa-solid fa-arrow-right"></i>';
+        document.getElementById('trustRow').innerHTML = '<span><i class="fa-solid fa-check"></i> No Credit Card Required</span><span><i class="fa-solid fa-bolt"></i> Live in 60 Seconds</span>';
+      } else {
+        const isYr = billingInterval === 'year';
+        const priceStr = isYr ? p.annual_display : p.monthly_display;
+        const perStr = isYr ? '/ year (20% off)' : '/ month';
+        document.getElementById('geoMsg').textContent = 'Showing local pricing for ' + p.region_label + ' · 7-Day Free Trial included';
+        document.getElementById('heroEyebrow').innerHTML = '<i class="fa-solid fa-bolt"></i> 7-Day Free Trial · ' + p.due_today + ' Due Today';
+        document.getElementById('heroTitle').innerHTML = 'Launch today.<br/>Pay <em>' + p.due_today + '</em> for 7 days.';
+        document.getElementById('heroSub').textContent = 'Full access to storefront, freelancer studio, custom domains, and analytics. Cancel in 1 click before ' + p.trial_end_date + '.';
+        document.getElementById('billingToggle').classList.remove('hidden');
+        document.getElementById('trialTimeline').classList.remove('hidden');
+        document.getElementById('preEmailWrap').classList.remove('hidden');
+        document.getElementById('dueBadge').innerHTML = '<i class="fa-solid fa-shield-check"></i> ' + p.due_today + ' due today · 7-day free trial';
+        document.getElementById('planName').textContent = 'Gemtrove Pro';
+        document.getElementById('priceBig').textContent = priceStr;
+        document.getElementById('pricePer').textContent = perStr;
+        document.getElementById('priceNote').innerHTML = 'Start free for 7 days. First charge on <strong>' + p.trial_end_date + '</strong> unless you cancel.';
+        document.getElementById('tlZero').textContent = p.due_today;
+        document.getElementById('tlDate').textContent = p.trial_end_date;
+        document.getElementById('tlRate').textContent = priceStr + (isYr ? '/yr' : '/mo');
+        document.getElementById('primaryCta').innerHTML = 'Start 7-Day Free Trial — ' + p.due_today + ' Today <i class="fa-solid fa-arrow-right"></i>';
+        document.getElementById('trustRow').innerHTML = '<span><i class="fa-solid fa-lock"></i> Stripe Secured</span><span><i class="fa-brands fa-apple-pay"></i> Apple / Google Pay</span><span><i class="fa-solid fa-rotate-left"></i> 1-Click Cancel</span>';
+      }
+    }
+
+    async function handlePrimaryCta() {
+      if (!currentPricing) return;
+      if (currentPricing.is_free_region) {
+        location.href = token ? '/setup' : '/login?next=/setup';
+        return;
+      }
+      const btn = document.getElementById('primaryCta');
+      btn.disabled = true; btn.textContent = 'Opening secure Stripe checkout…';
+      try {
+        const email = document.getElementById('trialEmail').value.trim();
+        const r = await (await fetch('/api/subscription.php?action=start_trial', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ country: currentPricing.country, interval: billingInterval, email, shop_id: shopId })
+        })).json();
+        if (r.status === 'success' && r.data?.checkout_url) {
+          location.href = r.data.checkout_url;
+        } else {
+          alert(r.message || 'Could not start trial checkout.');
+          btn.disabled = false; renderPricing();
+        }
+      } catch {
+        alert('Connection error. Please try again.');
+        btn.disabled = false; renderPricing();
+      }
+    }
+
+    async function submitEnterprise() {
+      const r = await (await fetch('/api/subscription.php?action=enterprise_lead', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: document.getElementById('eName').value.trim(),
+          email: document.getElementById('eEmail').value.trim(),
+          company: document.getElementById('eComp').value.trim(),
+          phone: document.getElementById('ePhone').value.trim(),
+          notes: document.getElementById('eNotes').value.trim(),
+        })
+      })).json();
+      alert(r.message || 'Request received!');
+      if (r.status === 'success') document.getElementById('entModal').classList.add('hidden');
+    }
+
+    // Auto-detect visitor country (or respect ?country=XX query param)
+    (async () => {
+      const qpCountry = new URLSearchParams(location.search).get('country');
+      if (qpCountry) { loadPricing(qpCountry.toUpperCase()); return; }
+      try {
+        const ip = await (await fetch('https://ipapi.co/json/')).json();
+        loadPricing((ip.country_code || 'US').toUpperCase());
+      } catch {
+        loadPricing('US');
+      }
+    })();
+  </script>
+</body>
+</html>
