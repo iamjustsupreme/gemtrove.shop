@@ -81,13 +81,37 @@
     .mono { font-family: var(--mono); }
     .hidden { display: none !important; }
     .toast { position: fixed; bottom: 24px; right: 24px; background: var(--ink); color: #fff; padding: 12px 20px; border-radius: 999px; font-size: 13px; font-weight: 600; z-index: 9999; }
-    @media (max-width: 860px) { .app { flex-direction: column; } aside { width: 100%; height: auto; position: relative; } main { padding: 20px; } .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .mob-header { display: none; position: sticky; top: 0; z-index: 800; height: 58px; background: rgba(255,255,255,.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 14px; align-items: center; justify-content: space-between; }
+    .mob-menu-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border-strong); background: var(--bg); color: var(--ink); display: grid; place-items: center; font-size: 16px; cursor: pointer; }
+    .mob-backdrop { display: none; position: fixed; inset: 0; background: rgba(28,27,26,.48); z-index: 9400; }
+    .mob-backdrop.open { display: block; }
+    .mob-close { display: none; border: none; background: var(--bg); width: 32px; height: 32px; border-radius: 8px; cursor: pointer; color: var(--ink); }
+    @media (max-width: 900px) {
+      html, body { overflow-x: hidden; max-width: 100vw; }
+      .mob-header { display: flex; }
+      .mob-close { display: grid; place-items: center; }
+      .app { display: block; }
+      aside { position: fixed; left: 0; top: 0; bottom: 0; width: 276px; max-width: 84vw; height: 100dvh; z-index: 9500; transform: translateX(-105%); transition: transform .24s ease; box-shadow: 12px 0 40px rgba(0,0,0,.18); }
+      aside.open { transform: translateX(0); }
+      main { padding: 18px 16px 80px; width: 100%; max-width: 100%; }
+      .topbar { flex-direction: column; align-items: stretch; gap: 10px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+      .kpi { padding: 14px; } .kpi strong { font-size: 22px; }
+      .card { padding: 16px; }
+      table { min-width: 520px; }
+    }
   </style>
 </head>
 <body>
+  <div class="mob-header">
+    <button class="mob-menu-btn" onclick="toggleMobNav()"><i class="fa-solid fa-bars"></i></button>
+    <a href="/affiliates" style="text-decoration:none;color:var(--ink);font-family:var(--serif);font-size:20px;font-weight:700">Gem<em style="color:var(--accent);font-style:italic">trove</em></a>
+    <button class="btn btn-ink btn-sm" onclick="copyCode()">Code</button>
+  </div>
+  <div class="mob-backdrop" id="mobBackdrop" onclick="closeMobNav()"></div>
   <div class="app">
-    <aside>
-      <a class="brand" href="/affiliates"><span class="brand-mark">Gem<em>trove</em></span><span class="brand-tag">Affiliates</span></a>
+    <aside id="affSidebar">
+      <div class="brand"><a href="/affiliates" style="text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px"><span class="brand-mark">Gem<em>trove</em></span><span class="brand-tag">Affiliates</span></a><button class="mob-close" onclick="closeMobNav()"><i class="fa-solid fa-xmark"></i></button></div>
       <button class="nav-btn active" onclick="tab('overview', this)"><i class="fa-solid fa-chart-pie"></i> Overview &amp; Stats</button>
       <button class="nav-btn" onclick="tab('marketplace', this)"><i class="fa-solid fa-bullhorn"></i> Promote Offers</button>
       <button class="nav-btn" onclick="tab('referrals', this)"><i class="fa-solid fa-receipt"></i> Conversions (Net 30)</button>
@@ -201,7 +225,10 @@
     let aff = null, minPayout = 50, chartInstance = null;
 
     function toast(msg) { const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; document.body.appendChild(el); setTimeout(() => el.remove(), 3200); }
+    function toggleMobNav() { document.getElementById('affSidebar').classList.toggle('open'); document.getElementById('mobBackdrop').classList.toggle('open'); }
+    function closeMobNav() { document.getElementById('affSidebar').classList.remove('open'); document.getElementById('mobBackdrop').classList.remove('open'); }
     function tab(id, btn) {
+      closeMobNav();
       document.querySelectorAll('#dashView > section').forEach(s => s.classList.add('hidden'));
       document.getElementById('sec-' + id).classList.remove('hidden');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));

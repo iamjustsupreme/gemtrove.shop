@@ -57,7 +57,22 @@
     .row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:190px}
     .hidden{display:none!important}
     .toast{position:fixed;bottom:24px;right:24px;background:var(--text);color:#fff;padding:12px 20px;border-radius:999px;font-size:13px;font-weight:600;z-index:999}
-    @media(max-width:860px){.app{flex-direction:column}aside{width:100%;height:auto;position:relative}main{padding:16px}}
+    .mob-header{display:none;position:sticky;top:0;z-index:800;height:56px;background:rgba(255,255,255,.95);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 14px;align-items:center;justify-content:space-between}
+    .mob-menu-btn{width:40px;height:40px;border-radius:10px;border:1px solid rgba(28,27,26,.18);background:var(--bg);color:var(--text);font-size:17px;cursor:pointer}
+    .mob-backdrop{display:none;position:fixed;inset:0;background:rgba(28,27,26,.48);z-index:9400}
+    .mob-backdrop.open{display:block}
+    @media(max-width:900px){
+      html,body{overflow-x:hidden;max-width:100vw}
+      .mob-header{display:flex}
+      .app{display:block}
+      aside{position:fixed;left:0;top:0;bottom:0;width:276px;max-width:84vw;height:100dvh;z-index:9500;transform:translateX(-105%);transition:transform .24s ease;box-shadow:12px 0 40px rgba(0,0,0,.18)}
+      aside.open{transform:translateX(0)}
+      main{padding:16px 14px 80px;width:100%;max-width:100%}
+      .grid-4{grid-template-columns:repeat(2,1fr);gap:10px}
+      .kpi{padding:14px} .kpi strong{font-size:21px}
+      .card{padding:16px}
+      table{min-width:560px}
+    }
   </style>
 </head>
 <body>
@@ -76,7 +91,13 @@
 
   <!-- CONTROL CENTER -->
   <div id="appView" class="app hidden">
-    <aside>
+    <div class="mob-header">
+      <button class="mob-menu-btn" onclick="toggleAdmNav()">☰</button>
+      <b style="font-family:'Playfair Display',Georgia,serif;font-size:19px">Gem<em style="color:var(--accent);font-style:italic">trove</em> Admin</b>
+      <button class="btn sm" onclick="refreshCurrent()">↻</button>
+    </div>
+    <div class="mob-backdrop" id="admBackdrop" onclick="closeAdmNav()"></div>
+    <aside id="admSidebar">
       <div class="brand"><img src="https://socialgem.org/logo.jpg" /><div><b>Gemtrove</b><small>Network Admin</small></div></div>
       <div class="nav-group">Command</div>
       <button class="nav-btn active" onclick="tab('overview',this)">Overview</button>
@@ -337,7 +358,10 @@
     }
     function adminLogout() { localStorage.removeItem('gt_admin_token'); adminToken = ''; showLogin(); }
 
+    function toggleAdmNav() { document.getElementById('admSidebar').classList.toggle('open'); document.getElementById('admBackdrop').classList.toggle('open'); }
+    function closeAdmNav() { document.getElementById('admSidebar').classList.remove('open'); document.getElementById('admBackdrop').classList.remove('open'); }
     function tab(id, btn) {
+      closeAdmNav();
       activeTab = id;
       document.querySelectorAll('main > section').forEach(s => s.classList.add('hidden'));
       document.getElementById('sec-' + id).classList.remove('hidden');
