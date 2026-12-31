@@ -1,11 +1,12 @@
 {
   "name": "Gemtrove",
-  "version": "3.8.0",
+  "version": "3.9.0",
   "channel": "stable",
   "branch": "main",
   "repo": "iamjustsupreme/gemtrove.shop",
   "released_at": "2026-12-31",
   "changelog": [
+    "v3.9.0: Rebuilt /pricing to magazine-grade editorial UI, added Paystack Transfer Recipient (NG) & Stripe Connect Express (Global) automatic payouts API, cleanly separated Payments and Payouts into dedicated tabs, smoothly blended sidebar & body across /studio, /affiliate-dashboard & /admin, and refined Domains into warm editorial Sand/Paper UI",
     "v3.8.0: Fixed index.html Notes placement above footer, added live geo-localized Pricing section on homepage (NG Free Forever + Enterprise, RoW $9.99/mo + ZAR/INR 7-day trial), added live Plan & Billing card inside /studio, and verified all pages across the platform",
     "v3.7.0: Geo-localized MRR pricing engine — Free Forever + Enterprise (Talk to Us) for Nigeria (NG), and $9.99/mo (localized ZAR for South Africa, INR for India, GBP, EUR, CAD, AUD) with 7-day free trial via Stripe Checkout (pre-signup capable) + high-conversion /pricing page",
     "v3.6.0: Full mobile responsiveness overhaul across all 4 dashboards (/studio, /affiliate-dashboard, /admin, /dashboard) — sticky mobile app topbars, smooth slide-in off-canvas navigation drawers, 2-column compact KPI grids, stacked domain search bar, touch-scrolling tables, and zero horizontal overflow",
