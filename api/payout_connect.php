@@ -168,7 +168,7 @@ if ($action === 'paystack_connect') {
         'account_name'   => $acctName,
         'account_number' => $acctNum,
         'bank_name'      => $bankName,
-    ], 'Paystack Auto-Payout bank account connected!');
+    ], 'Bank account verified and connected!');
 }
 
 // ─── POST: STRIPE CONNECT EXPRESS (GLOBAL AUTO-PAYOUTS) ─────────────────────
@@ -179,7 +179,7 @@ if ($action === 'stripe_connect_onboard') {
     $user = require_shop_access($shopId);
 
     $secret = get_gateway_secret($pdo, 'stripe');
-    if (!$secret) json_error('Stripe is not configured yet in Network Admin -> Gateways.', 503);
+    if (!$secret) json_error('Bank setup is temporarily unavailable. Please contact support.', 503);
 
     $stmt = $pdo->prepare("SELECT stripe_connect_id, user_country FROM shops WHERE shop_id = ?");
     $stmt->execute([$shopId]);
@@ -223,7 +223,7 @@ if ($action === 'stripe_connect_onboard') {
     $j2 = json_decode((string)$raw2, true);
     if (empty($j2['url'])) json_error($j2['error']['message'] ?? 'Could not generate Stripe onboarding link.', 502);
 
-    json_ok(['onboarding_url' => $j2['url'], 'account_id' => $acctId], 'Redirecting to Stripe Express onboarding…');
+    json_ok(['onboarding_url' => $j2['url'], 'account_id' => $acctId], 'Opening secure bank setup…');
 }
 
 // ─── POST: TOGGLE AUTO PAYOUTS ───────────────────────────────────────────────
@@ -233,7 +233,7 @@ if ($action === 'toggle_auto_payout') {
     $enabled = !empty($input['enabled']) ? 1 : 0;
     require_shop_access($shopId);
     $pdo->prepare("UPDATE shops SET auto_payout_enabled = ? WHERE shop_id = ?")->execute([$enabled, $shopId]);
-    json_ok(['auto_payout_enabled' => (bool)$enabled], $enabled ? 'Automatic payouts enabled.' : 'Automatic payouts paused.');
+    json_ok(['auto_payout_enabled' => (bool)$enabled], $enabled ? 'Direct bank settlement enabled.' : 'Direct bank settlement paused.');
 }
 
 json_error('Unknown payout connect action.', 400);

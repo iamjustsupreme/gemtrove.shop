@@ -601,7 +601,7 @@
         <div id="store-price-tag" class="type-free-tag">Free to Launch · ₦0/mo</div>
         <ul class="type-features">
           <li><i class="fa-solid fa-check"></i> Unlimited products &amp; variants</li>
-          <li><i class="fa-solid fa-check"></i> Paystack &amp; Stripe checkout</li>
+          <li><i class="fa-solid fa-check"></i> Global &amp; local card/bank checkout</li>
           <li><i class="fa-solid fa-check"></i> Orders, inventory &amp; shipping</li>
           <li><i class="fa-solid fa-check"></i> Coupons, bundles &amp; flash sales</li>
           <li><i class="fa-solid fa-check"></i> Affiliate &amp; upsell engine</li>
@@ -742,7 +742,7 @@
   <div class="step-content" id="step-5">
     <div class="step-num">Step 05 of 06</div>
     <h2 class="step-h2">Store currency &amp; <em>payments.</em></h2>
-    <p class="step-sub">Select your operating currency. Checkout routing via Paystack and Stripe is configured automatically.</p>
+    <p class="step-sub">Select your operating currency. Local and international checkout is configured automatically.</p>
 
     <div class="form-group">
       <label class="form-label">Store Currency *</label>
@@ -758,7 +758,7 @@
       </select>
       <div id="currency-info" class="currency-payment-info info-stripe">
         <i class="fa-solid fa-globe"></i>
-        <span>Stripe Checkout will process global card, Apple Pay, and Google Pay transactions for your store.</span>
+        <span>Global cards, Apple Pay, and Google Pay checkout will be enabled automatically for your store.</span>
       </div>
     </div>
 
@@ -1099,10 +1099,10 @@ function updateCurrencyInfo(val) {
   const info = document.getElementById('currency-info');
   if (val === 'NGN') {
     info.className = 'currency-payment-info info-paystack';
-    info.innerHTML = '<i class="fa-solid fa-building-columns"></i><span>Paystack will process transactions for Nigerian customers (cards, bank transfer, and USSD).</span>';
+    info.innerHTML = '<i class="fa-solid fa-building-columns"></i><span>Local Nigerian cards, bank transfers, and USSD checkout enabled automatically.</span>';
   } else {
     info.className = 'currency-payment-info info-stripe';
-    info.innerHTML = `<i class="fa-solid fa-globe"></i><span>Stripe Checkout will process global ${val} transactions via cards, Apple Pay, and Google Pay.</span>`;
+    info.innerHTML = `<i class="fa-solid fa-globe"></i><span>Global ${val} checkout via cards, Apple Pay, and Google Pay enabled automatically.</span>`;
   }
 }
 

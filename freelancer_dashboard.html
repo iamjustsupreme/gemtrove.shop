@@ -743,7 +743,7 @@
         <div class="card">
           <div class="card-h"><div><h2>Accepted Checkout Methods</h2><p>How clients pay when booking your services.</p></div><span class="pill" id="pRegion">—</span></div>
           <div class="toggle-row" style="margin-bottom:10px">
-            <div><strong>Cards, Apple Pay &amp; Bank Checkout</strong><div style="font-size:12.5px;color:var(--ink-2)">Automatically powered by Paystack (Nigeria) &amp; Stripe (Global).</div></div>
+            <div><strong>Cards, Apple Pay &amp; Bank Checkout</strong><div style="font-size:12.5px;color:var(--ink-2)">Enabled automatically for local and international clients.</div></div>
             <span class="pill green">Active</span>
           </div>
         </div>
@@ -751,11 +751,11 @@
         <!-- STRICTLY VISIBLE ONLY WHEN user_country === 'NG' -->
         <div class="card hidden" id="ngCryptoCard">
           <div class="card-h">
-            <div><h2>Crypto Checkout (FeclesPay · Nigeria)</h2><p>Optional: accept 86+ cryptocurrencies (USDT, BTC, ETH, SOL) at checkout.</p></div>
-            <span class="pill green">NG Eligible</span>
+            <div><h2>Crypto Checkout</h2><p>Optional: accept 86+ cryptocurrencies (USDT, BTC, ETH, SOL) at checkout.</p></div>
+            <span class="pill green">Available</span>
           </div>
           <div class="toggle-row" style="margin-bottom:16px">
-            <div><strong>Enable FeclesPay Crypto at Checkout</strong><div style="font-size:12.5px;color:var(--ink-2)">Clients can choose crypto alongside card &amp; Paystack.</div></div>
+            <div><strong>Accept Crypto at Checkout</strong><div style="font-size:12.5px;color:var(--ink-2)">Clients can choose crypto alongside card and bank options.</div></div>
             <label class="switch"><input type="checkbox" id="payToggle" /><span class="slider"></span></label>
           </div>
           <div class="grid-3">
@@ -772,46 +772,44 @@
         <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
           <div class="kpi sand"><div class="kpi-l">Available Balance</div><div class="kpi-v" id="pAvail">$0.00</div><div class="kpi-s">Ready for payout</div></div>
           <div class="kpi sage"><div class="kpi-l">Escrow Held</div><div class="kpi-v" id="pEscrow">$0.00</div><div class="kpi-s">Released on client approval</div></div>
-          <div class="kpi"><div class="kpi-l">Auto-Payout Rail</div><div class="kpi-v" id="poRail" style="font-size:22px">—</div><div class="kpi-s" id="poRailSub">Region-matched settlement</div></div>
+          <div class="kpi"><div class="kpi-l">Payout Method</div><div class="kpi-v" id="poRail" style="font-size:22px">—</div><div class="kpi-s" id="poRailSub">Direct bank settlement</div></div>
         </div>
 
-        <!-- AUTO-PAYOUT CONNECTION CARD -->
+        <!-- BANK PAYOUT ACCOUNT CARD -->
         <div class="card">
           <div class="card-h">
-            <div><h2>Automatic Payouts</h2><p id="autoPoDesc">Connect your bank account once for automatic settlement when orders complete.</p></div>
+            <div><h2>Payout Bank Account</h2><p id="autoPoDesc">Connect your bank account once so cleared earnings settle directly to you.</p></div>
             <span class="pill" id="autoPoPill">Not Connected</span>
           </div>
 
           <div class="toggle-row" style="margin-bottom:16px">
-            <div><strong>Enable Automatic Payouts</strong><div style="font-size:12.5px;color:var(--ink-2)">Automatically disburse cleared earnings to your connected bank account.</div></div>
+            <div><strong>Direct Settlement</strong><div style="font-size:12.5px;color:var(--ink-2)">Send cleared earnings straight to your connected bank account.</div></div>
             <label class="switch"><input type="checkbox" id="autoPoToggle" checked onchange="toggleAutoPayout(this.checked)" /><span class="slider"></span></label>
           </div>
 
-          <!-- PAYSTACK AUTO-PAYOUT (NIGERIA ONLY) -->
           <div id="poPaystackBox" class="hidden">
             <div id="poPaystackConnected" class="toggle-row hidden" style="margin-bottom:14px;background:var(--sage)">
               <div><strong id="psAcctName">Verified Bank Account</strong><div class="mono" style="font-size:12.5px;color:var(--ink-2)" id="psAcctMeta">—</div></div>
               <span class="pill green">Connected</span>
             </div>
             <div class="grid-2">
-              <div class="field"><label>Nigerian Bank</label><select id="psBank"><option value="">Loading banks…</option></select></div>
-              <div class="field"><label>10-Digit Account Number (NUBAN)</label><input id="psAcctNum" class="mono" maxlength="10" placeholder="0123456789" /></div>
+              <div class="field"><label>Bank</label><select id="psBank"><option value="">Loading banks…</option></select></div>
+              <div class="field"><label>10-Digit Account Number</label><input id="psAcctNum" class="mono" maxlength="10" placeholder="0123456789" /></div>
             </div>
-            <button class="btn btn-ink" id="psConnectBtn" onclick="connectPaystackBank()"><i class="fa-solid fa-building-columns"></i> Verify &amp; Connect Paystack Auto-Payout</button>
+            <button class="btn btn-ink" id="psConnectBtn" onclick="connectPaystackBank()"><i class="fa-solid fa-building-columns"></i> Verify &amp; Save Bank Account</button>
           </div>
 
-          <!-- STRIPE CONNECT EXPRESS (REST OF WORLD) -->
           <div id="poStripeBox" class="hidden">
-            <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:14px">Connect your local bank account securely through <strong>Stripe Connect Express</strong> for direct automatic payouts in your local currency (ZAR, INR, USD, GBP, EUR, CAD, AUD).</p>
-            <button class="btn btn-accent" id="stripeConnectBtn" onclick="connectStripeExpress()"><i class="fa-brands fa-stripe-s"></i> Connect Bank with Stripe Express →</button>
+            <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:14px">Connect your local bank account once to receive direct payouts in your local currency.</p>
+            <button class="btn btn-accent" id="stripeConnectBtn" onclick="connectStripeExpress()"><i class="fa-solid fa-building-columns"></i> Connect Bank Account →</button>
           </div>
         </div>
 
         <div class="card">
-          <div class="card-h"><div><h2>Manual Withdrawal Request</h2><p>Need an off-cycle payout? Request one manually below.</p></div></div>
+          <div class="card-h"><div><h2>Request Withdrawal</h2><p>Request a payout from your available balance anytime.</p></div></div>
           <div class="grid-2">
             <div class="field"><label>Amount (USD)</label><input id="wdAmount" type="number" step="0.01" placeholder="50.00" /></div>
-            <div class="field"><label>Payout Method</label><select id="wdMethod"><option value="Bank Transfer">Bank Transfer</option><option value="Paystack">Paystack</option></select></div>
+            <div class="field"><label>Payout Method</label><select id="wdMethod"><option value="Bank Transfer">Bank Transfer</option></select></div>
           </div>
           <div class="field"><label>Account Details</label><textarea id="wdDetails" placeholder="Bank name, account number, account name"></textarea></div>
           <button class="btn btn-ink" onclick="requestWithdrawal()"><i class="fa-solid fa-paper-plane"></i> Submit Withdrawal</button>
@@ -1514,7 +1512,7 @@
         } else {
           document.getElementById('planNameLabel').textContent = 'Gemtrove Pro (' + p.region_label + ')';
           document.getElementById('planPriceLabel').textContent = p.monthly_display + '/month · 7-day free trial (' + p.due_today + ' today)';
-          document.getElementById('planSubText').textContent = 'Billed via Stripe in ' + p.currency + '. Cancel anytime in 1 click.';
+          document.getElementById('planSubText').textContent = 'Billed in ' + p.currency + '. Cancel anytime in 1 click.';
           const active = subStatus === 'active';
           pill.className = 'pill ' + (active ? 'green' : 'amber');
           pill.textContent = active ? 'Active Pro' : 'Trial Available';
@@ -1530,7 +1528,7 @@
         body: JSON.stringify({ country: cc, interval: 'month', shop_id: shopId, mode: 'portfolio' })
       })).json();
       if (r.status === 'success' && r.data?.checkout_url) location.href = r.data.checkout_url;
-      else toast(r.message || 'Could not launch Stripe trial');
+      else toast(r.message || 'Could not start trial');
     }
 
     async function loadPayoutConnect() {
@@ -1539,8 +1537,8 @@
         if (r.status !== 'success') return;
         const d = r.data;
         const isNg = d.provider === 'paystack';
-        document.getElementById('poRail').textContent = isNg ? 'Paystack' : 'Stripe Connect';
-        document.getElementById('poRailSub').textContent = isNg ? 'Nigeria NGN bank auto-payouts' : 'Global bank auto-payouts (' + d.country + ')';
+        document.getElementById('poRail').textContent = 'Direct Bank';
+        document.getElementById('poRailSub').textContent = isNg ? 'NGN bank settlement' : 'Local bank settlement (' + d.country + ')';
         document.getElementById('autoPoToggle').checked = !!d.auto_payout_enabled;
         document.getElementById('poPaystackBox').classList.toggle('hidden', !isNg);
         document.getElementById('poStripeBox').classList.toggle('hidden', isNg);
@@ -1576,16 +1574,16 @@
           body: JSON.stringify({ shop_id: shopId, bank_code: bankCode, bank_name: bankName, account_number: acctNum })
         })).json();
         toast(r.message || 'Done'); loadPayoutConnect();
-      } finally { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-building-columns"></i> Verify &amp; Connect Paystack Auto-Payout'; }
+      } finally { btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-building-columns"></i> Verify &amp; Save Bank Account'; }
     }
     async function connectStripeExpress() {
-      const btn = document.getElementById('stripeConnectBtn'); btn.disabled = true; btn.textContent = 'Opening Stripe Connect…';
+      const btn = document.getElementById('stripeConnectBtn'); btn.disabled = true; btn.textContent = 'Opening bank setup…';
       try {
         const r = await (await fetch('/api/payout_connect.php?action=stripe_connect_onboard', {
           method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId })
         })).json();
         if (r.status === 'success' && r.data?.onboarding_url) location.href = r.data.onboarding_url;
-        else { toast(r.message || 'Could not start Stripe Connect'); btn.disabled = false; btn.innerHTML = '<i class="fa-brands fa-stripe-s"></i> Connect Bank with Stripe Express →'; }
+        else { toast(r.message || 'Could not start bank setup'); btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-building-columns"></i> Connect Bank Account →'; }
       } catch { toast('Network error'); btn.disabled = false; }
     }
     async function toggleAutoPayout(enabled) {

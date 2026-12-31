@@ -114,7 +114,7 @@ if ($action === 'start_trial') {
     $gw = $gwStmt->fetch();
     $stripeSecret = trim($gw['secret_key'] ?? '');
     if (!$stripeSecret) {
-        json_error('Stripe is not configured yet in Network Admin -> Gateways.', 503);
+        json_error('Checkout is temporarily unavailable. Please contact support.', 503);
     }
 
     $unitAmount  = $interval === 'year' ? $loc['annual_minor'] : $loc['monthly_minor'];
@@ -171,7 +171,7 @@ if ($action === 'start_trial') {
             'session_id'   => $json['id'],
             'trial_days'   => 7,
             'currency'     => $loc['currency'],
-        ], 'Redirecting to secure Stripe 7-day free trial…');
+        ], 'Opening secure 7-day free trial checkout…');
     }
 
     json_error($json['error']['message'] ?? 'Could not create Stripe trial session.', 502);

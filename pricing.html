@@ -184,7 +184,7 @@
       </button>
 
       <div class="trust" id="trustRow">
-        <span><i class="fa-solid fa-lock"></i> Secured by Stripe</span>
+        <span><i class="fa-solid fa-lock"></i> 256-Bit Encrypted</span>
         <span><i class="fa-brands fa-apple-pay"></i> Apple &amp; Google Pay</span>
         <span><i class="fa-solid fa-rotate-left"></i> 1-Click Cancel</span>
       </div>
@@ -192,7 +192,7 @@
       <ul class="feats">
         <li><i class="fa-solid fa-check"></i> Storefront &amp; Freelancer Studio</li>
         <li><i class="fa-solid fa-check"></i> Clean gemtrove.shop/@handle</li>
-        <li><i class="fa-solid fa-check"></i> Auto-Payouts (Paystack / Stripe)</li>
+        <li><i class="fa-solid fa-check"></i> Direct Local Bank Payouts</li>
         <li><i class="fa-solid fa-check"></i> Gemtrove Domains &amp; Auto-SSL</li>
         <li><i class="fa-solid fa-check"></i> Themes &amp; Drag-and-Drop Editor</li>
         <li><i class="fa-solid fa-check"></i> Real-Time Revenue Analytics</li>
@@ -219,7 +219,7 @@
   <section class="faq">
     <h2>Common questions</h2>
     <details open><summary>Will I be charged today? <span>+</span></summary><p>No. International plans include a full 7-day free trial with $0 due today (and Nigeria is ₦0 Forever Free). You can cancel in one click anytime before Day 7.</p></details>
-    <details><summary>How do automatic payouts work? <span>+</span></summary><p>Nigerian creators connect their local bank account via Paystack Transfer Recipients for automatic NGN settlement. Creators outside Nigeria connect Stripe Express for direct automatic payouts to their local bank.</p></details>
+    <details><summary>How do payouts work? <span>+</span></summary><p>Connect your local bank account once inside your Payouts settings. Cleared earnings are settled directly to your bank in your local currency with zero manual chasing.</p></details>
     <details><summary>Do I pay in my local currency? <span>+</span></summary><p>Yes — South Africa bills in Rand (ZAR), India bills in Rupee (INR), UK in GBP, Europe in EUR, Canada in CAD, Australia in AUD, and Global in USD.</p></details>
   </section>
 
@@ -265,7 +265,7 @@
       if (p.is_free_region) {
         document.getElementById('geoMsg').textContent = '🇳🇬 Free in';
         document.getElementById('heroTitle').innerHTML = 'Free forever in <em>Nigeria.</em>';
-        document.getElementById('heroSub').textContent = 'Launch your storefront, Freelancer Studio, Paystack auto-payouts, and FeclesPay crypto checkout at ₦0/month.';
+        document.getElementById('heroSub').textContent = 'Launch your storefront, Freelancer Studio, direct bank payouts, and crypto checkout at ₦0/month.';
         document.getElementById('billingToggle').classList.add('hidden');
         document.getElementById('trialSteps').classList.add('hidden');
         document.getElementById('preEmailWrap').classList.add('hidden');
@@ -275,13 +275,13 @@
         document.getElementById('pricePer').textContent = '/ forever';
         document.getElementById('priceNote').textContent = 'No card required. Upgrade to Enterprise anytime as you scale.';
         document.getElementById('primaryCta').textContent = 'Launch Free Now →';
-        document.getElementById('trustRow').innerHTML = '<span><i class="fa-solid fa-check"></i> No Card Required</span><span><i class="fa-solid fa-bolt"></i> Paystack Auto-Payouts</span>';
+        document.getElementById('trustRow').innerHTML = '<span><i class="fa-solid fa-check"></i> No Card Required</span><span><i class="fa-solid fa-bolt"></i> Direct NGN Bank Payouts</span>';
       } else {
         const isYr = billingInterval === 'year';
         const priceStr = isYr ? p.annual_display : p.monthly_display;
         document.getElementById('geoMsg').textContent = 'Local pricing for';
         document.getElementById('heroTitle').innerHTML = 'One plan. <em>' + p.due_today + '</em> due today.';
-        document.getElementById('heroSub').textContent = 'Full access to storefront, Freelancer Studio, Gemtrove Domains & Stripe Connect auto-payouts. Cancel anytime before ' + p.trial_end_date + '.';
+        document.getElementById('heroSub').textContent = 'Full access to storefront, Freelancer Studio, Gemtrove Domains & direct local bank payouts. Cancel anytime before ' + p.trial_end_date + '.';
         document.getElementById('billingToggle').classList.remove('hidden');
         document.getElementById('trialSteps').classList.remove('hidden');
         document.getElementById('preEmailWrap').classList.remove('hidden');
@@ -294,13 +294,13 @@
         document.getElementById('tlDate').textContent = p.trial_end_date;
         document.getElementById('tlRate').textContent = priceStr + (isYr ? '/yr' : '/mo');
         document.getElementById('primaryCta').textContent = 'Start 7-Day Free Trial — ' + p.due_today + ' Today →';
-        document.getElementById('trustRow').innerHTML = '<span><i class="fa-solid fa-lock"></i> Secured by Stripe</span><span><i class="fa-brands fa-apple-pay"></i> Apple &amp; Google Pay</span><span><i class="fa-solid fa-rotate-left"></i> 1-Click Cancel</span>';
+        document.getElementById('trustRow').innerHTML = '<span><i class="fa-solid fa-lock"></i> 256-Bit Encrypted</span><span><i class="fa-brands fa-apple-pay"></i> Apple &amp; Google Pay</span><span><i class="fa-solid fa-rotate-left"></i> 1-Click Cancel</span>';
       }
     }
     async function handlePrimaryCta() {
       if (!currentPricing) return;
       if (currentPricing.is_free_region) { location.href = token ? '/setup' : '/login?next=/setup'; return; }
-      const btn = document.getElementById('primaryCta'); btn.disabled = true; btn.textContent = 'Opening Stripe checkout…';
+      const btn = document.getElementById('primaryCta'); btn.disabled = true; btn.textContent = 'Opening secure checkout…';
       try {
         const r = await (await fetch('/api/subscription.php?action=start_trial', {
           method:'POST', headers:{'Content-Type':'application/json'},

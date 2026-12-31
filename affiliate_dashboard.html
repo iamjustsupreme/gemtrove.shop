@@ -135,7 +135,7 @@
           </p>
           <label>Preferred Affiliate Code (optional)</label><input id="enCode" placeholder="e.g. SOCIALPRO" />
           <label>Default Payout Method</label>
-          <select id="enMethod"><option value="bank">Bank Transfer</option><option value="paystack">Paystack (NGN)</option><option value="crypto_usdt">USDT Crypto</option><option value="paypal">PayPal</option></select>
+          <select id="enMethod"><option value="bank">Bank Transfer</option><option value="crypto_usdt">USDT Crypto</option><option value="paypal">PayPal</option></select>
           <label>Payout Account / Wallet Details</label><textarea id="enDetails" placeholder="Bank name, account number, account name — or USDT wallet address"></textarea>
           <label>Promotion Channels (optional)</label><input id="enBio" placeholder="YouTube, TikTok, Newsletter, SocialGem…" />
           <button class="btn btn-accent" style="width:100%;margin-top:16px;padding:13px" onclick="enroll()">Activate Affiliate Account →</button>
@@ -194,7 +194,7 @@
             <p style="font-size:13.5px;color:var(--ink-2);margin-bottom:12px">Available cleared balance: <strong id="poAvail" style="color:var(--green)">$0.00</strong> · Minimum threshold: <strong id="poMin">$50.00</strong></p>
             <div class="row">
               <div><label>Amount (USD)</label><input id="poAmount" type="number" step="0.01" min="50" placeholder="50.00" /></div>
-              <div><label>Method</label><select id="poMethod"><option value="bank">Bank Transfer</option><option value="paystack">Paystack</option><option value="crypto_usdt">USDT Crypto</option><option value="paypal">PayPal</option></select></div>
+              <div><label>Method</label><select id="poMethod"><option value="bank">Bank Transfer</option><option value="crypto_usdt">USDT Crypto</option><option value="paypal">PayPal</option></select></div>
             </div>
             <label>Payout Account / Wallet</label><textarea id="poDetails"></textarea>
             <button class="btn btn-accent" id="poBtn" style="margin-top:14px" onclick="requestPayout()">Request Payout</button>
@@ -208,7 +208,7 @@
         <section id="sec-settings" class="hidden">
           <div class="card" style="max-width:600px">
             <h2>Default Payout Settings</h2>
-            <label>Payout Method</label><select id="setMethod"><option value="bank">Bank Transfer</option><option value="paystack">Paystack</option><option value="crypto_usdt">USDT Crypto</option><option value="paypal">PayPal</option></select>
+            <label>Payout Method</label><select id="setMethod"><option value="bank">Bank Transfer</option><option value="crypto_usdt">USDT Crypto</option><option value="paypal">PayPal</option></select>
             <label>Payout Details</label><textarea id="setDetails"></textarea>
             <label>Channels / Bio</label><input id="setBio" />
             <button class="btn btn-ink" style="margin-top:14px" onclick="saveSettings()">Save Settings</button>
