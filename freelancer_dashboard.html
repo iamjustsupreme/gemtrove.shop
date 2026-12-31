@@ -732,6 +732,23 @@
           <div class="kpi"><div class="kpi-l">Payout Region</div><div class="kpi-v" id="pRegion" style="font-size:24px">—</div><div class="kpi-s">Verified account country</div></div>
         </div>
 
+        <div class="card" id="planBillingCard">
+          <div class="card-h">
+            <div><h2>Plan &amp; Subscription</h2><p id="planSubText">Loading your regional plan details…</p></div>
+            <span class="pill green" id="planStatusPill">—</span>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <strong id="planNameLabel">—</strong>
+              <div style="font-size:12.5px;color:var(--ink-2)" id="planPriceLabel">—</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button class="btn btn-accent btn-sm hidden" id="planTrialBtn" onclick="startStudioTrial()">Start 7-Day Free Trial →</button>
+              <a class="btn btn-sm" href="/pricing">View Plans &amp; Enterprise</a>
+            </div>
+          </div>
+        </div>
+
         <div class="card">
           <div class="card-h"><div><h2>Request Payout Withdrawal</h2><p>Withdraw your available balance to your bank or preferred payout method.</p></div></div>
           <div class="grid-2">
@@ -1211,6 +1228,7 @@
       const country = (shopDetails.user_country || '').toUpperCase();
       document.getElementById('pRegion').textContent = country || 'Global';
       const isNG = country === 'NG';
+      loadPlanCard(country || 'US', shopDetails.subscription_status || 'none');
       document.getElementById('ngCryptoCard').classList.toggle('hidden', !isNG);
       if (isNG) {
         document.getElementById('payToggle').checked = Number(shopDetails.feclespay_enabled) === 1;
@@ -1440,6 +1458,41 @@
       const r = await (await fetch('/api/withdrawals.php?action=request', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, amount: Number(document.getElementById('wdAmount').value), payout_method: document.getElementById('wdMethod').value, payout_details: document.getElementById('wdDetails').value.trim() }) })).json();
       toast(r.message || 'Submitted'); loadShop(); loadWithdrawals();
     }
+    async function loadPlanCard(cc, subStatus) {
+      try {
+        const r = await (await fetch('/api/subscription.php?action=pricing&country=' + encodeURIComponent(cc))).json();
+        if (r.status !== 'success') return;
+        const p = r.data;
+        const pill = document.getElementById('planStatusPill');
+        const trialBtn = document.getElementById('planTrialBtn');
+        if (p.is_free_region) {
+          document.getElementById('planNameLabel').textContent = 'Nigeria Free Forever Plan';
+          document.getElementById('planPriceLabel').textContent = '₦0/month forever · Enterprise custom available';
+          document.getElementById('planSubText').textContent = 'All core studio & crypto tools unlocked at zero monthly cost.';
+          pill.className = 'pill green'; pill.textContent = 'Active · Free';
+          trialBtn.classList.add('hidden');
+        } else {
+          document.getElementById('planNameLabel').textContent = 'Gemtrove Pro (' + p.region_label + ')';
+          document.getElementById('planPriceLabel').textContent = p.monthly_display + '/month · 7-day free trial (' + p.due_today + ' today)';
+          document.getElementById('planSubText').textContent = 'Billed via Stripe in ' + p.currency + '. Cancel anytime in 1 click.';
+          const active = subStatus === 'active';
+          pill.className = 'pill ' + (active ? 'green' : 'amber');
+          pill.textContent = active ? 'Active Pro' : 'Trial Available';
+          trialBtn.classList.toggle('hidden', active);
+          trialBtn.textContent = 'Start 7-Day Free Trial (' + p.due_today + ' Today) →';
+        }
+      } catch {}
+    }
+    async function startStudioTrial() {
+      const cc = (shopDetails?.user_country || 'US').toUpperCase();
+      const r = await (await fetch('/api/subscription.php?action=start_trial', {
+        method:'POST', headers: hdr(),
+        body: JSON.stringify({ country: cc, interval: 'month', shop_id: shopId, mode: 'portfolio' })
+      })).json();
+      if (r.status === 'success' && r.data?.checkout_url) location.href = r.data.checkout_url;
+      else toast(r.message || 'Could not launch Stripe trial');
+    }
+
     async function loadWithdrawals() {
       try {
         const r = await (await fetch('/api/withdrawals.php?action=list&shop_id=' + shopId, { headers: hdr() })).json();
