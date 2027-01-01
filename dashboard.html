@@ -1118,8 +1118,8 @@
   </div>
 
   <script>
-    const token = localStorage.getItem('trovea_token') || localStorage.getItem('token') || '';
-    let shopId = Number(new URLSearchParams(location.search).get('shop_id') || localStorage.getItem('trovea_shop_id') || localStorage.getItem('shop_id') || 0);
+    const token = localStorage.getItem('gt_token') || localStorage.getItem('gemtrove_token') || localStorage.getItem('trovea_token') || localStorage.getItem('token') || '';
+    let shopId = Number(new URLSearchParams(location.search).get('shop_id') || localStorage.getItem('gt_shop_id') || localStorage.getItem('gemtrove_shop_id') || localStorage.getItem('trovea_shop_id') || localStorage.getItem('shop_id') || 0);
     let shopDetails = {};
     let allProducts = [];
     let allCategories = [];
@@ -1234,17 +1234,19 @@
 
     // ── BOOTSTRAP ──
     async function init() {
-      if (!token) { location.href = '/login'; return; }
+      if (!token) { location.href = '/login?next=/dashboard'; return; }
       try {
         const meRes = await fetch('/api/auth.php?action=me', { headers: hdr() });
-        if (meRes.status === 401) { logout(); return; }
+        if (meRes.status === 401) { location.href = '/login?next=/dashboard'; return; }
         const me = await meRes.json();
-        if (!shopId && me.data) {
-          shopId = Number(me.data.shop_id || (me.data.shops?.[0]?.shop_id) || 0);
-          if (shopId) localStorage.setItem('trovea_shop_id', String(shopId));
-        }
-        if (!shopId) { location.href = '/setup'; return; }
-      } catch (e) { console.error(e); }
+        if (me.status !== 'success') { toast(me.message || 'Session error'); return; }
+        const shops = me.data?.shops || [];
+        if (!shops.length) { location.href = '/setup'; return; }
+        const chosen = shops.find(s => Number(s.shop_id) === shopId) || shops.find(s => s.mode !== 'portfolio') || shops[0];
+        shopId = Number(chosen.shop_id);
+        localStorage.setItem('gt_shop_id', String(shopId));
+        localStorage.setItem('gemtrove_shop_id', String(shopId));
+      } catch (e) { console.error(e); if (!shopId) { toast('Could not load session'); return; } }
       await Promise.all([loadShop(), loadDashboard(), loadNotifications(), loadOrders()]);
       renderBuiltinThemes();
       renderDndList();

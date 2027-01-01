@@ -1,11 +1,12 @@
 {
   "name": "Gemtrove",
-  "version": "3.10.0",
+  "version": "3.10.1",
   "channel": "stable",
   "branch": "main",
   "repo": "iamjustsupreme/gemtrove.shop",
   "released_at": "2027-01-01",
   "changelog": [
+    "v3.10.1: Fixed /dashboard auth token keys (gt_token / gemtrove_token) and shop_id selection to stop login redirect loop",
     "v3.10.0: Completely rebuilt /dashboard for shops in Gemtrove Warm Paper/Ink/Vermilion editorial design with every shop feature wired to real APIs (Overview, Analytics, Products + inline Product Builder Drawer, Categories, Orders + Kanban + Event Ticket Scanner, Messages + Support Tickets + Quick Responses, Inquiries + Reviews + Testimonials, Coupons + Bundles + Banners + Abandoned Carts + Broadcasts + Affiliates, Courses + Memberships + Showcase, Themes + DnD Layout Editor + Custom Theme Upload, Gemtrove Domains, Payments + Plan & Billing + NG Crypto, Auto-Payouts + Withdrawals, Staff, Settings), fixed shop.html /@slug loading (stopped falling back to shop_id=1 test store), added live promo banners & bundle cart support, and fixed features.js SyntaxError",
     "v3.9.0: Rebuilt /pricing to magazine-grade editorial UI, added Paystack Transfer Recipient (NG) & Stripe Connect Express (Global) automatic payouts API, cleanly separated Payments and Payouts into dedicated tabs, smoothly blended sidebar & body across /studio, /affiliate-dashboard & /admin, and refined Domains into warm editorial Sand/Paper UI",
     "v3.8.0: Fixed index.html Notes placement above footer, added live geo-localized Pricing section on homepage (NG Free Forever + Enterprise, RoW $9.99/mo + ZAR/INR 7-day trial), added live Plan & Billing card inside /studio, and verified all pages across the platform",
