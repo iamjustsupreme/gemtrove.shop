@@ -205,7 +205,7 @@ async function loadBroadcasts() {
     if(data.status === 'success') {
         const tbody = document.getElementById('bc-list');
         if(!tbody) return;
-        tbody.innerHTML = data.data.map(b => <tr><td>+b.subject+</td><td>+(b.status||'pending')+</td><td>+b.sent_count+</td></tr>).join('');
+        tbody.innerHTML = data.data.map(b => `<tr><td>${b.subject || ''}</td><td>${b.status || 'pending'}</td><td>${b.sent_count || 0}</td></tr>`).join('');
     }
 }
 async function sendBroadcast() {
@@ -230,7 +230,7 @@ if (typeof originalLoadData !== 'undefined') {
     }, 1000);
 }
 // --- NEW CORE FREELANCE UI ---
-const newSections = 
+const newSections = `
 <section id="section-requirements" class="content-section" style="display:none;">
     <div class="section-header"><h2>Gig Requirements Intake</h2></div>
     <div class="card" style="padding:20px;">
