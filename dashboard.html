@@ -741,27 +741,56 @@
               <div class="dnd-list" id="dndLayoutList"></div>
             </div>
             <div>
-              <h2 style="font-family:var(--serif);font-size:20px;margin-bottom:14px">Brand Palette &amp; Typography</h2>
-              <div class="field"><label>Primary Accent Color</label><input type="color" id="thPrimaryColor" value="#FF5335" style="height:44px;padding:4px" /></div>
-              <div class="field"><label>Font Pairing</label>
-                <select id="thFontFamily">
-                  <option value="Plus Jakarta Sans">Plus Jakarta Sans (Modern Clean)</option>
-                  <option value="Playfair Display">Playfair Display (Editorial Serif)</option>
-                  <option value="Inter">Inter (Minimal Neutral)</option>
-                  <option value="Space Grotesk">Space Grotesk (Bold Tech)</option>
-                </select>
+              <h2 style="font-family:var(--serif);font-size:20px;margin-bottom:14px">Power Theme Customizer</h2>
+              <div class="grid-2">
+                <div class="field"><label>Primary Accent Color</label><input type="color" id="thPrimaryColor" value="#FF5335" style="height:44px;padding:4px" /></div>
+                <div class="field"><label>Font Pairing</label>
+                  <select id="thFontFamily">
+                    <option value="Plus Jakarta Sans">Plus Jakarta Sans (Modern)</option>
+                    <option value="Playfair Display">Playfair Display (Editorial)</option>
+                    <option value="Cormorant Garamond">Cormorant Garamond (Luxury)</option>
+                    <option value="Space Grotesk">Space Grotesk (Bold Tech)</option>
+                    <option value="Inter">Inter (Minimal Neutral)</option>
+                  </select>
+                </div>
               </div>
-              <button class="btn btn-accent" onclick="saveLayoutAndStyle()"><i class="fa-solid fa-floppy-disk"></i> Save Layout &amp; Style</button>
+              <div class="grid-2">
+                <div class="field"><label>Corner Geometry</label>
+                  <select id="thRadius">
+                    <option value="">Theme Default</option>
+                    <option value="2">Sharp Architectural (2px)</option>
+                    <option value="14">Balanced Modern (14px)</option>
+                    <option value="26">Soft Organic (26px)</option>
+                  </select>
+                </div>
+                <div class="field"><label>Catalog Grid Columns</label>
+                  <select id="thGridCols">
+                    <option value="">Theme Default</option>
+                    <option value="2">2 Columns (Editorial / LMS)</option>
+                    <option value="3">3 Columns (Gallery)</option>
+                    <option value="4">4 Columns (Dense Retail)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label>Custom CSS (Advanced)</label>
+                <textarea id="thCustomCss" class="mono" style="min-height:110px;font-size:12.5px" placeholder="/* Example: .hero-title { letter-spacing: -0.04em; } */"></textarea>
+              </div>
+              <button class="btn btn-accent" onclick="saveLayoutAndStyle()"><i class="fa-solid fa-floppy-disk"></i> Save Theme Customizations</button>
             </div>
           </div>
         </div>
 
         <div id="th-custom" class="card hidden">
-          <div class="card-h"><div><h2>Custom Theme Packages</h2><p>Upload a custom HTML/ZIP theme package to use as your storefront.</p></div></div>
+          <div class="card-h">
+            <div><h2>Custom HTML Themes</h2><p>Upload a standalone <code>.html</code> theme file (max 2MB) to take full control of your storefront.</p></div>
+            <a class="btn btn-ink btn-sm" href="/theme-docs" target="_blank"><i class="fa-solid fa-book-open"></i> Theme Developer Guide →</a>
+          </div>
+          <div class="field"><label>Theme Name</label><input id="customThemeName" placeholder="e.g. My Custom Boutique Theme" /></div>
           <div class="dropzone" style="margin-bottom:16px" onclick="document.getElementById('customThemeFile').click()">
-            <div class="dz-text"><i class="fa-solid fa-file-zipper"></i> Click to choose a .zip theme package</div>
-            <div class="dz-sub">Contains index.html and optional CSS/JS assets.</div>
-            <input type="file" id="customThemeFile" accept=".zip" class="hidden" onchange="uploadCustomTheme()" />
+            <div class="dz-text"><i class="fa-solid fa-code"></i> Click to upload a standalone <code>.html</code> theme</div>
+            <div class="dz-sub">No PHP tags allowed · Max 2MB · Supports full HTML, CSS, JS &amp; Gemtrove APIs.</div>
+            <input type="file" id="customThemeFile" accept=".html,text/html" class="hidden" onchange="uploadCustomTheme()" />
           </div>
           <div id="customThemesList"><div class="empty">No custom themes uploaded yet.</div></div>
         </div>
@@ -1323,7 +1352,16 @@
         document.getElementById('thPrimaryColor').value = shopDetails.primary_color || '#FF5335';
         if (shopDetails.font_family) document.getElementById('thFontFamily').value = shopDetails.font_family;
         if (shopDetails.portfolio_layout_json) {
-          try { const parsed = JSON.parse(shopDetails.portfolio_layout_json); if (Array.isArray(parsed) && parsed.length) layoutState = parsed; } catch {}
+          try {
+            const parsed = JSON.parse(shopDetails.portfolio_layout_json);
+            if (Array.isArray(parsed) && parsed.length) layoutState = parsed;
+            else if (parsed && Array.isArray(parsed.sections) && parsed.sections.length) layoutState = parsed.sections;
+            if (parsed && parsed.style) {
+              document.getElementById('thRadius').value = parsed.style.radius || '';
+              document.getElementById('thGridCols').value = parsed.style.grid_cols || '';
+              document.getElementById('thCustomCss').value = parsed.style.custom_css || '';
+            }
+          } catch {}
         }
 
         // Category selects
@@ -2019,6 +2057,7 @@
     // ── THEMES & EDITOR ──
     function renderBuiltinThemes() {
       const current = shopDetails.theme || 'cream';
+      const baseLive = shopDetails.slug ? `/@${encodeURIComponent(shopDetails.slug)}` : `/shop?shop=${shopId}`;
       document.getElementById('builtinThemeGrid').innerHTML = BUILTIN_THEMES.map(t => `
         <div class="wp-theme ${current===t.id?'active':''}">
           <div class="wp-preview" style="background:${t.bg};color:${t.fg}">
@@ -2028,12 +2067,15 @@
           </div>
           <div class="wp-meta">
             <div><strong>${esc(t.name)}</strong><small>${esc(t.sub)}</small></div>
-            <button class="btn btn-sm ${current===t.id?'btn-ink':'btn-accent'}" onclick="activateBuiltinTheme('${t.id}')">${current===t.id?'Active':'Activate'}</button>
+            <div style="display:flex;gap:6px">
+              <a class="btn btn-sm" href="${baseLive}?preview_theme=${t.id}" target="_blank" title="Live Preview"><i class="fa-solid fa-eye"></i></a>
+              <button class="btn btn-sm ${current===t.id?'btn-ink':'btn-accent'}" onclick="activateBuiltinTheme('${t.id}')">${current===t.id?'Active':'Activate'}</button>
+            </div>
           </div>
         </div>`).join('');
     }
     async function activateBuiltinTheme(themeId) {
-      await fetch('/api/themes.php?action=activate', { method: 'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, builtin_theme: themeId }) });
+      await fetch('/api/themes.php?action=activate', { method: 'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, type: 'builtin', theme_id: themeId }) });
       await fetch('/api/update_shop_settings.php', { method: 'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, theme: themeId, portfolio_theme: themeId }) });
       shopDetails.theme = themeId; renderBuiltinThemes(); toast('Theme activated!');
     }
@@ -2053,11 +2095,19 @@
       dragSrcIdx = null; renderDndList();
     }
     async function saveLayoutAndStyle() {
+      const bundle = {
+        sections: layoutState,
+        style: {
+          radius: document.getElementById('thRadius').value || '',
+          grid_cols: document.getElementById('thGridCols').value || '',
+          custom_css: document.getElementById('thCustomCss').value || ''
+        }
+      };
       const r = await (await fetch('/api/update_shop_settings.php', {
         method: 'POST', headers: hdr(),
-        body: JSON.stringify({ shop_id: shopId, portfolio_layout_json: JSON.stringify(layoutState), primary_color: document.getElementById('thPrimaryColor').value, font_family: document.getElementById('thFontFamily').value })
+        body: JSON.stringify({ shop_id: shopId, portfolio_layout_json: JSON.stringify(bundle), primary_color: document.getElementById('thPrimaryColor').value, font_family: document.getElementById('thFontFamily').value })
       })).json();
-      toast(r.message || 'Layout & style saved!');
+      toast(r.message || 'Theme customizations saved!');
     }
     async function loadCustomThemes() {
       try {
@@ -2065,7 +2115,7 @@
         const rows = r.data?.custom_themes || r.data?.themes || [];
         document.getElementById('customThemesList').innerHTML = rows.length ? rows.map(t => `
           <div class="toggle-row" style="margin-bottom:8px">
-            <div><strong>${esc(t.name || t.theme_name)}</strong></div>
+            <div><strong>${esc(t.name || t.theme_name)}</strong>${Number(t.is_active)?' <span class="pill green">Active</span>':''}</div>
             <div style="display:flex;gap:6px"><button class="btn btn-sm btn-accent" onclick="activateCustomTheme(${t.theme_id})">Activate</button><button class="btn btn-sm btn-danger" onclick="deleteCustomTheme(${t.theme_id})">Delete</button></div>
           </div>`).join('') : '<div class="empty">No custom themes uploaded yet.</div>';
       } catch {}
@@ -2073,12 +2123,15 @@
     async function uploadCustomTheme() {
       const file = document.getElementById('customThemeFile').files[0];
       if (!file) return;
-      const fd = new FormData(); fd.append('theme_zip', file); fd.append('shop_id', shopId);
+      const fd = new FormData();
+      fd.append('theme_file', file);
+      fd.append('theme_name', document.getElementById('customThemeName').value.trim() || file.name.replace(/\.html$/i, ''));
+      fd.append('shop_id', shopId);
       const r = await (await fetch('/api/themes.php?action=upload&shop_id=' + shopId, { method: 'POST', headers: { 'Authorization': 'Bearer ' + token }, body: fd })).json();
-      toast(r.message || 'Uploaded'); loadCustomThemes();
+      toast(r.message || 'Uploaded'); document.getElementById('customThemeName').value = ''; loadCustomThemes();
     }
     async function activateCustomTheme(id) {
-      await fetch('/api/themes.php?action=activate', { method: 'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, theme_id: id }) });
+      await fetch('/api/themes.php?action=activate', { method: 'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, type: 'custom', theme_id: id }) });
       toast('Custom theme activated'); loadCustomThemes();
     }
     async function deleteCustomTheme(id) {

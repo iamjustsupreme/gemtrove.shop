@@ -464,9 +464,23 @@
                 <select id="pfFont">
                   <option value="Plus Jakarta Sans">Plus Jakarta Sans (Modern Editorial)</option>
                   <option value="Playfair Display">Playfair Display (Classic Serif)</option>
+                  <option value="Cormorant Garamond">Cormorant Garamond (Luxury)</option>
+                  <option value="Space Grotesk">Space Grotesk (Bold Tech)</option>
                   <option value="Inter">Inter (Clean Swiss)</option>
-                  <option value="DM Sans">DM Sans (Geometric)</option>
                 </select>
+              </div>
+              <div class="field">
+                <label>Corner Geometry</label>
+                <select id="pfRadius">
+                  <option value="">Theme Default</option>
+                  <option value="3">Sharp Architectural (3px)</option>
+                  <option value="16">Balanced Modern (16px)</option>
+                  <option value="28">Soft Organic (28px)</option>
+                </select>
+              </div>
+              <div class="field">
+                <label>Custom CSS (Advanced)</label>
+                <textarea id="pfCustomCss" class="mono" style="min-height:90px;font-size:12.5px" placeholder="/* Example: .port-hero-h1 { letter-spacing: -0.04em; } */"></textarea>
               </div>
               <button class="btn btn-ink" onclick="saveLayoutAndStyle()"><i class="fa-solid fa-palette"></i> Apply Styling</button>
             </div>
@@ -476,7 +490,10 @@
         <!-- Upload Custom HTML Theme -->
         <div id="th-upload" class="hidden">
           <div class="card">
-            <div class="card-h"><div><h2>Upload Custom HTML Theme</h2><p>Upload a standalone <code>.html</code> theme file (max 2MB, PHP tags stripped for security). Works just like WordPress custom themes.</p></div></div>
+            <div class="card-h">
+              <div><h2>Upload Custom HTML Theme</h2><p>Upload a standalone <code>.html</code> theme file (max 2MB, PHP tags stripped for security). Works just like WordPress custom themes.</p></div>
+              <a class="btn btn-ink btn-sm" href="/theme-docs" target="_blank"><i class="fa-solid fa-book-open"></i> Theme Developer Guide →</a>
+            </div>
             <div class="field"><label>Theme Name</label><input id="ctName" placeholder="e.g. My Custom Minimal Portfolio" /></div>
             <div class="dropzone" onclick="document.getElementById('ctFile').click()">
               <i class="fa-solid fa-file-code" style="font-size:28px;color:var(--accent);margin-bottom:8px;display:block"></i>
@@ -1134,7 +1151,10 @@
           </div>
           <div class="wp-meta">
             <div><strong>${t.name}</strong><small>${t.desc}</small></div>
-            ${isAct ? '<span class="pill green">Active</span>' : `<button class="btn btn-sm btn-ink" onclick="activateBuiltinTheme('${t.id}')">Activate</button>`}
+            <div style="display:flex;gap:6px;align-items:center">
+              <a class="btn btn-sm" href="/@${esc(shopDetails?.slug || shopId)}?preview_theme=${t.id}" target="_blank" title="Live Preview"><i class="fa-solid fa-eye"></i></a>
+              ${isAct ? '<span class="pill green">Active</span>' : `<button class="btn btn-sm btn-ink" onclick="activateBuiltinTheme('${t.id}')">Activate</button>`}
+            </div>
           </div>
         </div>`;
       }).join('');
@@ -1158,7 +1178,7 @@
     }
     async function activateBuiltinTheme(themeId) {
       activeTheme = themeId;
-      await fetch('/api/themes.php?action=activate', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, builtin_theme: themeId }) });
+      await fetch('/api/themes.php?action=activate', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, type: 'builtin', theme_id: themeId }) });
       await fetch('/api/update_shop_settings.php', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, theme: themeId, portfolio_theme: themeId }) });
       toast('Theme activated: ' + themeId); loadThemes();
     }
@@ -1172,7 +1192,7 @@
       toast(r.message || 'Uploaded'); loadThemes();
     }
     async function activateCustomTheme(id) {
-      const r = await (await fetch('/api/themes.php?action=activate', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, theme_id: id }) })).json();
+      const r = await (await fetch('/api/themes.php?action=activate', { method:'POST', headers: hdr(), body: JSON.stringify({ shop_id: shopId, type: 'custom', theme_id: id }) })).json();
       toast(r.message || 'Custom theme activated'); loadThemes();
     }
     async function deleteCustomTheme(id) {
@@ -1184,7 +1204,14 @@
         method:'POST', headers: hdr(),
         body: JSON.stringify({
           shop_id: shopId,
-          portfolio_layout_json: JSON.stringify({ sections: layoutState, hire_form: hireFormState }),
+          portfolio_layout_json: JSON.stringify({
+            sections: layoutState,
+            hire_form: hireFormState,
+            style: {
+              radius: document.getElementById('pfRadius')?.value || '',
+              custom_css: document.getElementById('pfCustomCss')?.value || ''
+            }
+          }),
           primary_color: document.getElementById('pfColor').value,
           font_family: document.getElementById('pfFont').value,
         })
