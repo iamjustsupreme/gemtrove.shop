@@ -305,7 +305,7 @@ function renderProduct(p, shop) {
     </div>
 
     <div class="product-info">
-      <div class="breadcrumb"><a href="/shop.html?shop=${shopId}">${shop?.name || 'Store'}</a> / ${p.title}</div>
+      <div class="breadcrumb"><a href="/shop?shop=${shopId}">${shop?.name || 'Store'}</a> / ${p.title}</div>
       <h1 class="product-title">${p.title}</h1>
       
       ${p.review_count > 0 ? `
@@ -479,11 +479,11 @@ async function addToCart() {
 
 function buyNow() {
   addToCart().then(() => {
-    window.location.href = '/checkout.html?cart_token=' + cartToken + '&shop=' + shopId;
+    window.location.href = '/checkout?cart_token=' + cartToken + '&shop=' + shopId;
   });
 }
 
-function goToCart() { window.location.href = '/shop.html?shop=' + shopId; }
+function goToCart() { window.location.href = '/shop?shop=' + shopId; }
 
 async function loadReviews() {
   const section = document.getElementById('reviews-section');
@@ -604,6 +604,16 @@ function showToast(msg) {
 
 loadProduct();
 </script>
-<script src="/features.js"></script>
+<script>
+  (function(){
+    const qp = new URLSearchParams(location.search);
+    const ref = qp.get('ref');
+    if (ref) {
+      localStorage.setItem('gt_aff_ref', ref.toUpperCase());
+      localStorage.setItem('gt_aff_ref_ts', String(Date.now()));
+      fetch('/api/affiliates.php?action=track_click&ref=' + encodeURIComponent(ref) + '&shop_id=' + encodeURIComponent(qp.get('shop') || '') + '&product_id=' + encodeURIComponent(qp.get('id') || '')).catch(()=>{});
+    }
+  })();
+</script>
 </body>
 </html>

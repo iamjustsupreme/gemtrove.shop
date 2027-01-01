@@ -393,10 +393,10 @@
           <h3 style="margin-top:20px;margin-bottom:12px;">Requirements Intake</h3>
           <p style="font-size:13px; color:var(--text-muted); margin-bottom:16px;">Please answer these questions so the merchant can start.</p>
           <div id="req-form">
-            \${currentOrder.requirements_schema.map(r => `
+            ${currentOrder.requirements_schema.map(r => `
               <div class="input-group">
-                <label>\${r.question} \${r.is_required?'*':''}</label>
-                <textarea id="req_\${r.requirement_id}" style="width:100%; padding:14px; border:1px solid var(--border); border-radius:12px;" \${r.is_required?'required':''}></textarea>
+                <label>${r.question} ${r.is_required?'*':''}</label>
+                <textarea id="req_${r.requirement_id}" style="width:100%; padding:14px; border:1px solid var(--border); border-radius:12px;" ${r.is_required?'required':''}></textarea>
               </div>
             `).join('')}
             <button class="btn btn-sm" onclick="submitReqs()">Submit Requirements</button>
@@ -409,14 +409,14 @@
         milestoneHtml = `
           <h3 style="margin-top:24px;margin-bottom:12px;">Project Milestones</h3>
           <div class="item-list">
-            \${currentOrder.milestones.map(m => `
+            ${currentOrder.milestones.map(m => `
               <div style="padding:12px; border:1px solid var(--border); border-radius:12px; display:flex; justify-content:space-between; align-items:center;">
                 <div>
-                  <div style="font-weight:600;font-size:14px;">\${m.title} (\$\${Number(m.amount).toFixed(2)})</div>
-                  <div style="font-size:12px; color:var(--text-muted);">\${m.description||''}</div>
+                  <div style="font-weight:600;font-size:14px;">${m.title} ($${Number(m.amount).toFixed(2)})</div>
+                  <div style="font-size:12px; color:var(--text-muted);">${m.description||''}</div>
                 </div>
                 <div>
-                  \${m.status === 'pending' ? `<span class="status-badge status-pending">In Progress</span><button class="btn btn-sm" style="margin-left:8px;" onclick="releaseMilestone(\${m.milestone_id})">Release Funds</button>` : `<span class="status-badge status-completed">Released</span>`}
+                  ${m.status === 'pending' ? `<span class="status-badge status-pending">In Progress</span><button class="btn btn-sm" style="margin-left:8px;" onclick="releaseMilestone(${m.milestone_id})">Release Funds</button>` : `<span class="status-badge status-completed">Released</span>`}
                 </div>
               </div>
             `).join('')}
@@ -429,30 +429,30 @@
         disputeHtml = `
           <div style="margin-top:32px; padding-top:24px; border-top:1px solid var(--border);">
             <h3 style="margin-bottom:12px; color:var(--red);">Having an issue?</h3>
-            <button class="btn btn-sm btn-outline" style="color:var(--red); border-color:var(--red);" onclick="openDisputeModal(\${id})">Open Dispute</button>
+            <button class="btn btn-sm btn-outline" style="color:var(--red); border-color:var(--red);" onclick="openDisputeModal(${id})">Open Dispute</button>
           </div>
         `;
       } else if (currentOrder.dispute) {
         disputeHtml = `
           <div style="margin-top:32px; padding:16px; border:1px solid var(--red); border-radius:12px; background:#FF3B301A;">
             <h4 style="color:var(--red); margin-bottom:4px;">Dispute Open</h4>
-            <p style="font-size:13px;">Reason: \${currentOrder.dispute.reason}</p>
+            <p style="font-size:13px;">Reason: ${currentOrder.dispute.reason}</p>
           </div>
         `;
       }
 
       document.getElementById('order-modal-content').innerHTML = `
         <div style="display:flex; justify-content:space-between; margin-bottom:20px;">
-          <h2>Order #\${id}</h2>
+          <h2>Order #${id}</h2>
           <button class="btn-outline btn-sm" onclick="document.getElementById('order-modal').style.display='none'">Close</button>
         </div>
         <div>
-          <p style="font-size:14px;">Status: <strong>\${currentOrder.status.toUpperCase()}</strong></p>
-          <p style="font-size:14px;">Total: <strong>$\${Number(currentOrder.total_amount).toFixed(2)}</strong></p>
+          <p style="font-size:14px;">Status: <strong>${(currentOrder.status || '').toUpperCase()}</strong></p>
+          <p style="font-size:14px;">Total: <strong>$${Number(currentOrder.total_amount).toFixed(2)}</strong></p>
         </div>
-        \${reqHtml}
-        \${milestoneHtml}
-        \${disputeHtml}
+        ${reqHtml}
+        ${milestoneHtml}
+        ${disputeHtml}
       `;
       document.getElementById('order-modal').style.display = 'flex';
     }
@@ -521,6 +521,5 @@
     // Init
     checkAuth();
   </script>
-<script src="/features.js"></script>
 </body>
 </html>

@@ -64,7 +64,7 @@
 
 <div class="header">
   <div style="display:flex;align-items:center;gap:16px;">
-    <button class="btn btn-outline" onclick="window.location.href='/dashboard.html'">
+    <button class="btn btn-outline" onclick="window.location.href='/dashboard'">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
       Back
     </button>
@@ -152,7 +152,7 @@
 const params = new URLSearchParams(location.search);
 let token = localStorage.getItem('gemtrove_token') || localStorage.getItem('gt_token');
 let shopId = params.get('shop_id') || localStorage.getItem('gt_shop_id') || localStorage.getItem('gemtrove_shop_id');
-if (!token) window.location.href = '/login.html?next=' + encodeURIComponent(location.pathname + location.search);
+if (!token) window.location.href = '/login?next=' + encodeURIComponent(location.pathname + location.search);
 
 let mediaFiles = [];
 let variantGroups = [];
@@ -345,7 +345,7 @@ async function saveProduct() {
       if(serviceRequirements.length > 0) {
         await fetch('/api/service_features.php?action=save_requirements', {method:'POST',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({product_id:pid, requirements:serviceRequirements})});
       }
-      window.location.href = '/dashboard.html?shop_id='+shopId;
+      window.location.href = '/dashboard?shop_id='+shopId;
     } else { throw new Error(res.message); }
   } catch(e) {
     al.textContent = e.message || 'Error saving product';

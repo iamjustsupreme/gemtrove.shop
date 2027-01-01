@@ -35,9 +35,14 @@ if ($action === 'move_card') {
     $card_id = (int)($input['card_id'] ?? 0);
     $column_id = (int)($input['column_id'] ?? 0);
     $sort = (int)($input['sort_order'] ?? 0);
-    
-    // Auth omitted for brevity in demo, usually check shop ownership of column
+
     $pdo = get_pdo();
+    $colStmt = $pdo->prepare("SELECT shop_id FROM kanban_columns WHERE column_id = ? LIMIT 1");
+    $colStmt->execute([$column_id]);
+    $colShopId = (int)$colStmt->fetchColumn();
+    if (!$colShopId) json_error('Column not found', 404);
+    require_shop_access($colShopId);
+
     $stmt = $pdo->prepare("UPDATE kanban_cards SET column_id = ?, sort_order = ? WHERE card_id = ?");
     $stmt->execute([$column_id, $sort, $card_id]);
     json_ok(['message' => 'Moved']);

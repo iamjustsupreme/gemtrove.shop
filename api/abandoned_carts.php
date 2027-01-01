@@ -52,6 +52,8 @@ try {
 
     if ($method === 'GET') {
         $shopId = (int)($_GET['shop_id'] ?? 0);
+        if (!$shopId) json_error('shop_id is required.', 400);
+        require_shop_access($shopId);
         $stmt = $pdo->prepare("SELECT * FROM abandoned_carts WHERE shop_id = ? ORDER BY created_at DESC LIMIT 50");
         $stmt->execute([$shopId]);
         $carts = $stmt->fetchAll();

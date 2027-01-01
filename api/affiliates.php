@@ -252,8 +252,6 @@ if ($action === 'request_payout') {
     if ($amount < $minPay) json_error("Minimum payout threshold is $" . number_format($minPay, 2) . " USD.", 422);
 
     $affId = (int)$aff['affiliate_id'];
-    $matured = (float)$pdo->prepare("SELECT COALESCE(SUM(commission_amount), 0) FROM referrals WHERE affiliate_id = ? AND status = 'matured' AND payout_id IS NULL")
-        ->execute([$affId]) ? 0 : 0;
     $mStmt = $pdo->prepare("SELECT COALESCE(SUM(commission_amount), 0) FROM referrals WHERE affiliate_id = ? AND status = 'matured' AND payout_id IS NULL");
     $mStmt->execute([$affId]);
     $matured = (float)$mStmt->fetchColumn();

@@ -91,16 +91,16 @@ async function verifyOrder() {
       </div>` : ''}
       
       <div class="btn-row">
-        ${order?.shop_id ? `<a href="/shop.html?shop=${order.shop_id}" class="btn btn-outline">&larr; Back to Store</a>` : ''}
-        <a href="/customer.html?order_id=${orderId}" class="btn btn-dark">Track My Order &rarr;</a>
+        ${order?.shop_id ? `<a href="/shop?shop=${order.shop_id}" class="btn btn-outline">&larr; Back to Store</a>` : ''}
+        <a href="/customer?order_id=${orderId}" class="btn btn-dark">Track My Order &rarr;</a>
       </div>
       
-      ${isPaid && order?.review_token ? `
+      ${isPaid ? `
       <div class="review-cta" style="margin-top:24px;">
-        <div class="review-cta-title">Leave a Review</div>
-        <div class="review-cta-sub">Share your feedback to help other buyers.</div>
+        <div class="review-cta-title">Manage Your Order</div>
+        <div class="review-cta-sub">View receipts, downloads, and leave a verified review from your buyer portal.</div>
         <div style="margin-top:12px;">
-          <a href="/review.html?token=${order.review_token}" class="btn btn-dark btn-sm" style="font-size:13px;">Write a Review &rarr;</a>
+          <a href="/customer?order_id=${orderId}" class="btn btn-dark btn-sm" style="font-size:13px;">Open Buyer Portal &rarr;</a>
         </div>
       </div>` : ''}
     `;

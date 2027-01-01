@@ -222,6 +222,7 @@
       ab_test_id: sessionStorage.getItem('ab_test_id') || 0,
       ab_variant: sessionStorage.getItem('ab_variant') || '',
       service_tier: tier,
+      affiliate_code: (typeof window.getActiveAffiliateRef === 'function' ? window.getActiveAffiliateRef() : ''),
       total_amount: Math.max(0, product.finalPrice - appliedDiscount),
       discount_amount: appliedDiscount
     };
@@ -241,7 +242,7 @@
       const data = await res.json();
       if (data.status !== 'success') throw new Error(data.message);
 
-      window.location.href = `/order_success.html?order_id=${data.data.order_id}`;
+      window.location.href = `/order_success?order_id=${data.data.order_id}`;
     } catch(err) {
       document.getElementById('alert-box').textContent = err.message;
       document.getElementById('alert-box').style.display = 'block';
@@ -251,25 +252,28 @@
 
   loadCheckout();
 </script>
-<script src="/features.js"></script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
 <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
 <script>
   setTimeout(() => {
     if (product && product.product_type === 'service') {
-      document.getElementById('booking-group').style.display = 'block';
-      flatpickr("#appointment-datetime", {
-        enableTime: true,
-        dateFormat: "Y-m-d H:i",
-        minDate: "today",
-        onChange: function(selectedDates, dateStr, instance) {
-          if (selectedDates.length > 0) {
-            window.bookingDate = instance.formatDate(selectedDates[0], "Y-m-d");
-            window.bookingTime = instance.formatDate(selectedDates[0], "H:i");
+      const bg = document.getElementById('booking-group');
+      if (bg) bg.style.display = 'block';
+      if (document.getElementById('appointment-datetime') && typeof flatpickr === 'function') {
+        flatpickr("#appointment-datetime", {
+          enableTime: true,
+          dateFormat: "Y-m-d H:i",
+          minDate: "today",
+          onChange: function(selectedDates, dateStr, instance) {
+            if (selectedDates.length > 0) {
+              window.bookingDate = instance.formatDate(selectedDates[0], "Y-m-d");
+              window.bookingTime = instance.formatDate(selectedDates[0], "H:i");
+            }
           }
-        }
-      });
-      document.getElementById('timezone').value = Intl.DateTimeFormat().resolvedOptions().timeZone;
+        });
+      }
+      const tzEl = document.getElementById('timezone');
+      if (tzEl) tzEl.value = Intl.DateTimeFormat().resolvedOptions().timeZone;
     }
   }, 1000);
 </script>

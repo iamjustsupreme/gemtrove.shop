@@ -465,6 +465,19 @@ async function loadShop() {
     cartToken = localStorage.getItem('cart_' + shopId) || '';
     wishlist = JSON.parse(localStorage.getItem('wl_' + shopId) || '[]');
 
+    // Track affiliate ?ref= code & handle deep-linked ?product= from affiliate promo links
+    const refCode = params.get('ref');
+    const deepProduct = params.get('product');
+    if (refCode) {
+      localStorage.setItem('gt_aff_ref', refCode.toUpperCase());
+      localStorage.setItem('gt_aff_ref_ts', String(Date.now()));
+      fetch('/api/affiliates.php?action=track_click&ref=' + encodeURIComponent(refCode) + '&shop_id=' + encodeURIComponent(shopId) + '&product_id=' + encodeURIComponent(deepProduct || '')).catch(() => {});
+    }
+    if (deepProduct) {
+      window.location.href = '/product?id=' + encodeURIComponent(deepProduct) + '&shop=' + encodeURIComponent(shopId) + (refCode ? '&ref=' + encodeURIComponent(refCode) : '');
+      return;
+    }
+
     document.getElementById('header-logo-link').href = shop.slug
       ? (location.pathname.startsWith('/@') ? `/@${encodeURIComponent(shop.slug)}` : (isSubdomainOrCustom ? '/' : `/@${encodeURIComponent(shop.slug)}`))
       : (`/shop.html?shop=${shopId}`);

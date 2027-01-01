@@ -166,7 +166,7 @@
           </div>
           <div class="card">
             <h2>Referral Clicks (Last 30 Days)</h2>
-            <canvas id="clickChart" height="85"></canvas>
+            <div style="position:relative;height:240px;width:100%;max-width:100%;min-width:0;overflow:hidden"><canvas id="clickChart" style="width:100%!important;max-width:100%!important;height:100%!important"></canvas></div>
           </div>
         </section>
 
@@ -201,7 +201,7 @@
           </div>
           <div class="card">
             <h2>Payout History</h2>
-            <table><thead><tr><th>ID</th><th>Amount</th><th>Method</th><th>Net Due</th><th>Status</th><th>Ref</th></tr></thead><tbody id="poBody"></tbody></table>
+            <div style="overflow-x:auto"><table><thead><tr><th>ID</th><th>Amount</th><th>Method</th><th>Net Due</th><th>Status</th><th>Ref</th></tr></thead><tbody id="poBody"></tbody></table></div>
           </div>
         </section>
 
@@ -224,6 +224,7 @@
     const headers = () => ({ 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token });
     let aff = null, minPayout = 50, chartInstance = null;
 
+    function esc(s) { return String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
     function toast(msg) { const el = document.createElement('div'); el.className = 'toast'; el.textContent = msg; document.body.appendChild(el); setTimeout(() => el.remove(), 3200); }
     function toggleMobNav() { document.getElementById('affSidebar').classList.toggle('open'); document.getElementById('mobBackdrop').classList.toggle('open'); }
     function closeMobNav() { document.getElementById('affSidebar').classList.remove('open'); document.getElementById('mobBackdrop').classList.remove('open'); }
@@ -270,17 +271,17 @@
       document.getElementById('setBio').value = aff.bio || '';
 
       const refs = r.data.referrals || [];
-      document.getElementById('refBody').innerHTML = refs.length ? refs.map(x => `<tr><td class="mono">#${x.order_id}</td><td>${x.shop_name || '—'}</td><td class="mono">$${Number(x.order_amount||0).toFixed(2)}</td><td class="mono" style="color:var(--green);font-weight:700">$${Number(x.commission_amount||0).toFixed(2)}</td><td><span class="pill ${x.status==='paid'||x.status==='matured'?'green':(x.status==='reversed'?'red':'amber')}">${x.status}</span></td><td>${(x.available_at||'').slice(0,10)||'—'}</td></tr>`).join('') : '<tr><td colspan="6" style="color:var(--ink-3);text-align:center;padding:28px">No conversions yet.</td></tr>';
+      document.getElementById('refBody').innerHTML = refs.length ? refs.map(x => `<tr><td class="mono">#${esc(x.order_id)}</td><td>${esc(x.shop_name || '—')}</td><td class="mono">$${Number(x.order_amount||0).toFixed(2)}</td><td class="mono" style="color:var(--green);font-weight:700">$${Number(x.commission_amount||0).toFixed(2)}</td><td><span class="pill ${x.status==='paid'||x.status==='matured'?'green':(x.status==='reversed'?'red':'amber')}">${esc(x.status)}</span></td><td>${esc((x.available_at||'').slice(0,10)||'—')}</td></tr>`).join('') : '<tr><td colspan="6" style="color:var(--ink-3);text-align:center;padding:28px">No conversions yet.</td></tr>';
 
       const pos = r.data.payouts || [];
-      document.getElementById('poBody').innerHTML = pos.length ? pos.map(p => `<tr><td class="mono">#${p.payout_id}</td><td class="mono"><b>$${Number(p.amount).toFixed(2)}</b></td><td>${p.payout_method}</td><td>${p.net_due_date}</td><td><span class="pill ${p.status==='paid'?'green':(p.status==='rejected'?'red':'amber')}">${p.status}</span></td><td>${p.payment_ref||'—'}</td></tr>`).join('') : '<tr><td colspan="6" style="color:var(--ink-3);text-align:center;padding:28px">No payout requests yet.</td></tr>';
+      document.getElementById('poBody').innerHTML = pos.length ? pos.map(p => `<tr><td class="mono">#${esc(p.payout_id)}</td><td class="mono"><b>$${Number(p.amount).toFixed(2)}</b></td><td>${esc(p.payout_method)}</td><td>${esc(p.net_due_date)}</td><td><span class="pill ${p.status==='paid'?'green':(p.status==='rejected'?'red':'amber')}">${esc(p.status)}</span></td><td>${esc(p.payment_ref||'—')}</td></tr>`).join('') : '<tr><td colspan="6" style="color:var(--ink-3);text-align:center;padding:28px">No payout requests yet.</td></tr>';
 
       const cc = r.data.click_chart || [];
       if (chartInstance) chartInstance.destroy();
       chartInstance = new Chart(document.getElementById('clickChart'), {
         type: 'line',
-        data: { labels: cc.length ? cc.map(c => c.d.slice(5)) : ['Today'], datasets: [{ label: 'Clicks', data: cc.length ? cc.map(c => c.clicks) : [0], borderColor: '#FF5335', backgroundColor: 'rgba(255,83,53,.1)', fill: true, tension: 0.35 }] },
-        options: { plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true } } }
+        data: { labels: cc.length ? cc.map(c => (c.d || '').slice(5)) : ['Today'], datasets: [{ label: 'Clicks', data: cc.length ? cc.map(c => c.clicks) : [0], borderColor: '#FF5335', backgroundColor: 'rgba(255,83,53,.1)', fill: true, tension: 0.35 }] },
+        options: { responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { grid: { display: false } }, y: { beginAtZero: true } } }
       });
     }
 
@@ -291,7 +292,7 @@
     async function loadMarketplace(q) {
       const r = await (await fetch('/api/affiliates.php?action=marketplace&q=' + encodeURIComponent(q), { headers: headers() })).json();
       const items = r.data?.items || [];
-      document.getElementById('offerGrid').innerHTML = items.length ? items.map(it => `<div class="offer">${it.image_url?`<img src="${it.image_url}">`:''}<div class="body"><small style="color:var(--ink-3);text-transform:uppercase;font-weight:700">${it.shop_name} · ${it.product_type}</small><strong>${it.title}</strong><div class="mono" style="font-size:13px;color:var(--green);font-weight:700">Earn ~$${it.estimated_commission} ($${it.price})</div><button class="btn btn-ink btn-sm" style="margin-top:auto" onclick="copyLink('${it.promo_url}')">Copy Promo Link</button></div></div>`).join('') : '<p style="color:var(--ink-3)">No active offers found yet.</p>';
+      document.getElementById('offerGrid').innerHTML = items.length ? items.map(it => `<div class="offer">${it.image_url?`<img src="${esc(it.image_url)}" onerror="this.style.display='none'">`:''}<div class="body"><small style="color:var(--ink-3);text-transform:uppercase;font-weight:700">${esc(it.shop_name)} · ${esc(it.product_type)}</small><strong>${esc(it.title)}</strong><div class="mono" style="font-size:13px;color:var(--green);font-weight:700">Earn ~$${esc(it.estimated_commission)} ($${esc(it.price)})</div><button class="btn btn-ink btn-sm" style="margin-top:auto" data-url="${esc(it.promo_url)}" onclick="copyLink(this.dataset.url)">Copy Promo Link</button></div></div>`).join('') : '<p style="color:var(--ink-3)">No active offers found yet.</p>';
     }
     async function requestPayout() {
       const r = await (await fetch('/api/affiliates.php?action=request_payout', { method:'POST', headers: headers(), body: JSON.stringify({ amount: Number(document.getElementById('poAmount').value), payout_method: document.getElementById('poMethod').value, payout_details: document.getElementById('poDetails').value.trim() }) })).json();

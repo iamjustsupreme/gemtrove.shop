@@ -1,11 +1,12 @@
 {
   "name": "Gemtrove",
-  "version": "3.10.1",
+  "version": "3.11.0",
   "channel": "stable",
   "branch": "main",
   "repo": "iamjustsupreme/gemtrove.shop",
   "released_at": "2027-01-01",
   "changelog": [
+    "v3.11.0: Platform-wide 32-bug sweep — fixed mobile chart/grid overflow across /dashboard, /studio, /affiliate-dashboard, /admin & /analytics; enforced strict shop vs portfolio mode guards (/studio redirects shop-only accounts to /dashboard and vice versa); wired end-to-end affiliate ?ref= tracking & ?product= deep-links across shop.html, product.html & checkout.html; fixed affiliate dashboard XSS & mobile table overflow; fixed customer.html JS SyntaxError; guarded checkout.html null DOM crashes; removed broken /features.js includes & dead /review.html link; secured abandoned_carts, kanban move_card & support_tickets APIs; added missing mobile viewport metas & clean extensionless URLs",
     "v3.10.1: Fixed /dashboard auth token keys (gt_token / gemtrove_token) and shop_id selection to stop login redirect loop",
     "v3.10.0: Completely rebuilt /dashboard for shops in Gemtrove Warm Paper/Ink/Vermilion editorial design with every shop feature wired to real APIs (Overview, Analytics, Products + inline Product Builder Drawer, Categories, Orders + Kanban + Event Ticket Scanner, Messages + Support Tickets + Quick Responses, Inquiries + Reviews + Testimonials, Coupons + Bundles + Banners + Abandoned Carts + Broadcasts + Affiliates, Courses + Memberships + Showcase, Themes + DnD Layout Editor + Custom Theme Upload, Gemtrove Domains, Payments + Plan & Billing + NG Crypto, Auto-Payouts + Withdrawals, Staff, Settings), fixed shop.html /@slug loading (stopped falling back to shop_id=1 test store), added live promo banners & bundle cart support, and fixed features.js SyntaxError",
     "v3.9.0: Rebuilt /pricing to magazine-grade editorial UI, added Paystack Transfer Recipient (NG) & Stripe Connect Express (Global) automatic payouts API, cleanly separated Payments and Payouts into dedicated tabs, smoothly blended sidebar & body across /studio, /affiliate-dashboard & /admin, and refined Domains into warm editorial Sand/Paper UI",

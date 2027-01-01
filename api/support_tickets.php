@@ -17,6 +17,7 @@ try {
         $buyerId = (int)($_GET['buyer_id'] ?? 0);
 
         if ($shopId > 0) {
+            require_shop_access($shopId);
             $stmt = $pdo->prepare("
                 SELECT st.*, bu.name as buyer_name, bu.email as buyer_email
                 FROM buyer_support_tickets st
@@ -72,9 +73,15 @@ try {
     }
 
     if ($action === 'send_reply') {
-        $ticketId = (int)$input['ticket_id'];
-        $senderType = $input['sender_type'] ?? 'seller'; // 'buyer' or 'seller'
+        $ticketId = (int)($input['ticket_id'] ?? 0);
+        $senderType = ($input['sender_type'] ?? 'seller') === 'buyer' ? 'buyer' : 'seller';
         $message = trim($input['message'] ?? '');
+        if ($senderType === 'seller') {
+            $tStmt = $pdo->prepare("SELECT shop_id FROM buyer_support_tickets WHERE ticket_id = ? LIMIT 1");
+            $tStmt->execute([$ticketId]);
+            $tShopId = (int)$tStmt->fetchColumn();
+            if ($tShopId) require_shop_access($tShopId);
+        }
 
         $insMsg = $pdo->prepare("INSERT INTO support_ticket_messages (ticket_id, sender_type, message) VALUES (?, ?, ?)");
         $insMsg->execute([$ticketId, $senderType, $message]);

@@ -40,8 +40,8 @@
       --mono: 'JetBrains Mono', monospace;
     }
 
-    html, body { min-height: 100%; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
-    .app { display: flex; min-height: 100vh; }
+    html, body { min-height: 100%; background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; overflow-x: clip; max-width: 100vw; }
+    .app { display: flex; min-height: 100vh; width: 100%; max-width: 100vw; overflow-x: clip; }
 
     /* ── SEAMLESS BLENDED EDITORIAL SIDEBAR ── */
     aside {
@@ -77,7 +77,7 @@
     .live-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
 
     /* ── MAIN WORKSPACE ── */
-    main { flex: 1; padding: 28px 36px 80px; max-width: 1320px; min-width: 0; }
+    main { flex: 1; padding: 28px 36px 80px; max-width: 1320px; min-width: 0; width: 100%; overflow-x: clip; }
     .topbar { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
     .eyebrow { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); margin-bottom: 4px; }
     h1.title { font-family: var(--serif); font-size: clamp(26px, 3vw, 34px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
@@ -100,8 +100,9 @@
     .btn-sm { padding: 6px 12px; font-size: 12px; }
 
     /* ── CARDS & GRIDS ── */
-    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
-    .kpi { border-radius: var(--r-lg); padding: 20px; border: 1px solid var(--border); background: var(--card); }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi { border-radius: var(--r-lg); padding: 20px; border: 1px solid var(--border); background: var(--card); min-width: 0; }
     .kpi.sand { background: var(--sand); }
     .kpi.sage { background: var(--sage); }
     .kpi.dark { background: var(--ink); color: #fff; }
@@ -110,13 +111,14 @@
     .kpi-v { font-family: var(--serif); font-size: 28px; font-weight: 700; margin-top: 6px; line-height: 1.1; }
     .kpi-s { font-size: 12px; margin-top: 6px; opacity: .75; }
 
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 22px; margin-bottom: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 22px; margin-bottom: 18px; min-width: 0; max-width: 100%; overflow: hidden; }
     .card-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; flex-wrap: wrap; }
     .card-h h2 { font-family: var(--serif); font-size: 20px; font-weight: 600; }
     .card-h p { font-size: 13px; color: var(--ink-2); margin-top: 2px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .grid-asym { display: grid; grid-template-columns: 1.6fr 1fr; gap: 16px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-asym { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; margin-bottom: 18px; }
+    .grid-2 > *, .grid-3 > *, .grid-asym > * { min-width: 0; max-width: 100%; }
 
     /* ── SUB-TABS ── */
     .subtabs { display: flex; gap: 4px; border-bottom: 1px solid var(--border); margin-bottom: 18px; flex-wrap: wrap; }
@@ -262,7 +264,8 @@
     .prod-check-list { max-height: 180px; overflow-y: auto; border: 1px solid var(--border); border-radius: var(--r-sm); padding: 8px; background: var(--bg); }
     .prod-check-item { display: flex; align-items: center; gap: 8px; padding: 6px 8px; font-size: 13px; border-radius: 6px; cursor: pointer; }
     .prod-check-item:hover { background: #fff; }
-    .chart-box { position: relative; height: 260px; width: 100%; }
+    .chart-box { position: relative; height: 260px; width: 100%; max-width: 100%; min-width: 0; overflow: hidden; }
+    .chart-box canvas { width: 100% !important; max-width: 100% !important; height: 100% !important; display: block; }
 
     /* ── MOBILE TOPBAR & DRAWER ── */
     .mob-header {
@@ -288,10 +291,13 @@
       .topbar { flex-direction: column; align-items: stretch; gap: 12px; margin-bottom: 18px; }
       .topbar > div:last-child { display: flex; gap: 8px; flex-wrap: wrap; }
       .topbar .btn { flex: 1; min-width: 108px; padding: 10px 12px; font-size: 12.5px; }
-      .kpi-grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px; }
+      .kpi-grid, .kpi-grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px; }
       .kpi { padding: 14px; border-radius: 16px; }
-      .kpi-v { font-size: 22px; }
-      .card { padding: 16px; border-radius: 16px; }
+      .kpi-v { font-size: 20px; word-break: break-word; }
+      .card { padding: 15px; border-radius: 16px; }
+      .chart-box { height: 220px !important; }
+      .item-grid, .wp-theme-grid, .quick-grid { grid-template-columns: 1fr; }
+      .filter-bar input, .filter-bar select { width: 100%; min-width: 0; }
       .subtabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; }
       .subtab { white-space: nowrap; padding: 9px 12px; font-size: 12.5px; }
       .dom-hero { padding: 20px 18px; }
@@ -859,7 +865,7 @@
 
       <!-- ══ 13. PAYOUTS ══ -->
       <section id="tab-payouts" class="hidden">
-        <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="kpi-grid-3">
           <div class="kpi sand"><div class="kpi-l">Available Balance</div><div class="kpi-v" id="pAvail">$0.00</div><div class="kpi-s">Ready for payout</div></div>
           <div class="kpi sage"><div class="kpi-l">Escrow Held</div><div class="kpi-v" id="pEscrow">$0.00</div><div class="kpi-s">Cleared after fulfillment</div></div>
           <div class="kpi"><div class="kpi-l">Payout Rail</div><div class="kpi-v" id="poRail" style="font-size:22px">Direct Bank</div><div class="kpi-s" id="poRailSub">Local settlement</div></div>
@@ -1242,7 +1248,9 @@
         if (me.status !== 'success') { toast(me.message || 'Session error'); return; }
         const shops = me.data?.shops || [];
         if (!shops.length) { location.href = '/setup'; return; }
-        const chosen = shops.find(s => Number(s.shop_id) === shopId) || shops.find(s => s.mode !== 'portfolio') || shops[0];
+        const shopModeStores = shops.filter(s => s.mode !== 'portfolio');
+        if (!shopModeStores.length) { location.href = '/studio'; return; }
+        const chosen = shopModeStores.find(s => Number(s.shop_id) === shopId) || shopModeStores[0];
         shopId = Number(chosen.shop_id);
         localStorage.setItem('gt_shop_id', String(shopId));
         localStorage.setItem('gemtrove_shop_id', String(shopId));
